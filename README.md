@@ -2,60 +2,56 @@
 
 Unofficial concept redesign of Ibom Air's website and booking product, from the homepage to search, booking, check-in and Ibom Flyer. Story-led, in Ibom Air's brand colours, with real fleet photography.
 
-> **Concept work.** This project is not affiliated with or endorsed by Ibom Air. The booking forms are a demo and do not sell tickets or store any details.
+**Live:** https://ibomairredesign.vercel.app
 
-## What's here
+> **Concept work.** Not affiliated with or endorsed by Ibom Air. Schedules, fares, statuses and the member account are **sample data**. Payments are switched off and no form sends or stores anything.
 
-| Path | What it is |
+## Site map (46 pages)
+
+| Area | Pages |
 | --- | --- |
-| `index.html` | The redesigned homepage — a single self-contained page |
-| `film/index.html` | The 26-second brand film, playing live in the browser |
-| `film/ibom-air-concept-film.mp4` | The same film as a 1080p MP4 |
-
-Open `index.html` in a browser to view the site. No build step.
-
-## The homepage
-
-- **Hero carousel** — three photographic slides with the A220 flying across
-- **Booking widget** — Book a flight, Manage booking, Check in and Flight status tabs
-- **Go where it's happening** — a scrolling rail of offers and stories
-- **Places we think you'll love** — destination cards filtered by departure city; each pre-fills the booking widget
-- **Experience** — cabin comfort and before-you-fly essentials
-- **Our story** — four scroll-driven chapters; a route map draws each network expansion out of Uyo
-- **The film** — embedded and playable, with scrubbing
-- **Ibom Flyer**, **Help**, **News** and newsletter
-- **Mega-footer** with contacts and service hours
-
-Responsive down to mobile, and respects `prefers-reduced-motion`.
-
-## The film
-
-Five scenes: *Every journey begins with a welcome* → *Born in Uyo* → seven routes drawn across a map → service figures → the A220 taking off at sunset, ending on the logo and *A New Experience.*
+| Home | `/` — porthole hero, boarding-pass booking widget, destinations, stories, experience, route-map story, film, Ibom Flyer, help, news |
+| Booking product | `/book` → `/book/flights` → `/book/passengers` → `/book/seats` → `/book/extras` → `/book/review` → `/book/confirmation` |
+| Manage & travel | `/manage-booking`, `/manage-booking/trip`, `/check-in`, `/check-in/boarding-pass`, `/flight-status` |
+| Destinations | `/destinations` + Uyo, Lagos, Abuja, Accra, Calabar, Enugu, Port Harcourt |
+| Travel information | `/travel-information` + online check-in, baggage, restricted items, assistance, on board, Fulcrum magazine, refund, ticket change, no-show, conditions of carriage, GDS and ADM policies |
+| Ibom Flyer | `/ibom-flyer`, `/ibom-flyer/account` (sample member), `/ibom-flyer/terms` |
+| About | `/about`, `/about/on-time-performance`, `/about/news`, `/about/careers`, `/contact`, `/feedback`, `/faqs`, `/film`, `404` |
 
 ## Design
+
+An identity of its own, built from two airline objects:
+
+- **The porthole** — photos sit in aircraft-window frames
+- **The boarding pass** — the booking widget, destination cards and confirmations use perforations, notches and stubs
 
 | Token | Value |
 | --- | --- |
 | Brand orange | `#F17012` (sampled from the logo) |
 | Brand green | `#005337` (sampled from the logo) |
 | Deep green | `#00291B` |
-| Cream | `#FBF6F0` |
-| Typeface | Inter (300 for headlines, 600 for accents) |
+| Paper | `#F6F1E8` |
+| Typeface | Inter only — Light for display, Light Italic for accents, Semibold for UI |
 
-Layout follows the conventions of leading full-service airline sites: a full-bleed photographic hero carousel, a tabbed booking widget overlapping it, an offers rail, destination cards, and a mega-footer. Light headlines with a bold orange accent word, pill buttons and large rounded cards.
+The header uses mega-menu dropdowns (hover on desktop, tap on touch) and a slide-in drawer on mobile.
 
-## Roadmap
+## Build
 
-- [x] Homepage
-- [x] Brand film
-- [ ] Flight search results
-- [ ] Booking flow — passengers, seats, extras, payment
-- [ ] Manage booking
-- [ ] Online check-in and boarding pass
-- [ ] Ibom Flyer dashboard
+Pages are generated from shared templates:
+
+```
+python3 _build/build.py
+```
+
+- `_build/tpl.py` — header, mega menu, footer, booking widget
+- `_build/p_home.py`, `p_product.py`, `p_content.py` — page content
+- `assets/css/site.css` — design system
+- `assets/js/site.js` (shared), `flow.js` (booking product), `home.js` (hero, story map, film), `film.js`
+
+Deployed on Vercel with clean URLs (`vercel.json`).
 
 ## Credits
 
-Logo, photography and travel information © Ibom Air, from [ibomair.com](https://www.ibomair.com). The site loads its photos from ibomair.com, so it needs an internet connection to show them.
+Logo, photography and policy content © Ibom Air, from [ibomair.com](https://www.ibomair.com). Policy pages are summaries and link to the official wording. Photos load from ibomair.com.
 
 Design by [Ifedubem Ezike](https://ifedubemezike.vercel.app).
