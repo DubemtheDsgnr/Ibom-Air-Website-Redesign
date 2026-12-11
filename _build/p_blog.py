@@ -71,7 +71,7 @@ def corner_html():
 def build():
     feat = POSTS[3]
     grid = ''.join(card(p) for p in POSTS if p is not feat)
-    body = f'''<section class="page-hero"><div class="wrap"><nav class="crumbs"><a href="/">Home</a><span>Blog</span></nav><span class="kicker"><i></i>The blog corner</span><h1 class="display h1" style="margin-top:14px">Stories, guides &amp; <em>news</em></h1><p class="lead">City guides, travel tips and the latest from Ibom Air.</p></div></section>
+    body = page_hero('Stories, guides &amp; <em>news</em>', 'City guides, travel tips and the latest from Ibom Air.', [('Blog',None)], img='calabar', kicker='The blog corner') + f'''
 <section class="block" style="padding-top:48px"><div class="wrap">
   <a class="bfeature wide rv" href="/blog/{feat["slug"]}">{ph(feat["img"])}<div><span class="tag w">Featured · {feat["cat"]}</span><h3>{feat["title"]}</h3><p>{feat["dek"]}</p><span class="link" style="color:#fff">Read <span class="arr">→</span></span></div></a>
   <div class="chips" id="blogCats" style="margin:40px 0 24px"><button class="on" data-c="">All</button>{''.join(f'<button data-c="{c}">{c}</button>' for c in CATS)}</div>
@@ -85,10 +85,9 @@ def build():
         if len(rel)<3: rel += [q for q in POSTS if q is not p and q not in rel][:3-len(rel)]
         src = f'<div class="callout" style="margin-top:28px">{ic("info")}<span>Summary for this concept. Read the original announcement on <a href="{OFF}" target="_blank" rel="noopener">ibomair.com</a>.</span></div>' if p.get('official') else '<p class="note" style="margin-top:28px">Concept editorial written for this redesign, using information published by Ibom Air.</p>'
         body = f'''<article>
-<section class="post-hero"><div class="wrap narrow"><nav class="crumbs" style="font-size:13px;color:var(--ink-3);margin-bottom:18px"><a href="/">Home</a> / <a href="/blog">Blog</a> / {p["cat"]}</nav>
-  <span class="bmeta"><span class="tag {"o" if p["cat"]=="News" else ""}">{p["cat"]}</span>{p["date"]} · {p["mins"]} min read</span>
-  <h1 class="display" style="font-size:clamp(34px,4.4vw,56px);margin:16px 0 14px">{p["title"]}</h1><p class="lead">{p["dek"]}</p></div>
-  <div class="wrap"><div class="post-img">{ph(p["img"])}</div></div></section>
+<section class="page-hero cine tall post">{cine_bg(p["img"])}<div class="wrap"><div class="cine-copy"><nav class="crumbs"><a href="/">Home</a><span><a href="/blog">Blog</a></span><span>{p["cat"]}</span></nav>
+  <span class="bmeta" style="color:rgba(255,255,255,.8)"><span class="tag {"o" if p["cat"]=="News" else "w"}">{p["cat"]}</span>{p["date"]} · {p["mins"]} min read</span>
+  <h1 class="display" style="font-size:clamp(34px,4.4vw,58px);margin:16px 0 14px">{p["title"]}</h1><p class="lead">{p["dek"]}</p></div></div></section>
 <section style="padding:56px 0 40px"><div class="wrap narrow prose">{p["body"]}{src}
   <div class="divider"></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="note" style="margin:0">Share</span><button class="btn btn-line btn-sm demo-link" data-msg="Sharing is part of the concept.">WhatsApp</button><button class="btn btn-line btn-sm demo-link" data-msg="Sharing is part of the concept.">X</button><button class="btn btn-line btn-sm demo-link" data-msg="Link copying is part of the concept.">Copy link</button></div></div></section>
 </article>

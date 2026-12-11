@@ -4,7 +4,7 @@ NOTE = f'<div class="callout warn" style="margin-bottom:22px">{ic("info")}<span>
 
 def aside(title, lead, items, img):
     lis = ''.join(f'<li>{ic("check")}<span>{t}</span></li>' for t in items)
-    return f'''<aside class="auth-side">{ph(img)}<div class="auth-side-in">
+    return f'''<aside class="auth-side">{cine_bg(img)}<div class="auth-side-in">
   <img src="/assets/img/logo-light.png" alt="Ibom Air" style="height:34px;width:auto">
   <div><h2 class="h2" style="color:#fff">{title}</h2><p style="opacity:.85;margin:14px 0 22px;max-width:380px">{lead}</p><ul class="auth-list">{lis}</ul></div>
   <div class="member-card" style="transform:rotate(-3deg);max-width:300px;justify-self:start"><img src="/assets/img/logo-light.png" alt=""><div class="num" style="font-size:15px">QI 0042 7719</div><div class="row"><div>Member<b>Ada Okon</b></div><div style="text-align:right">Tier<b>Green</b></div></div></div>

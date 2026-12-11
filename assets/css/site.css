@@ -282,6 +282,31 @@ input[type=radio],input[type=checkbox]{accent-color:var(--green);width:17px;heig
 .hh-book{position:relative;z-index:5;margin-top:-40px}
 .hh-book .pass{--notch:var(--paper)}
 
+/* home hero on moving photo */
+.home-hero.cinehome{background:var(--deep)!important;color:#fff;isolation:isolate}
+.home-hero.cinehome:before{display:none}
+.hh-bgs{position:absolute;inset:0;z-index:-1}
+.hh-bg{opacity:0;transition:opacity 1.4s ease}
+.hh-bg.on{opacity:1}
+.home-hero.cinehome .cine-shade{background:linear-gradient(90deg,rgba(0,26,17,.9) 0%,rgba(0,26,17,.7) 40%,rgba(0,26,17,.35) 70%,rgba(0,26,17,.25) 100%),linear-gradient(0deg,rgba(0,26,17,.75) 0%,transparent 40%)}
+.home-hero.cinehome .display{color:#fff}
+.home-hero.cinehome .lead{color:rgba(255,255,255,.85)}
+.home-hero.cinehome .hh-tabs button{color:rgba(255,255,255,.55)}
+.home-hero.cinehome .hh-tabs button.on{color:#fff}
+.home-hero.cinehome .hh-tabs button:before{background:rgba(255,255,255,.25)}
+.home-hero.cinehome .hh-tabs button.seen i{background:#fff}
+.home-hero.cinehome .hh-ring{border-color:rgba(255,255,255,.25)}
+.home-hero.cinehome .hh-win{box-shadow:inset 0 0 0 14px #fff,0 30px 60px -20px rgba(0,0,0,.55)}
+.home-hero.cinehome .hh-book .pass{color:var(--ink)}
+.home-hero.cinehome .hh-book .pass-stub:before{background:var(--deep)}
+.home-hero.cinehome .hh-book .pass-stub:after{background:#fff}
+.page-hero.cine.band{min-height:240px;padding:56px 0 44px}
+.page-hero.cine.post{min-height:min(620px,80vh)}
+.cine-card{position:absolute;right:max(32px,calc((100vw - 1240px)/2 + 32px));top:50%;transform:translateY(-50%);width:min(380px,30vw);z-index:1}
+.auth-side .cine-bg{z-index:-1}
+.auth-side:after{z-index:0;pointer-events:none}
+.auth-side-in{position:relative;z-index:1}
+
 /* ---------- ticket cards (destinations) ---------- */
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 20px}
 .rail::-webkit-scrollbar{display:none}
@@ -694,7 +719,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--green);width:17px;heig
   .grid-4{grid-template-columns:1fr 1fr}
   .foot-cols{grid-template-columns:repeat(2,1fr)}
   .page-hero .win{display:none}
-  .cine-tag{display:none}
+  .cine-tag,.cine-card{display:none}
   .page-hero.cine{min-height:460px;padding:56px 0 56px}
   .two-col,.status-form{grid-template-columns:1fr}
   .f-row{grid-template-columns:1fr 1fr}

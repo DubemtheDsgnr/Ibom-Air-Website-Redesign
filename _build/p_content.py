@@ -182,8 +182,8 @@ def build():
     # ---------- Ibom Flyer ----------
     Y,N = '<span class="ok-c">✓</span>','<span class="no-c">—</span>'
     ben = [('Earn gold stars',Y,Y,Y),('Redeem gold stars',Y,Y,Y),('Dedicated help desk line',Y,Y,Y),('Earn patronage bonus',Y,Y,Y),('Date change',Y,Y,Y),('No-show',Y,Y,Y),('Gift a ticket using gold stars',Y,Y,Y),('Priority check-in (premium line)',N,Y,Y),('Membership bonus',N,'15% extra stars','25% extra stars'),('Priority boarding',N,Y,Y),('Priority baggage handling',N,Y,Y),('Extra baggage allowance',N,N,'10 kg'),('Complimentary cabin upgrade',N,N,Y),('Waitlist priority',N,N,Y),('Invitations to exclusive events',N,N,Y)]
-    body = f'''<section class="page-hero with-media"><div class="wrap"><div><nav class="crumbs"><a href="/">Home</a><span>Ibom Flyer</span></nav><span class="kicker"><i></i>Rewarding your loyalty</span><h1 class="display h1" style="margin-top:14px">Ibom <em>Flyer</em></h1><p class="lead">Our loyalty programme recognises and rewards you for flying with us. Earn gold stars every time you travel, for exclusive benefits, priority services and a more rewarding journey.</p><div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap"><a class="btn btn-primary demo-link" href="#" data-msg="Enrolment is part of the concept — no sign-up form on this demo.">Join Ibom Flyer</a><a class="btn btn-line" href="/ibom-flyer/account">See a sample account</a></div></div>
-  <div class="member-card"><img src="/assets/img/logo-light.png" alt=""><div class="num">QI 0042 7719</div><div class="row"><div>Member<b>Ada Okon</b></div><div style="text-align:right">Tier<b>Green Flyer</b></div></div></div></div></section>
+    acts = '<div class="cine-cta"><a class="btn btn-primary" href="/account/create">Create an account <span class="arr">→</span></a><a class="btn btn-ghost-w" href="/account/login">Log in</a></div>'
+    body = page_hero('Ibom <em>Flyer</em>', 'Our loyalty programme recognises and rewards you for flying with us. Earn gold stars every time you travel, for exclusive benefits, priority services and a more rewarding journey.', [('Ibom Flyer',None)], img='flyer', kicker='Rewarding your loyalty', actions=acts).replace('<section class="page-hero cine">','<section class="page-hero cine tall"><div class="cine-card" aria-hidden="true"><div class="member-card"><img src="/assets/img/logo-light.png" alt=""><div class="num">QI 0042 7719</div><div class="row"><div>Member<b>Ada Okon</b></div><div style="text-align:right">Tier<b>Green Flyer</b></div></div></div></div>',1) + f'''
 <section class="block" id="tiers"><div class="wrap">
   <div class="sec-head"><div><span class="kicker"><i></i>Three tiers</span><h2 class="h2">Climb <em>higher</em></h2></div></div>
   <div class="grid-3" style="margin-bottom:40px">
@@ -203,7 +203,7 @@ def build():
 </div></section>'''
     page('/ibom-flyer/index.html', 'Ibom Flyer', body, cur='flyer')
 
-    body = page_hero('Ibom Flyer <em>terms</em>', 'The terms and conditions that govern the Ibom Flyer programme and its members.', [('Ibom Flyer','/ibom-flyer'),('Terms',None)], kicker='Ibom Flyer') + f'''
+    body = page_hero('Ibom Flyer <em>terms</em>', 'The terms and conditions that govern the Ibom Flyer programme and its members.', [('Ibom Flyer','/ibom-flyer'),('Terms',None)], img='flyer', kicker='Ibom Flyer') + f'''
 <section class="block" style="padding-top:56px"><div class="wrap narrow prose">
 <p>These terms govern the relationship between Ibom Flyer and each member. Please read them carefully — they contain important information about your rights and obligations, and the limitations and exclusions that may apply. Ibom Air may amend them from time to time.</p>
 <h2>1.1 Enrolment</h2><p>You can apply for membership if you're <strong>16 or over</strong> and have flown Ibom Air, by completing the enrolment form. Every field must be completed:</p><ul><li>Name as it appears on your passport</li><li>Date of birth</li><li>Phone number</li><li>Nationality</li><li>A valid email address</li></ul>
@@ -235,7 +235,7 @@ def build():
 
     otp = [('Jan','1,020','772','248','87%','76%'),('Feb','772','645','127','64%','94%'),('Mar','962','900','62','85%','94%'),('Apr','803','580','223','62%','72%'),('May','908','788','120','94%','87%'),('Jun','864','722','142','95%','84%'),('Jul','925','755','170','87%','82%'),('Aug','1,016','862','154','83%','85%'),('Sep','991','890','101','87%','90%'),('Oct','1,020','847','173','78%','83%'),('Nov','1,012','818','194','88%','81%')]
     bars = ''.join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:8px;flex:1"><div style="height:200px;width:100%;max-width:36px;background:var(--paper);border-radius:8px;display:flex;align-items:flex-end;overflow:hidden"><div class="rv" style="width:100%;height:{r[5][:-1]}%;background:linear-gradient(var(--orange),var(--green));border-radius:8px"></div></div><small style="font-size:12px;color:var(--ink-3)">{r[0]}</small><b style="font-size:13px;color:var(--deep)">{r[5]}</b></div>' for r in otp)
-    body = page_hero('On-time <em>performance</em>', 'How often we fly as scheduled, and how often we leave on time — published month by month.', [('About','/about'),('On-time performance',None)], kicker='Reporting') + f'''
+    body = page_hero('On-time <em>performance</em>', 'How often we fly as scheduled, and how often we leave on time — published month by month.', [('About','/about'),('On-time performance',None)], img='fleet', kicker='Reporting') + f'''
 <section class="block" style="padding-top:56px"><div class="wrap">
   <div class="grid-2" style="margin-bottom:32px"><div class="card soft"><div class="stat"><b>88%</b><span>Schedule reliability · November 2025</span></div></div><div class="card soft"><div class="stat"><b>81%</b><span>On-time performance · November 2025</span></div></div></div>
   <div class="card" style="margin-bottom:32px"><h2 class="h3" style="font-size:22px">On-time performance, 2025</h2><div style="display:flex;gap:8px;margin-top:22px;align-items:flex-end">{bars}</div></div>
@@ -247,7 +247,7 @@ def build():
     news = [('news1','20 Nov 2026','Ibom Air sustains profitability, ratifies appointment of two executive directors','Ibom Airlines Limited reports a profit of ₦5.485 billion for the financial year, and confirms two executive director appointments.'),
             ('news2','12 Oct 2026','Board of Ibom Air announces changes to the board','Updates to the airline\'s board of directors.'),
             ('news3','5 Oct 2026','Ibom Air signs interline agreement with Etihad Airways','A new interline partnership connects Ibom Air customers to Etihad\'s network.')]
-    body = page_hero('News &amp; <em>updates</em>', 'The latest from Ibom Air.', [('About','/about'),('News',None)], kicker='Newsroom') + f'''
+    body = page_hero('News &amp; <em>updates</em>', 'The latest from Ibom Air.', [('About','/about'),('News',None)], img='news1', kicker='Newsroom') + f'''
 <section class="block" style="padding-top:56px"><div class="wrap"><div class="news">{''.join(f'<a href="{OFFICIAL}/about/blog/" target="_blank" rel="noopener" class="post rv d{i}"><div class="media">{ph(k)}</div><time>{d}</time><h3>{t}</h3><p>{s}</p><span class="link">Read on ibomair.com <span class="arr">→</span></span></a>' for i,(k,d,t,s) in enumerate(news))}</div></div></section>'''
     page('/about/news.html', 'News', body, cur='about')
 
@@ -277,7 +277,7 @@ def build():
 </div></section>'''
     page('/contact.html', 'Contact us', body, cur='about')
 
-    body = page_hero('Tell us how we <em>did</em>', 'Your feedback helps us keep the welcome warm.', [('Feedback',None)], kicker='Feedback') + f'''
+    body = page_hero('Tell us how we <em>did</em>', 'Your feedback helps us keep the welcome warm.', [('Feedback',None)], img='onboard', kicker='Feedback') + f'''
 <section class="block" style="padding-top:56px"><div class="wrap narrow">
   <form class="card demo" data-msg="Feedback is part of the concept — nothing was sent.">
     <b>How was your last flight?</b><div class="chips" style="margin:14px 0 22px" id="rate">{''.join(f'<button type="button" data-v="{i}">{e}</button>' for i,e in enumerate(['Poor','Fair','Good','Great','Excellent']))}</div>
@@ -287,5 +287,5 @@ def build():
 <script>document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('#rate button').forEach(b=>b.onclick=()=>document.querySelectorAll('#rate button').forEach(x=>x.classList.toggle('on',x===b))))</script>'''
     page('/feedback.html', 'Feedback', body, cur='about')
 
-    body = f'''<section class="page-hero" style="padding:100px 0 120px"><div class="wrap" style="text-align:center"><span class="kicker"><i></i>Error 404</span><h1 class="display h1" style="margin:16px 0">This flight has <em>left the gate.</em></h1><p class="lead" style="margin:0 auto">We couldn't find that page. Let's get you back on course.</p><div style="display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap"><a class="btn btn-primary" href="/">Go home</a><a class="btn btn-line" href="/book">Book a flight</a></div></div></section>'''
+    body = page_hero('This flight has <em>left the gate.</em>', "We couldn't find that page. Let's get you back on course.", [('Page not found',None)], img='sunset', kicker='Error 404', actions='<div class="cine-cta"><a class="btn btn-primary" href="/">Go home</a><a class="btn btn-ghost-w" href="/book">Book a flight</a></div>').replace('class="page-hero cine"','class="page-hero cine tall"',1)
     page('/404.html', 'Page not found', body)

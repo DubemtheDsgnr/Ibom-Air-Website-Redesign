@@ -15,7 +15,7 @@ if(hero){
     slides.forEach((s,k)=>{s.classList.toggle('prev',k===prev&&k!==cur);s.classList.toggle('on',k===cur)});
     tabs.forEach((t,k)=>{t.classList.remove('on');t.classList.toggle('seen',k<cur);t.setAttribute('aria-selected',k===cur)});
     void tabs[cur].offsetWidth;tabs[cur].classList.add('on');
-    hero.dataset.scene=cur;
+    hero.dataset.scene=cur;$$('.hh-bg').forEach((b,k)=>b.classList.toggle('on',k===cur));
     if(!first){
       jw.classList.add('out');chip.classList.add('swap');
       setTimeout(()=>{jw.classList.remove('out');jw.classList.add('pre');const c=CHIPS[cur];$('#chipK').textContent=c[0];$('#chipT').textContent=c[1];$('#chipS').textContent=c[2];$('#hhTemp').textContent=TEMP[cur];void jw.offsetWidth;jw.classList.remove('pre');chip.classList.remove('swap')},650);

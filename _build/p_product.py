@@ -1,9 +1,13 @@
 from tpl import *
 
 FLOWJS = ('/assets/js/flow.js',)
+BAND = {'flights':'clouds','passengers':'checkin','seats':'onboard','extras':'baggage','review':'fleet','confirmation':'sunset','trip':'tail','bp':'checkin','account':'flyer'}
+
+def band(title, img, kicker='Book with Ibom Air', sub=''):
+    return f'<section class="page-hero cine band">{cine_bg(img)}<div class="wrap"><div class="cine-copy"><span class="kicker light"><i></i>{kicker}</span><h1 class="display" style="font-size:clamp(30px,3.4vw,46px);margin-top:10px">{title}</h1>{f"<p class=lead style=margin-top:6px>{sub}</p>" if sub else ""}</div></div></section>'
 
 def flow_page(path, title, step_body, flow):
-    body = f'''<section class="paper" style="padding:36px 0 96px"><div class="wrap">
+    body = band(title, BAND.get(flow,'clouds')) + f'''<section class="paper" style="padding:36px 0 96px"><div class="wrap">
   <ol class="steps" id="steps"></ol>
   <div class="flow"><div>{step_body}</div><aside class="summary" id="summary"></aside></div>
 </div></section>'''
@@ -11,7 +15,7 @@ def flow_page(path, title, step_body, flow):
 
 def build():
     # Book landing
-    body = page_hero('Book a <em>flight</em>', 'Search sample schedules across our seven cities, choose a fare, pick seats and add bags — the full booking journey, redesigned.', [('Book',None)], kicker='Book') + f'''
+    body = page_hero('Book a <em>flight</em>', 'Search sample schedules across our seven cities, choose a fare, pick seats and add bags — the full booking journey, redesigned.', [('Book',None)], img='fleet', kicker='Book') + f'''
 <section class="paper" style="padding:0 0 80px;margin-top:-1px"><div class="wrap">{booking_widget()}</div></section>
 <section class="block" style="padding-top:40px"><div class="wrap">
   <div class="sec-head"><div><span class="kicker"><i></i>How booking works</span><h2 class="h2">Five calm <em>steps</em></h2></div></div>
@@ -77,7 +81,7 @@ def build():
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><a class="btn btn-line" href="/book/extras">← Back</a><button class="btn btn-primary" type="submit" id="payBtn">Pay</button></div>
   </form>''', 'review')
 
-    body = f'''<section class="paper" style="padding:40px 0 96px"><div class="wrap">
+    body = band('Booking <em>confirmed</em>', 'sunset', 'Thank you for flying with us') + f'''<section class="paper" style="padding:40px 0 96px"><div class="wrap">
   <div class="confirm-hero"><span class="kicker light"><i></i>Booking confirmed · demo</span><h1 class="h2" style="margin-top:14px">You're going to <em data-route>Lagos</em></h1><p style="opacity:.8;max-width:520px;margin-top:10px">A confirmation would be on its way to your email. Online check-in opens 24 hours before departure.</p><div class="ref"><small style="opacity:.7">Booking reference</small><b data-ref>6XK2PQ</b></div></div>
   <div class="flow"><div><h2 class="h3" style="margin:6px 0 16px">Your itinerary</h2><div id="tripLegs"></div><div class="card"><b>Passengers</b><ul data-pax style="margin:10px 0 0 18px;color:var(--ink-2)"></ul></div></div>
   <aside class="card" style="position:sticky;top:100px"><b>Total paid (demo)</b><div style="font-size:34px;font-weight:300;letter-spacing:-.03em;color:var(--deep);margin:6px 0 18px" data-total></div><div style="display:grid;gap:10px"><a class="btn btn-green" href="/manage-booking/trip">Manage this booking</a><a class="btn btn-line" href="/check-in">Check in</a><button class="btn btn-line demo-link" data-msg="Calendar export is part of the concept.">{ic('cal')} Add to calendar</button></div></aside></div>
@@ -96,7 +100,7 @@ def build():
 </div></section>'''
     page('/manage-booking/index.html', 'Manage booking', body, cur='book')
 
-    body = f'''<section class="paper" style="padding:40px 0 96px"><div class="wrap">
+    body = band('Manage your <em>trip</em>', 'tail', 'Manage booking') + f'''<section class="paper" style="padding:40px 0 96px"><div class="wrap">
   <nav class="crumbs" style="font-size:13px;color:var(--ink-3);margin-bottom:16px"><a href="/manage-booking">Manage booking</a> / Trip</nav>
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap"><div><span class="kicker"><i></i>Booking <span data-ref style="margin-left:4px">6XK2PQ</span></span><h1 class="display h1" style="font-size:clamp(34px,4vw,52px);margin-top:10px">Your trip to <em data-route></em></h1></div><span class="tag" style="height:32px;padding:0 14px">Confirmed</span></div>
   <div class="flow"><div><div id="tripLegs" style="margin-top:8px"></div><div class="card"><b>Passengers</b><ul data-pax style="margin:10px 0 0 18px;color:var(--ink-2)"></ul></div>
@@ -124,7 +128,7 @@ def build():
 </div></section>'''
     page('/check-in/index.html', 'Online check-in', body, cur='book')
 
-    body = f'''<section class="paper" style="padding:48px 0 96px"><div class="wrap">
+    body = band('Ready to <em>board</em>', 'checkin', 'Online check-in') + f'''<section class="paper" style="padding:48px 0 96px"><div class="wrap">
   <div style="text-align:center;margin-bottom:28px"><span class="kicker"><i></i>You're checked in · demo</span><h1 class="display" style="font-size:clamp(30px,3.6vw,46px);margin-top:12px">Your boarding <em>pass</em></h1></div>
   <div class="bp"><div class="bp-top"><img src="/assets/img/logo-light.png" alt="Ibom Air"><span style="font-size:13px;opacity:.8">Economy</span></div>
     <div class="bp-route"><div><b id="bpFrom">QUO</b><span id="bpFromC">Uyo</span></div><svg viewBox="0 0 24 24">{I['plane']}</svg><div style="text-align:right"><b id="bpTo">LOS</b><span id="bpToC">Lagos</span></div></div>
@@ -136,7 +140,7 @@ def build():
     page('/check-in/boarding-pass.html', 'Boarding pass', body, cur='book', scripts=FLOWJS, flow='bp')
 
     # Flight status
-    body = page_hero('Flight <em>status</em>', 'Today\'s departures and arrivals across the network.', [('Flight status',None)], kicker='Live board') + f'''
+    body = page_hero('Flight <em>status</em>', 'Today\'s departures and arrivals across the network.', [('Flight status',None)], img='sunset', kicker='Live board') + f'''
 <section class="block" style="padding-top:48px"><div class="wrap">
   <form id="statusForm" class="card status-form">
     <div class="fld box"><label>From</label><select name="from" data-cities="QUO"></select></div>
@@ -149,7 +153,7 @@ def build():
 
     # Flyer account (sample)
     acts = [('5 Dec 2026','QUO → LOS · QI 0312','+1,850'),('28 Nov 2026','LOS → QUO · QI 0315','+1,850'),('14 Nov 2026','Date change','−3,000'),('2 Nov 2026','QUO → ABV · QI 0322','+2,100'),('19 Oct 2026','Patronage bonus','+1,000')]
-    body = f'''<section class="paper" style="padding:44px 0 96px"><div class="wrap">
+    body = band('My Ibom <em>Flyer</em>', 'flyer', 'Member account · sample') + f'''<section class="paper" style="padding:44px 0 96px"><div class="wrap">
   <div class="callout warn" style="margin-bottom:24px">{ic('info')}<span>This is a <b>sample member account</b> to show the redesigned experience. There's no real log-in on this concept site.</span></div>
   <div class="dash-top">
     <div class="card"><span class="kicker"><i></i>Welcome back</span><h1 class="display" style="font-size:clamp(32px,3.6vw,46px);margin:12px 0 4px">Ada <em>Okon</em></h1><p class="note" style="margin:0">Member QI 0042 7719 · Green Flyer</p>
