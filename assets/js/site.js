@@ -1,0 +1,88 @@
+/* Ibom Air concept — shared behaviour */
+(function(){
+const IMG_BASE='https://www.ibomair.com/wp-content/uploads/';
+const IMG={
+  fleet:'2020/07/Ibom-Air-Fleet-scaled.jpg', jet:'revslider/homesliderv3/A220-300-takeoff.png', crj:'2024/04/CRJ-900-takeoofpng.png',
+  clouds:'2023/06/blue-sky-white-clouds-view-from-plane.jpg', sky:'2024/02/white-cloud-blue-sky-scaled.jpg',
+  sunset:'2021/05/runway-airport-sunset-sun-light-sky-blue-gradient-yellow-color-cumulus-clouds.jpg',
+  onboard:'2018/12/On-Board-1024x683.jpg', tail:'2019/01/ibom-air-aircraft-tail-1024x480.jpg', flyer:'2021/01/ibom-flyer-bannerv3.jpg',
+  checkin:'2018/12/check-in-1024x682.jpg', baggage:'2018/12/baggage-1024x684.jpg', schedule:'2019/01/schedule-1024x480.jpg',
+  updates:'2019/02/Updates-1024x683.jpg', assist:'2019/02/Assistance-1024x768.jpg', faq:'2019/02/question-mark-1872634_960_720.jpg',
+  bottom:'2023/04/Home-Bottom-Image.jpg', iosabg:'2023/04/Ibom-Air-IOSA-Certification-Slider-bg.jpg',
+  uyo:'2018/11/Ibibio-Museum-570x400.jpg', abuja:'2018/11/national-assembly-570x400.jpg', accra:'2023/09/tourthumb-103111-570x400.jpg',
+  calabar:'2020/03/Calabar-Bronze-Hands-570x400.jpg', enugu:'2020/09/Coal-City-Enugu-570x400.jpg', lagos:'2016/08/lagos-570x400.jpg',
+  ph:'2021/05/Port_Harcourt_Pleasure_Park_-_Talking_a_walk-570x400.jpg',
+  news1:'2026/11/Ibom-Air-Sustainability-Press-Release-11.20.26-2-570x400.webp', news2:'2026/11/BOARD-OF-IBOM-AIR-ANNOUNCES-CHANGES-TO-THE-BOARD-2-570x400.webp',
+  news3:'2026/11/WhatsApp-Image-2026-10-05-at-1.29.40-AM.jpeg', iosa:'2024/04/IBOM-AIR-IOSA-IATA-MEMBER-300x237.png'
+};
+for(const k in IMG) IMG[k]=IMG_BASE+IMG[k];
+window.IMG=IMG;
+
+const CITIES=[['QUO','Uyo','Victor Attah Int\'l'],['LOS','Lagos','Murtala Muhammed'],['ABV','Abuja','Nnamdi Azikiwe'],['ACC','Accra','Kotoka Int\'l'],['CBQ','Calabar','Margaret Ekpo'],['ENU','Enugu','Akanu Ibiam'],['PHC','Port Harcourt','Port Harcourt Int\'l']];
+window.CITIES=CITIES;
+window.cityName=c=>(CITIES.find(x=>x[0]===c)||[c,c])[1];
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+window.$=$;window.$$=$$;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;window.REDUCE=reduce;
+
+/* photos */
+function paint(root=document){
+  $$('[data-img]',root).forEach(el=>{if(IMG[el.dataset.img])el.style.backgroundImage=`url('${IMG[el.dataset.img]}')`});
+  $$('img[data-src]',root).forEach(el=>{if(IMG[el.dataset.src])el.src=IMG[el.dataset.src]});
+}
+window.paint=paint;paint();
+
+/* toast */
+let tt;window.toast=m=>{const t=$('#toast');if(!t)return;t.firstChild.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3000)};
+document.addEventListener('click',e=>{const a=e.target.closest('.demo-link');if(a){e.preventDefault();toast(a.dataset.msg||'Part of the concept — not wired up in this demo.')}});
+$$('form.demo').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();toast(f.dataset.msg||"Demo only — nothing is sent or stored.")}));
+
+/* mega menu */
+const items=$$('.menu>li.has-mega'),scrim=$('.scrim');let closeT;
+function closeAll(){items.forEach(i=>{i.classList.remove('open');i.querySelector('button').setAttribute('aria-expanded','false')});scrim&&scrim.classList.remove('on')}
+function open(li){items.forEach(i=>i!==li&&i.classList.remove('open'));li.classList.add('open');li.querySelector('button').setAttribute('aria-expanded','true');scrim&&scrim.classList.add('on')}
+items.forEach(li=>{
+  const b=li.querySelector('button');
+  b.addEventListener('click',()=>li.classList.contains('open')?closeAll():open(li));
+  li.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){clearTimeout(closeT);open(li)}});
+  li.addEventListener('mouseleave',()=>{if(matchMedia('(hover:hover)').matches){closeT=setTimeout(closeAll,180)}});
+});
+scrim&&scrim.addEventListener('click',closeAll);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();closeDrawer()}});
+
+/* drawer */
+const burger=$('.burger'),drawer=$('.drawer');
+function closeDrawer(){if(!drawer)return;drawer.classList.remove('open');burger&&burger.setAttribute('aria-expanded','false');scrim&&scrim.classList.remove('on')}
+burger&&burger.addEventListener('click',()=>{drawer.classList.add('open');burger.setAttribute('aria-expanded','true');scrim&&scrim.classList.add('on')});
+$('.d-close')&&$('.d-close').addEventListener('click',closeDrawer);
+scrim&&scrim.addEventListener('click',closeDrawer);
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+window.observeReveal=root=>$$('.rv',root||document).forEach(el=>io.observe(el));observeReveal();
+
+/* rails */
+$$('[data-rail]').forEach(b=>b.addEventListener('click',()=>{const r=document.getElementById(b.dataset.rail);r.scrollBy({left:+b.dataset.dir*r.clientWidth*.8,behavior:'smooth'})}));
+
+/* booking widget */
+const iso=d=>{const x=new Date();x.setDate(x.getDate()+d);return x.toISOString().slice(0,10)};window.isoIn=iso;
+const opts=(sel)=>CITIES.map(c=>`<option value="${c[0]}"${c[0]===sel?' selected':''}>${c[1]} (${c[0]})</option>`).join('');
+$$('[data-cities]').forEach(s=>{s.innerHTML=opts(s.dataset.cities)});
+$$('input[type=date][data-in]').forEach(i=>{i.value=iso(+i.dataset.in);i.min=iso(0)});
+$$('.bw-tab').forEach(t=>t.addEventListener('click',()=>{const w=t.closest('.bw');$$('.bw-tab',w).forEach(x=>x.setAttribute('aria-selected',x===t));$$('.bw-panel',w).forEach(p=>p.hidden=p.dataset.panel!==t.dataset.tab)}));
+$$('.swap').forEach(s=>s.addEventListener('click',()=>{const w=s.closest('.od');const [a,b]=$$('select',w);const v=a.value;a.value=b.value;b.value=v}));
+$$('input[name=trip]').forEach(r=>r.addEventListener('change',()=>{const ret=$('#bw-ret');if(ret)ret.closest('.fld').style.opacity=r.value==='ow'&&r.checked?'.35':'1'}));
+const fs=$('#flightSearch');
+fs&&fs.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(fs);
+  if(f.get('from')===f.get('to')){toast('Choose two different cities.');return}
+  const [pax,cabin]=(f.get('pax')||'1-Y').split('-');
+  const q=new URLSearchParams({from:f.get('from'),to:f.get('to'),dep:f.get('dep'),ret:f.get('trip')==='ow'?'':f.get('ret'),pax,cabin});
+  location.href='/book/flights?'+q});
+const mf=$('#manageForm');mf&&mf.addEventListener('submit',e=>{e.preventDefault();location.href='/manage-booking/trip'});
+const cf=$('#checkinForm');cf&&cf.addEventListener('submit',e=>{e.preventDefault();location.href='/check-in/boarding-pass'});
+const sf=$('#statusForm');sf&&sf.addEventListener('submit',e=>{e.preventDefault();location.href='/flight-status?'+new URLSearchParams(new FormData(sf))});
+
+/* current year */
+$$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
+})();
