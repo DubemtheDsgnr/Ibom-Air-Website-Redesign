@@ -16,13 +16,15 @@ Open `index.html` in a browser to view the site. No build step.
 
 ## The homepage
 
-- **Hero** — fleet photography with the A220 in front, plus a booking widget (Flights, Manage booking, Check-in)
-- **Our story** — four scroll-driven chapters; a route map draws each network expansion out of Uyo as you read
-- **Where we fly** — all seven destinations, each card pre-fills the booking widget
+- **Hero carousel** — three photographic slides with the A220 flying across
+- **Booking widget** — Book a flight, Manage booking, Check in and Flight status tabs
+- **Go where it's happening** — a scrolling rail of offers and stories
+- **Places we think you'll love** — destination cards filtered by departure city; each pre-fills the booking widget
+- **Experience** — cabin comfort and before-you-fly essentials
+- **Our story** — four scroll-driven chapters; a route map draws each network expansion out of Uyo
 - **The film** — embedded and playable, with scrubbing
-- **Ibom Flyer** — Green, Orange and Top tiers
-- **Before you fly** — check-in times, baggage allowances and assistance notice, as animated figures
-- **News, help and newsletter**
+- **Ibom Flyer**, **Help**, **News** and newsletter
+- **Mega-footer** with contacts and service hours
 
 Responsive down to mobile, and respects `prefers-reduced-motion`.
 
@@ -38,10 +40,9 @@ Five scenes: *Every journey begins with a welcome* → *Born in Uyo* → seven r
 | Brand green | `#005337` (sampled from the logo) |
 | Deep green | `#00291B` |
 | Cream | `#FBF6F0` |
-| Display type | Inter Display, Black |
-| Accent type | Instrument Serif, Italic |
+| Typeface | Inter (300 for headlines, 600 for accents) |
 
-Heavy display headlines paired with italic serif accents, pill buttons and large rounded cards.
+Layout follows the conventions of leading full-service airline sites: a full-bleed photographic hero carousel, a tabbed booking widget overlapping it, an offers rail, destination cards, and a mega-footer. Light headlines with a bold orange accent word, pill buttons and large rounded cards.
 
 ## Roadmap
 

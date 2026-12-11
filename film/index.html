@@ -1,21 +1,21 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ibom Air — Concept Film</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#host{position:absolute;width:1920px;height:1080px;left:50%;top:50%}.f-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;font-family:"Inter Display","Inter",system-ui,sans-serif;color:#fff;background:#00291B;-webkit-font-smoothing:antialiased}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#host{position:absolute;width:1920px;height:1080px;left:50%;top:50%}.f-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;font-family:"Inter",system-ui,sans-serif;color:#fff;background:#00291B;-webkit-font-smoothing:antialiased}
 .f-stage *{box-sizing:border-box}
 .f-s{position:absolute;inset:0;overflow:hidden;will-change:clip-path,transform}
 .f-bg{position:absolute;inset:-4%;width:108%;height:108%;background-size:cover;background-position:center;will-change:transform}
 .f-shade{position:absolute;inset:0}
-.f-serif{font-family:"Instrument Serif","Crimson Text",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}
-.f-black{font-weight:900;letter-spacing:-0.045em;line-height:.9}
+.f-serif{font-family:"Inter",sans-serif;font-style:normal;font-weight:600;letter-spacing:-0.035em}
+.f-black{font-weight:300;letter-spacing:-0.035em;line-height:1}
 .f-o{color:#F17012}
 .f-bug{position:absolute;left:96px;top:72px;height:86px;z-index:20}
 /* S1 */
 .f-s1 .f-shade{background:linear-gradient(90deg,rgba(0,41,27,.82) 0%,rgba(0,41,27,.45) 55%,rgba(0,41,27,.05) 100%)}
 .f-lines{position:absolute;left:150px;top:300px}
 .f-line{overflow:hidden;height:186px}
-.f-line span{display:block;font-size:176px;font-weight:900;letter-spacing:-0.05em;line-height:1;white-space:nowrap}
-.f-line em{font-family:"Instrument Serif","Crimson Text",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-0.01em;font-size:200px;color:#F17012}
+.f-line span{display:block;font-size:170px;font-weight:300;letter-spacing:-0.04em;line-height:1.05;white-space:nowrap}
+.f-line em{font-style:normal;font-weight:600;letter-spacing:-0.045em;color:#F17012}
 .f-tag{position:absolute;left:156px;top:860px;font:700 26px "Inter";letter-spacing:.22em;color:rgba(255,255,255,.85)}
 /* S2 */
 .f-s2 .f-shade{background:linear-gradient(180deg,rgba(0,41,27,.78) 0%,rgba(0,41,27,.25) 45%,rgba(0,41,27,0) 70%)}
@@ -24,8 +24,8 @@
 /* S3 */
 .f-s3{background:#005337}
 .f-s3 .f-h{position:absolute;left:140px;top:190px;font-size:150px;color:#fff}
-.f-s3 .f-h em{color:#F17012;font-size:165px}
-.f-s3 .f-sub{position:absolute;left:146px;top:510px;font:500 36px "Inter";color:rgba(255,255,255,.78);max-width:560px;line-height:1.3}
+.f-s3 .f-h em{color:#F17012}
+.f-s3 .f-sub{position:absolute;left:146px;top:545px;font:500 36px "Inter";color:rgba(255,255,255,.78);max-width:560px;line-height:1.3}
 .f-map{position:absolute;inset:0}
 .f-city{font:700 30px "Inter";fill:#fff}
 /* S4 */
@@ -35,7 +35,7 @@
 .f-card{width:520px;height:360px;border-radius:40px;background:#fff;color:#005337;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
 .f-card:nth-child(2){background:#F17012;color:#00291B}
 .f-card:nth-child(3){background:#005337;color:#fff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
-.f-num{font-size:170px;font-weight:900;letter-spacing:-0.05em;line-height:.85}
+.f-num{font-size:170px;font-weight:300;letter-spacing:-0.05em;line-height:.85}
 .f-num small{font-size:70px;letter-spacing:-0.02em}
 .f-lab{font:600 34px "Inter";line-height:1.2}
 /* S5 */
@@ -43,7 +43,7 @@
 .f-jet{position:absolute;left:0;top:0;width:1100px;will-change:transform;filter:drop-shadow(0 30px 30px rgba(0,0,0,.25))}
 .f-end{position:absolute;inset:0;background:#FBF6F0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .f-logo{width:980px}
-.f-tagline{font-size:104px;color:#005337;margin-top:34px}
+.f-tagline{font-size:84px;font-weight:300;letter-spacing:-0.03em;color:#005337;margin-top:34px}
 .f-note{position:absolute;bottom:70px;font:500 24px "Inter";color:rgba(0,83,55,.6);letter-spacing:.06em}
 .f-ul{position:absolute;left:0;top:0}
 </style></head>
@@ -71,24 +71,24 @@ window.IbomFilm = (function(){
       <div class="f-lines"><div class="f-line"><span>Every journey</span></div><div class="f-line"><span>begins with</span></div><div class="f-line"><span>a <em>welcome.</em></span></div></div>
       <div class="f-tag">A STORY IN FIVE SCENES</div></section>
     <section class="f-s f-s2">${bg(A.fleet)}<div class="f-shade"></div>
-      <div class="f-h f-black">Born in <span class="f-serif f-o" style="font-size:205px">Uyo.</span></div>
+      <div class="f-h f-black">Born in <span class="f-serif f-o" >Uyo.</span></div>
       <div class="f-sub">Since 2019, carrying Akwa Ibom's warmth across Nigeria and West Africa.</div></section>
     <section class="f-s f-s3"><svg class="f-map" viewBox="0 0 1920 1080">
       <defs><pattern id="fdots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="rgba(255,255,255,.12)"/></pattern></defs>
       <rect width="1920" height="1080" fill="url(#fdots)"/>
       <path d="M560 800 C780 810 1000 700 1168 700 C1340 700 1440 905 1600 925 C1690 935 1720 895 1800 905 L1920 890" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
-      <text x="1130" y="905" class="f-serif" font-size="40" fill="rgba(255,255,255,.55)">Gulf of Guinea</text>
+      <text x="1130" y="905" font-family="Inter" font-size="34" font-style="italic" font-weight="300" fill="rgba(255,255,255,.55)">Gulf of Guinea</text>
       ${routes.map((d,i)=>`<path class="frt" d="${d}" fill="none" stroke="#F17012" stroke-width="5" stroke-linecap="round"/>`).join('')}
       ${pts.map((p,i)=>`<g class="fct"><circle r="${i?13:20}" fill="${i?'#F17012':'#fff'}"/><circle r="${i?26:40}" fill="none" stroke="${i?'#F17012':'#fff'}" stroke-width="2" opacity=".5"/><text class="f-city" x="${CITIES[i][3]}" y="${CITIES[i][4]}" text-anchor="${CITIES[i][5]}">${CITIES[i][0]}</text></g>`).join('')}
       <circle id="fdot" r="9" fill="#fff"/></svg>
       <div class="f-h f-black">Seven cities.<br><em class="f-serif">One standard.</em></div>
       <div class="f-sub">From our home at Victor Attah International to Lagos, Abuja and across the Gulf to Accra.</div></section>
-    <section class="f-s f-s4">${bg(A.onboard)}<div class="f-shade"></div><div class="f-h f-black">Thoughtful from<br>check-in to <span class="f-serif f-o" style="font-size:150px">touchdown.</span></div>
+    <section class="f-s f-s4">${bg(A.onboard)}<div class="f-shade"></div><div class="f-h f-black">Thoughtful from<br>check-in to <span class="f-serif f-o" >touchdown.</span></div>
       <div class="f-cards"><div class="f-card"><div class="f-num" data-n="24">0<small>h</small></div><div class="f-lab">Online check-in opens<br>before you fly</div></div>
       <div class="f-card"><div class="f-num" data-n="20">0<small>kg</small></div><div class="f-lab">Checked baggage<br>in Economy</div></div>
       <div class="f-card"><div class="f-num">IOSA</div><div class="f-lab">Certified operator —<br>safety, audited</div></div></div></section>
     <section class="f-s f-s5">${bg(A.sunset)}<div class="f-shade"></div><img class="f-jet" src="${A.jet}" alt="">
-      <div class="f-end"><img class="f-logo" src="${A.logo}" alt="Ibom Air"><div class="f-tagline f-serif">A New Experience.</div>
+      <div class="f-end"><img class="f-logo" src="${A.logo}" alt="Ibom Air"><div class="f-tagline">A New Experience.</div>
       <svg class="f-ul" width="1920" height="1080"><path id="ful" d="M560 860 C820 900 1100 900 1360 860" fill="none" stroke="#F17012" stroke-width="5" stroke-linecap="round"/></svg>
       <div class="f-note">UNOFFICIAL CONCEPT FILM · NOT AFFILIATED WITH IBOM AIR</div></div></section>
     <img class="f-bug" src="${A.logoLight}" alt="">`;
