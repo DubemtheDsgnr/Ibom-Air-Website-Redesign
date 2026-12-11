@@ -2,11 +2,32 @@
 (function(){
 const $=window.$,$$=window.$$,reduce=window.REDUCE;
 
-/* porthole hero slides */
-const slides=$$('.hh-win .slide'),dots=$$('.hh-dots button'),caps=$$('[data-cap-i]');let cur=0,timer;
-function go(i){if(!slides.length)return;cur=(i+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle('on',k===cur));dots.forEach((d,k)=>d.classList.toggle('on',k===cur));caps.forEach((c,k)=>c.hidden=k!==cur);clearTimeout(timer);if(!reduce)timer=setTimeout(()=>go(cur+1),6000)}
-dots.forEach((d,i)=>d.onclick=()=>go(i));go(0);
-const jet=$('.hh-jet');jet&&addEventListener('scroll',()=>{const y=Math.min(scrollY,700);jet.style.translate=`${y*.3}px ${-y*.25}px`},{passive:true});
+/* changing hero */
+const hero=$('.home-hero');
+if(hero){
+  const scenes=$$('.hh-scene'),slides=$$('.hh-win .slide'),tabs=$$('.hh-tabs button'),jw=$('.hh-jetwrap'),chip=$('.hh-chip');
+  const CHIPS=[['Now boarding','QI · Uyo → Lagos','Gate 2 · On time'],['New route','QI · Uyo → Accra','Kotoka Terminal 3'],['Certified','IOSA · IATA member','Independently audited'],['Ibom Flyer','+1,850 gold stars','Uyo → Lagos, Economy']];
+  const TEMP=['Uyo · 29°','Accra · 31°','FL 330 · −45°','Lagos · 30°'];
+  const DUR=7000;let cur=0,timer,first=true;hero.style.setProperty('--dur',DUR+'ms');
+  function go(i){
+    const prev=cur;cur=(i+scenes.length)%scenes.length;
+    scenes.forEach((s,k)=>s.classList.toggle('on',k===cur));
+    slides.forEach((s,k)=>{s.classList.toggle('prev',k===prev&&k!==cur);s.classList.toggle('on',k===cur)});
+    tabs.forEach((t,k)=>{t.classList.remove('on');t.classList.toggle('seen',k<cur);t.setAttribute('aria-selected',k===cur)});
+    void tabs[cur].offsetWidth;tabs[cur].classList.add('on');
+    hero.dataset.scene=cur;
+    if(!first){
+      jw.classList.add('out');chip.classList.add('swap');
+      setTimeout(()=>{jw.classList.remove('out');jw.classList.add('pre');const c=CHIPS[cur];$('#chipK').textContent=c[0];$('#chipT').textContent=c[1];$('#chipS').textContent=c[2];$('#hhTemp').textContent=TEMP[cur];void jw.offsetWidth;jw.classList.remove('pre');chip.classList.remove('swap')},650);
+    }
+    first=false;clearTimeout(timer);if(!reduce)timer=setTimeout(()=>go(cur+1),DUR);
+  }
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>go(i)));
+  const vis=$('.hh-visual');
+  [vis,$('.hh-copy')].forEach(el=>{el.addEventListener('mouseenter',()=>{hero.classList.add('paused');clearTimeout(timer)});el.addEventListener('mouseleave',()=>{hero.classList.remove('paused');clearTimeout(timer);if(!reduce)timer=setTimeout(()=>go(cur+1),2500)})});
+  go(0);
+  addEventListener('scroll',()=>{const y=Math.min(scrollY,700);vis.style.transform=`translateY(${y*.06}px)`},{passive:true});
+}
 
 /* story map */
 const ss=$('#storySvg');

@@ -63,13 +63,13 @@ MEGA = [
   ], ('onboard','Comfort, considered','See what\'s on board','/travel-information/on-board')),
  ('Ibom Flyer', 'flyer', [
    ('Ibom Flyer', [('Overview','/ibom-flyer'),('Tiers & benefits','/ibom-flyer#tiers'),('Spend gold stars','/ibom-flyer#spend')]),
-   ('Members', [('My account (sample)','/ibom-flyer/account'),('Terms & conditions','/ibom-flyer/terms'),('Flyer support','mailto:ibomflyersupport@ibomair.com')]),
+   ('Members', [('Log in','/account/login'),('Create an account','/account/create'),('My account (sample)','/ibom-flyer/account'),('Terms & conditions','/ibom-flyer/terms')]),
    ('', []),
   ], ('flyer','Fly more. Be known.','Join Ibom Flyer','/ibom-flyer')),
  ('About', 'about', [
    ('Ibom Air', [('Corporate profile','/about'),('On-time performance','/about/on-time-performance'),('News & updates','/about/news'),('The film','/film')]),
+   ('Blog corner', [('All stories','/blog'),('Travel guides','/blog?c=Guides'),('Travel tips','/blog?c=Tips'),('Ibom Air news','/blog?c=News')]),
    ('Get in touch', [('Contact us','/contact'),('Feedback','/feedback'),('Careers','/about/careers')]),
-   ('', []),
   ], ('fleet','A world-class African regional airline','Corporate profile','/about')),
 ]
 
@@ -116,10 +116,12 @@ def header(cur):
   <a href="/" class="logo" aria-label="Ibom Air home"><img src="/assets/img/logo.png" alt="Ibom Air" width="116" height="38"></a>
   <ul class="menu">{mega_html(cur)}</ul>
   <div class="nav-r">
-    <a class="icon-btn" href="/faqs">{ic("q")}Help</a>
+    <a class="icon-btn" href="/faqs">{ic("q")}<span class="t">Help</span></a>
     <button class="icon-btn demo-link" data-msg="Site search is part of the concept.">{ic("search")}<span class="sr">Search</span></button>
-    <button class="icon-btn demo-link" data-msg="Language and currency switching is part of the concept.">{ic("globe")}NG · EN</button>
-    <a class="btn btn-green btn-sm" href="/ibom-flyer/account">{ic("user")}Ibom Flyer</a>
+    <button class="icon-btn demo-link" data-msg="Language and currency switching is part of the concept.">{ic("globe")}<span class="t">NG · EN</span></button>
+    <span class="nav-sep"></span>
+    <a class="icon-btn" href="/account/login">{ic("user")}Log in</a>
+    <a class="btn btn-green btn-sm" href="/account/create">Create account</a>
   </div>
   <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
 </div></header>
@@ -127,7 +129,7 @@ def header(cur):
 <nav class="drawer" aria-label="Mobile">
   <div class="d-head"><img src="/assets/img/logo.png" alt="Ibom Air"><button class="d-close" aria-label="Close menu">×</button></div>
   {drawer_html()}
-  <div class="d-cta"><a class="btn btn-primary" href="/book">Book a flight</a><a class="btn btn-line" href="/manage-booking">Manage booking</a><a class="btn btn-line" href="/check-in">Check in</a></div>
+  <div class="d-cta"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn btn-line" href="/account/login">Log in</a><a class="btn btn-green" href="/account/create">Create account</a></div><a class="btn btn-primary" href="/book">Book a flight</a><a class="btn btn-line" href="/manage-booking">Manage booking</a><a class="btn btn-line" href="/check-in">Check in</a></div>
 </nav>'''
 
 def footer():
@@ -135,14 +137,14 @@ def footer():
       ('Book & manage',[('Book a flight','/book'),('Manage booking','/manage-booking'),('Online check-in','/check-in'),('Flight status','/flight-status'),('Destinations','/destinations')]),
       ('Travel information',[('Baggage','/travel-information/baggage'),('On board','/travel-information/on-board'),('Restricted items','/travel-information/restricted-items'),('Special assistance','/travel-information/assistance'),('FAQs','/faqs')]),
       ('Policies',[('Refund policy','/travel-information/refund-policy'),('Ticket change policy','/travel-information/ticket-change-policy'),('No-show policy','/travel-information/no-show-policy'),('Conditions of carriage','/travel-information/conditions-of-carriage'),('GDS policy','/travel-information/gds-policy'),('ADM policy','/travel-information/adm-policy')]),
-      ('Ibom Air',[('Corporate profile','/about'),('On-time performance','/about/on-time-performance'),('News','/about/news'),('Careers','/about/careers'),('Ibom Flyer','/ibom-flyer'),('Contact us','/contact'),('Feedback','/feedback')]),
+      ('Ibom Air',[('Corporate profile','/about'),('On-time performance','/about/on-time-performance'),('Blog','/blog'),('News','/about/news'),('Careers','/about/careers'),('Ibom Flyer','/ibom-flyer'),('Contact us','/contact'),('Feedback','/feedback')]),
     ]
     c = ''.join(f'<div><h4>{h}</h4><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{t}</a></li>" for t,u in ls)}</ul></div>' for h,ls in cols)
     so = ''.join(f'<a href="#" class="demo-link" aria-label="{k}"><svg viewBox="0 0 24 24">{v}</svg></a>' for k,v in SOCIAL.items())
     return f'''<footer class="site-footer"><div class="wrap">
   <div class="foot-top"><div><img class="lg" src="/assets/img/logo-light.png" alt="Ibom Air"><p>Akwa Ibom's own airline, flying across Nigeria and on to Accra since 2019 — with the warmth you'd expect from home.</p></div><div class="foot-cols">{c}</div></div>
   <div class="foot-mid"><div class="contact"><div><b>Reservations</b><span>reservations@ibomair.com</span></div><div><b>Customer service</b><span>+234 700 123 594 266 · 7am–5pm WAT</span></div><div><b>Head office</b><span>Victor Attah Int'l Airport, Uyo</span></div></div><img class="iosa" data-src="iosa" alt="IOSA registered operator · IATA member"></div>
-  <div class="foot-bottom"><span>Concept redesign · <span data-year>2026</span> · Not affiliated with Ibom Air. Logo, photography and policy content © Ibom Air.</span><div class="socials">{so}</div></div>
+  <div class="foot-bottom"><span>Concept redesign · <span data-curyear>2026</span> · Not affiliated with Ibom Air. Logo, photography and policy content © Ibom Air.</span><div class="socials">{so}</div></div>
 </div></footer>
 <div class="toast" id="toast"><span>Demo only.</span></div>'''
 

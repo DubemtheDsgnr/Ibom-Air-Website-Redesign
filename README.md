@@ -6,16 +6,18 @@ Unofficial concept redesign of Ibom Air's website and booking product, from the 
 
 > **Concept work.** Not affiliated with or endorsed by Ibom Air. Schedules, fares, statuses and the member account are **sample data**. Payments are switched off and no form sends or stores anything.
 
-## Site map (46 pages)
+## Site map (57 pages)
 
 | Area | Pages |
 | --- | --- |
-| Home | `/` — porthole hero, boarding-pass booking widget, destinations, stories, experience, route-map story, film, Ibom Flyer, help, news |
+| Home | `/` — changing four-scene hero, boarding-pass booking widget, destinations, stories, experience, route-map story, film, Ibom Flyer, help, news |
 | Booking product | `/book` → `/book/flights` → `/book/passengers` → `/book/seats` → `/book/extras` → `/book/review` → `/book/confirmation` |
 | Manage & travel | `/manage-booking`, `/manage-booking/trip`, `/check-in`, `/check-in/boarding-pass`, `/flight-status` |
 | Destinations | `/destinations` + Uyo, Lagos, Abuja, Accra, Calabar, Enugu, Port Harcourt |
 | Travel information | `/travel-information` + online check-in, baggage, restricted items, assistance, on board, Fulcrum magazine, refund, ticket change, no-show, conditions of carriage, GDS and ADM policies |
 | Ibom Flyer | `/ibom-flyer`, `/ibom-flyer/account` (sample member), `/ibom-flyer/terms` |
+| Accounts | `/account/login`, `/account/create` — concept screens with sample values (no credentials collected) |
+| Blog corner | `/blog` + 9 stories: city guides, travel tips and Ibom Air news |
 | About | `/about`, `/about/on-time-performance`, `/about/news`, `/about/careers`, `/contact`, `/feedback`, `/faqs`, `/film`, `404` |
 
 ## Design

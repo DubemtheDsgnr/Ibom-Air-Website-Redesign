@@ -1,4 +1,5 @@
 from tpl import *
+from p_blog import corner_html
 
 def build():
     tickets = ''.join(f'''<a class="ticket rv d{i%3}" href="/destinations/{d[0]}" style="--notch:var(--paper)">
@@ -14,24 +15,30 @@ def build():
     help_html = ''.join(f'<a href="{u}" class="rv">{"<span class=ic>"+ic(k)+"</span>"}<div><b>{t}</b><span>{s}</span></div><span class="arr">→</span></a>' for k,t,s,u in help_items)
 
     body = f'''
-<section class="home-hero">
+<section class="home-hero" data-scene="0">
   <div class="wrap hh-grid">
     <div class="hh-copy">
-      <span class="kicker"><i></i>Akwa Ibom's own airline · since 2019</span>
-      <h1 class="display h1">Fly the warmth of <em>Akwa Ibom.</em></h1>
-      <p class="lead">Seven cities, one standard of care. From Uyo across Nigeria and on to Accra — on time, every time we can.</p>
-      <div class="hh-cta"><a href="#book" class="btn btn-primary">Book a flight <span class="arr">→</span></a><a href="/film" class="btn btn-line">▶&nbsp; Watch our story</a></div>
-      <div class="hh-meta"><div><b>7</b><span>cities</span></div><div><b>IOSA</b><span>certified operator</span></div><div><b>A220</b><span>&amp; CRJ900 fleet</span></div></div>
+      <div class="hh-stack">
+        <div class="hh-scene on"><span class="kicker"><i></i>Akwa Ibom's own airline · since 2019</span><h1 class="display h1">Fly the warmth of <em>Akwa Ibom.</em></h1><p class="lead">Seven cities, one standard of care. From Uyo across Nigeria and on to Accra — on time, every time we can.</p><div class="hh-cta"><a href="#book" class="btn btn-primary">Book a flight <span class="arr">→</span></a><a href="/film" class="btn btn-line">▶&nbsp; Watch our story</a></div></div>
+        <div class="hh-scene"><span class="kicker"><i></i>International · Ghana</span><h2 class="display h1">Accra is <em>calling.</em></h2><p class="lead">Our first international city — markets, music and the Gulf of Guinea coast, with our own office at Kotoka Terminal 3.</p><div class="hh-cta"><a href="/book/flights?from=QUO&to=ACC" class="btn btn-primary">Find flights to Accra <span class="arr">→</span></a><a href="/blog/first-time-in-accra" class="btn btn-line">Read the guide</a></div></div>
+        <div class="hh-scene"><span class="kicker"><i></i>IOSA registered · IATA member</span><h2 class="display h1">Safety, <em>audited.</em></h2><p class="lead">A modern fleet of Airbus A220s and Bombardier CRJ900s, flown to world-class standards and independently certified.</p><div class="hh-cta"><a href="/about" class="btn btn-primary">Our standards <span class="arr">→</span></a><a href="/about/on-time-performance" class="btn btn-line">On-time performance</a></div></div>
+        <div class="hh-scene"><span class="kicker"><i></i>Ibom Flyer</span><h2 class="display h1">Fly more. <em>Be known.</em></h2><p class="lead">Earn gold stars from your very first flight and spend them on tickets, upgrades and date changes.</p><div class="hh-cta"><a href="/account/create" class="btn btn-primary">Create an account <span class="arr">→</span></a><a href="/ibom-flyer" class="btn btn-line">How it works</a></div></div>
+      </div>
+      <div class="hh-tabs" role="tablist" aria-label="Featured stories">
+        <button class="on" role="tab"><i></i><b>01</b>Welcome</button><button role="tab"><i></i><b>02</b>Accra</button><button role="tab"><i></i><b>03</b>Safety</button><button role="tab"><i></i><b>04</b>Ibom Flyer</button>
+      </div>
     </div>
     <div class="hh-visual">
       <div class="hh-win">
         <div class="slide on">{ph('clouds')}</div>
+        <div class="slide">{ph('accra')}</div>
         <div class="slide">{ph('fleet','', 'background-position:62% 60%')}</div>
         <div class="slide">{ph('sunset')}</div>
-        <div class="hh-dots"><button class="on" aria-label="Photo 1"></button><button aria-label="Photo 2"></button><button aria-label="Photo 3"></button></div>
+        <div class="hh-alt"><span>FL 330</span><span id="hhTemp">Uyo · 29°</span></div>
       </div>
-      <img class="hh-jet" data-src="jet" alt="Ibom Air Airbus A220-300">
-      <div class="hh-chip"><span class="live">Now boarding</span><b>QI · Uyo → Accra</b>Gate 2 · Kotoka T3 arrival</div>
+      <div class="hh-jetwrap"><img class="hh-jet" data-src="jet" alt="Ibom Air Airbus A220-300"></div>
+      <div class="hh-chip"><span class="live" id="chipK">Now boarding</span><b id="chipT">QI · Uyo → Lagos</b><span id="chipS">Gate 2 · On time</span></div>
+      <div class="hh-ring" aria-hidden="true"></div>
     </div>
   </div>
   <div class="hh-book" id="book"><div class="wrap">{booking_widget()}</div></div>
@@ -124,12 +131,9 @@ def build():
 
 <section>
   <div class="wrap">
-    <div class="sec-head rv"><div><span class="kicker"><i></i>Latest</span><h2 class="h2">News &amp; <em>updates</em></h2></div><a class="link" href="/about/news">All news <span class="arr">→</span></a></div>
-    <div class="news" style="margin-bottom:80px">
-      <a href="/about/news" class="post rv d1"><div class="media">{ph('news1')}</div><time>20 Nov 2026</time><h3>Ibom Air sustains profitability, ratifies appointment of two executive directors</h3></a>
-      <a href="/about/news" class="post rv d2"><div class="media">{ph('news2')}</div><time>12 Oct 2026</time><h3>Board of Ibom Air announces changes to the board</h3></a>
-      <a href="/about/news" class="post rv d3"><div class="media">{ph('news3')}</div><time>5 Oct 2026</time><h3>Ibom Air signs interline agreement with Etihad Airways</h3></a>
-    </div>
+    <div class="sec-head rv"><div><span class="kicker"><i></i>The blog corner</span><h2 class="h2">Guides, tips &amp; <em>news</em></h2></div><a class="link" href="/blog">All stories <span class="arr">→</span></a></div>
+    {corner_html()}
+    <div style="height:80px"></div>
     <div class="signup rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px)">Fares, routes and stories, <em>first.</em></h2><div><form class="demo" data-msg="Newsletter sign-up is part of the concept — nothing was sent."><input type="email" placeholder="Your email address" aria-label="Email address" required><button class="btn btn-green" type="submit">Subscribe</button></form><small>We'll only send what's worth opening.</small></div></div>
   </div>
 </section>'''

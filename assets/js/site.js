@@ -84,5 +84,5 @@ const cf=$('#checkinForm');cf&&cf.addEventListener('submit',e=>{e.preventDefault
 const sf=$('#statusForm');sf&&sf.addEventListener('submit',e=>{e.preventDefault();location.href='/flight-status?'+new URLSearchParams(new FormData(sf))});
 
 /* current year */
-$$('[data-year]').forEach(e=>e.textContent=new Date().getFullYear());
+$$('[data-curyear]').forEach(e=>e.textContent=new Date().getFullYear());
 })();
