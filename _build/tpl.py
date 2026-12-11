@@ -178,11 +178,16 @@ def page(path, title, body, cur='', desc='', scripts=(), css=(), flow='', bodycl
         f.write(html)
     return path
 
-def page_hero(title, lead='', crumbs=(), img=None, kicker=''):
+def cine_bg(img):
+    """Full-bleed 'video' of a still: slow camera drift, light sweep, grain and overlay."""
+    return f'<div class="cine-bg" aria-hidden="true"><div class="cine-cam">{ph(img)}</div><div class="cine-light"></div><div class="cine-grain"></div><div class="cine-shade"></div></div>'
+
+def page_hero(title, lead='', crumbs=(), img=None, kicker='', actions=''):
     cr = '<a href="/">Home</a>' + ''.join(f'<span><a href="{u}">{t}</a></span>' if u else f'<span>{t}</span>' for t,u in crumbs)
-    media = f'<div class="win">{ph(img)}</div>' if img else ''
-    k = f'<span class="kicker"><i></i>{kicker}</span>' if kicker else ''
-    return f'''<section class="page-hero{' with-media' if img else ''}"><div class="wrap"><div><nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>{k}<h1 class="display h1" style="margin-top:14px">{title}</h1>{f'<p class="lead">{lead}</p>' if lead else ''}</div>{media}</div></section>'''
+    k = f'<span class="kicker{" light" if img else ""}"><i></i>{kicker}</span>' if kicker else ''
+    if img:
+        return f'''<section class="page-hero cine">{cine_bg(img)}<div class="wrap"><div class="cine-copy"><nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>{k}<h1 class="display h1" style="margin-top:14px">{title}</h1>{f'<p class="lead">{lead}</p>' if lead else ''}{actions}</div></div></section>'''
+    return f'''<section class="page-hero"><div class="wrap"><div><nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>{k}<h1 class="display h1" style="margin-top:14px">{title}</h1>{f'<p class="lead">{lead}</p>' if lead else ''}{actions}</div></div></section>'''
 
 def booking_widget(cls='', notch='var(--paper)'):
     return f'''<div class="pass bw {cls}" style="--notch:{notch}">
