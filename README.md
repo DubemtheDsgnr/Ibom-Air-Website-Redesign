@@ -20,6 +20,22 @@ Unofficial concept redesign of Ibom Air's website and booking product, from the 
 | Blog corner | `/blog` + 9 stories: city guides, travel tips and Ibom Air news |
 | About | `/about`, `/about/on-time-performance`, `/about/news`, `/about/careers`, `/contact`, `/feedback`, `/faqs`, `/film`, `404` |
 
+## Built for Nigerian travellers
+
+- **Fast on mobile data**: photos are resized and served as AVIF/WebP through Vercel Image Optimization, and anything below the fold loads only as you scroll
+- **Data saver**: switch it on in the footer (it also turns on automatically when the browser asks to save data); ambient motion stops and images get lighter
+- **Offline boarding pass**: a service worker keeps the boarding pass available without a connection
+- **Local by default**: naira, USSD and bank transfer beside cards, trip updates on WhatsApp and SMS
+- **Real-world booking**: adults, children and infants counted separately (one infant per adult, up to nine travellers), and a declined-payment state that holds the seats and offers alternatives
+
+## Accessibility
+
+Visible focus states, a skip link, a keyboard-operable mega menu, a pause control on the moving homepage, screen-reader labels on the seat map, and motion that respects reduce-motion settings.
+
+## Case study
+
+The design thinking (audit findings, principles and key decisions) is at [`/case-study`](https://ibomairredesign.vercel.app/case-study).
+
 ## Design
 
 An identity of its own, built from two airline objects:

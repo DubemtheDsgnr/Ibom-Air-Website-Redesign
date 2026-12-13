@@ -26,12 +26,12 @@ def build():
         <div class="hh-scene"><span class="kicker light"><i></i>Ibom Flyer</span><h2 class="display h1">Fly more. <em>Be known.</em></h2><p class="lead">Earn gold stars from your very first flight and spend them on tickets, upgrades and date changes.</p><div class="hh-cta"><a href="/account/create" class="btn btn-primary">Create an account <span class="arr">→</span></a><a href="/ibom-flyer" class="btn btn-ghost-w">How it works</a></div></div>
       </div>
       <div class="hh-dots" role="tablist" aria-label="Hero slides">
-        <button class="on" role="tab" aria-label="Slide 1: Welcome"></button><button role="tab" aria-label="Slide 2: Accra"></button><button role="tab" aria-label="Slide 3: Safety"></button><button role="tab" aria-label="Slide 4: Ibom Flyer"></button>
+        <button class="on" role="tab" aria-label="Slide 1: Welcome"></button><button role="tab" aria-label="Slide 2: Accra"></button><button role="tab" aria-label="Slide 3: Safety"></button><button role="tab" aria-label="Slide 4: Ibom Flyer"></button><button type="button" class="hh-pause" aria-label="Pause slideshow"><svg viewBox="0 0 12 12"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg></button>
       </div>
     </div>
   </div>
   <div class="hh-book" id="book"><div class="wrap">{booking_widget()}</div></div>
-  <div style="height:80px;background:#fff;margin-top:-40px"></div>
+  <div style="height:24px"></div>
 </section>
 
 <section class="block" style="padding-top:60px">

@@ -33,18 +33,21 @@ const FARE_INFO={
 const STEPS=['Flights','Passengers','Seats','Extras','Review & pay'];
 function steps(i){const el=$('#steps');if(!el)return;el.innerHTML=STEPS.map((s,k)=>`<li class="${k<i?'done':k===i?'on':''}">${s}</li>`).join('')}
 const PLANE='<svg viewBox="0 0 24 24"><g transform="translate(24 0) scale(-1 1)"><path d="M2 14l8-2 6-8h3l-3 8 5-1 2-3h1l-1 5 1 5h-1l-2-3-5-1 3 8h-3l-6-8-8-2z"/></g></svg>';
-function paxCount(s){return Math.max(1,+s.pax||1)}
+function paxMix(s){const a=+s.adt||+s.pax||1,c=+s.chd||0,i=+s.inf||0;return {a,c,i}}
+function paxCount(s){const {a,c}=paxMix(s);return a+c}
+function paxLabel(s){const {a,c,i}=paxMix(s);const p=[`${a} adult${a>1?'s':''}`];if(c)p.push(`${c} child${c>1?'ren':''}`);if(i)p.push(`${i} infant${i>1?'s':''}`);return p.join(', ')}
+const fareUnits=s=>{const {a,c,i}=paxMix(s);return a+c*.75+i*.1};
 function totals(s){
-  const n=paxCount(s);let fare=0;['out','back'].forEach(k=>{if(s[k])fare+=s[k].price*n});
+  const u=fareUnits(s);let fare=0;['out','back'].forEach(k=>{if(s[k])fare+=Math.round(s[k].price*u/100)*100});
   const taxes=Math.round(fare*.12/100)*100;
   const bags=(s.extras&&s.extras.bags||0)*(intl(s.from,s.to)?28000:15000);
-  const prio=(s.extras&&s.extras.prio||0)*5000*n;
+  const prio=(s.extras&&s.extras.prio||0)*5000*paxCount(s);
   return {fare,taxes,bags,prio,total:fare+taxes+bags+prio};
 }
 function summary(s){
   const el=$('#summary');if(!el||!s)return;const t=totals(s),n=paxCount(s);
-  const leg=(k,l)=>s[k]?`<div class="line"><span>${l} · ${s[k].no}<br><small>${dLabel(k==='out'?s.dep:s.ret)} · ${t2s(s[k].dep)}–${t2s(s[k].arr)}</small></span><b>${naira(s[k].price*n)}</b></div>`:'';
-  el.innerHTML=`<div class="s-head"><small>Your trip · ${n} passenger${n>1?'s':''} · ${s.cabin==='W'?'Premium Economy':'Economy'}</small><div class="s-route"><b>${s.from}</b>${PLANE}<b>${s.to}</b></div><small style="text-transform:none;letter-spacing:0">${cityName(s.from)} to ${cityName(s.to)}${s.ret?' · Return':' · One way'}</small></div>
+  const leg=(k,l)=>s[k]?`<div class="line"><span>${l} · ${s[k].no}<br><small>${dLabel(k==='out'?s.dep:s.ret)} · ${t2s(s[k].dep)}–${t2s(s[k].arr)}</small></span><b>${naira(Math.round(s[k].price*fareUnits(s)/100)*100)}</b></div>`:'';
+  el.innerHTML=`<div class="s-head"><small>Your trip · ${paxLabel(s)} · ${s.cabin==='W'?'Premium':'Economy'}</small><div class="s-route"><b>${s.from}</b>${PLANE}<b>${s.to}</b></div><small style="text-transform:none;letter-spacing:0">${cityName(s.from)} to ${cityName(s.to)}${s.ret?' · Return':' · One way'}</small></div>
   <div class="s-body">${leg('out','Depart')}${leg('back','Return')}
   ${!s.out?'<p class="note" style="margin:0">Choose a flight to see your fare.</p>':''}
   ${t.taxes?`<div class="line"><span>Taxes & charges</span><b>${naira(t.taxes)}</b></div>`:''}
@@ -53,12 +56,12 @@ function summary(s){
   <div class="total"><span>Total</span><b>${naira(t.total)}</b></div>
   <p class="note">Sample fares for this concept — not real prices.</p></div>`;
 }
-const defaults=()=>({from:'QUO',to:'LOS',dep:isoIn(7),ret:isoIn(14),pax:1,cabin:'Y'});
+const defaults=()=>({from:'QUO',to:'LOS',dep:isoIn(7),ret:isoIn(14),adt:1,chd:0,inf:0,cabin:'Y'});
 
 /* ---------- flights ---------- */
 if(page==='flights'){
   const p=new URLSearchParams(location.search);const prev=load()||{};
-  let s=Object.assign(defaults(),{from:p.get('from')||prev.from||'QUO',to:p.get('to')||prev.to||'LOS',dep:p.get('dep')||prev.dep||isoIn(7),ret:p.has('ret')?p.get('ret'):(prev.ret??isoIn(14)),pax:+(p.get('pax')||prev.pax||1),cabin:p.get('cabin')||prev.cabin||'Y'});
+  let s=Object.assign(defaults(),{from:p.get('from')||prev.from||'QUO',to:p.get('to')||prev.to||'LOS',dep:p.get('dep')||prev.dep||isoIn(7),ret:p.has('ret')?p.get('ret'):(prev.ret??isoIn(14)),adt:+(p.get('adt')||p.get('pax')||prev.adt||prev.pax||1),chd:+(p.has('adt')?p.get('chd')||0:prev.chd||0),inf:+(p.has('adt')?p.get('inf')||0:prev.inf||0),cabin:p.get('cabin')||prev.cabin||'Y'});
   if(s.from===s.to)s.to=s.from==='QUO'?'LOS':'QUO';
   s.out=null;s.back=null;let phase='out';
   steps(0);
@@ -99,16 +102,17 @@ if(page==='flights'){
 if(page==='passengers'){
   const s=load()||Object.assign(defaults(),{out:schedule('QUO','LOS',isoIn(7)).map(f=>({no:f.no,dep:f.dep,arr:f.arr,dur:f.dur,ac:f.ac,fare:'D',fareName:'Economy Discount',price:f.fares.D.price}))[0]});
   steps(1);summary(s);const n=paxCount(s);s.passengers=s.passengers||[];
-  $('#paxForms').innerHTML=Array.from({length:n},(_,i)=>{const p=s.passengers[i]||{};return `<div class="pax-card" data-p><h3><span class="tag">${i+1}</span> Passenger ${i+1} · Adult</h3>
+  const {a:na,c:nc,i:ni}=paxMix(s);const types=[...Array(na).fill('Adult'),...Array(nc).fill('Child'),...Array(ni).fill('Infant')];
+  $('#paxForms').innerHTML=types.map((ty,i)=>{const p=s.passengers[i]||{};const minor=ty!=='Adult';return `<div class="pax-card" data-p data-type="${ty}"><h3><span class="tag ${ty==='Infant'?'o':''}">${i+1}</span> ${ty}${ty==='Child'?' · 2–11 years':ty==='Infant'?' · under 2, on Adult 1’s lap':''}</h3>
     <div class="form-grid">
-      <div class="fld box"><label>Title</label><select name="title"><option>Mr</option><option>Mrs</option><option>Ms</option><option>Dr</option></select></div>
-      <div class="fld box"><label>Ibom Flyer number (optional)</label><input name="flyer" placeholder="Earn gold stars" value="${p.flyer||''}"></div>
-      <div class="fld box"><label>First name</label><input name="first" required value="${p.first||''}" placeholder="As on your ID"></div>
-      <div class="fld box"><label>Last name</label><input name="last" required value="${p.last||''}" placeholder="As on your ID"></div>
-    </div></div>`}).join('');
+      <div class="fld box"><label>Title</label><select name="title">${minor?'<option>Master</option><option>Miss</option>':'<option>Mr</option><option>Mrs</option><option>Ms</option><option>Dr</option>'}</select></div>
+      ${minor?`<div class="fld box"><label>Date of birth</label><input name="dob" type="date" required value="${p.dob||''}"></div>`:`<div class="fld box"><label>Ibom Flyer number (optional)</label><input name="flyer" placeholder="Earn gold stars" value="${p.flyer||''}"></div>`}
+      <div class="fld box"><label>First name</label><input name="first" required value="${p.first||''}" placeholder="As on ID${ty==='Infant'?' or birth certificate':''}"></div>
+      <div class="fld box"><label>Last name</label><input name="last" required value="${p.last||''}" placeholder="As on ID"></div>
+    </div>${minor?`<p class="note">${ty==='Infant'?'A birth certificate can be used as ID for infants.':'Children need a photo ID to board.'}</p>`:''}</div>`}).join('');
   $('#paxForm').addEventListener('submit',e=>{e.preventDefault();
     s.passengers=$$('.pax-card[data-p]').map(c=>Object.fromEntries($$('input,select',c).map(i=>[i.name,i.value.trim()])));
-    s.contact={email:$('#email').value,phone:$('#phone').value};save(s);location.href='/book/seats'});
+    s.contact={email:$('#email').value,phone:$('#phone').value,wa:$('#optWa').checked,sms:$('#optSms').checked};save(s);location.href='/book/seats'});
 }
 
 /* ---------- seats ---------- */
@@ -126,7 +130,7 @@ if(page==='seats'){
     const h=hash((s[leg]||{no:'x'}).no+leg);let html='<div class="cabin-label">Premium Economy</div>';
     for(let r=1;r<=20;r++){if(r===4)html+='<div class="cabin-label">Economy</div>';
       const L=['A','B','','C','D'];html+=`<div class="seat-row">`+L.map(c=>{if(!c)return `<span class="rn">${r}</span>`;const id=r+c;const taken=((h>>((r*4+c.charCodeAt(0))%27))&3)===0;const m=mine.indexOf(id);
-        return `<button class="seat ${r<=3?'pe':''} ${taken?'taken':''} ${m>-1?'mine':''}" data-s="${id}" ${taken?'disabled aria-label="Taken"':''}>${m>-1?(m+1):c}</button>`}).join('')+`</div>`}
+        return `<button class="seat ${r<=3?'pe':''} ${taken?'taken':''} ${m>-1?'mine':''}" data-s="${id}" ${taken?'disabled':''} aria-label="Seat ${id}, ${r<=3?'Premium Economy':'Economy'}, ${taken?'taken':m>-1?'selected for '+names(m):'available'}" aria-pressed="${m>-1}">${m>-1?(m+1):c}</button>`}).join('')+`</div>`}
     $('#seatmap').innerHTML=html;
     $$('.seat:not([disabled])').forEach(b=>b.onclick=()=>{const id=b.dataset.s;const pe=+id.match(/\d+/)[0]<=3;
       if(pe&&s.cabin!=='W'&&(s[leg]||{}).fare!=='W'){toast('Rows 1–3 are Premium Economy. Choose a Premium fare to sit here.');return}
@@ -156,7 +160,9 @@ if(page==='review'){
   $('#reviewLegs').innerHTML=leg('out')+leg('back');
   $('#reviewPax').innerHTML=(s.passengers&&s.passengers.length?s.passengers:[{first:'Passenger',last:'1',title:''}]).map(p=>`<li>${p.title||''} ${p.first} ${p.last}${p.flyer?` · Ibom Flyer ${p.flyer}`:''}</li>`).join('');
   $('#payBtn').innerHTML=`Pay ${naira(t.total)} <span class="arr">→</span>`;
-  $('#payForm').addEventListener('submit',e=>{e.preventDefault();if(!$('#terms').checked){toast('Please accept the conditions of carriage to continue.');return}
+  const fail=$('#payFail');$('#previewFail').onclick=()=>{fail.hidden=false;fail.scrollIntoView({behavior:'smooth',block:'center'});fail.focus()};
+  $('#retryPay').onclick=()=>{fail.hidden=true;$('#payBtn').focus()};
+  $('#payForm').addEventListener('submit',e=>{e.preventDefault();if(!$('#terms').checked){toast('Please accept the conditions of carriage to continue.');$('#terms').focus();return}
     const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';s.ref=Array.from({length:6},()=>A[Math.floor(Math.random()*A.length)]).join('');save(s);location.href='/book/confirmation'});
 }
 

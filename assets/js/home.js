@@ -5,19 +5,22 @@ const $=window.$,$$=window.$$,reduce=window.REDUCE;
 /* changing hero */
 const hero=$('.home-hero');
 if(hero){
-  const scenes=$$('.hh-scene'),bgs=$$('.hh-bg'),dots=$$('.hh-dots button');
+  const scenes=$$('.hh-scene'),bgs=$$('.hh-bg'),dots=$$('.hh-dots button[role=tab]');let paused=reduce;const pb=$('.hh-pause');
   const DUR=7000;let cur=0,timer;
   function go(i){
     cur=(i+scenes.length)%scenes.length;
     scenes.forEach((s,k)=>s.classList.toggle('on',k===cur));
     bgs.forEach((b,k)=>b.classList.toggle('on',k===cur));
     dots.forEach((d,k)=>{d.classList.toggle('on',k===cur);d.setAttribute('aria-selected',k===cur)});
-    hero.dataset.scene=cur;clearTimeout(timer);if(!reduce)timer=setTimeout(()=>go(cur+1),DUR);
+    hero.dataset.scene=cur;clearTimeout(timer);if(!paused)timer=setTimeout(()=>go(cur+1),DUR);
   }
   dots.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
   const copy=$('.hh-copy');
   copy.addEventListener('mouseenter',()=>clearTimeout(timer));
-  copy.addEventListener('mouseleave',()=>{clearTimeout(timer);if(!reduce)timer=setTimeout(()=>go(cur+1),2500)});
+  copy.addEventListener('mouseleave',()=>{clearTimeout(timer);if(!paused)timer=setTimeout(()=>go(cur+1),2500)});
+  const PAUSE=pb.innerHTML,PLAY='<svg viewBox="0 0 12 12"><path d="M3 1l8 5-8 5z"/></svg>';
+  const pui=()=>{pb.innerHTML=paused?PLAY:PAUSE;pb.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')};pui();
+  pb.addEventListener('click',()=>{paused=!paused;pui();clearTimeout(timer);if(!paused)timer=setTimeout(()=>go(cur+1),2500)});
   go(0);
 }
 
@@ -55,10 +58,10 @@ if(ss){
 /* film */
 const host=$('#filmHost'),box=$('#filmBox');
 if(host&&window.IbomFilm){
-  window.IBOM_ASSETS={clouds:IMG.clouds,fleet:IMG.fleet,onboard:IMG.onboard,sunset:IMG.sunset,jet:IMG.jet,logo:'/assets/img/logo.png',logoLight:'/assets/img/logo-light.png'};
+  window.IBOM_ASSETS={clouds:optImg('clouds',1920),fleet:optImg('fleet',1920),onboard:optImg('onboard',1920),sunset:optImg('sunset',1920),jet:optImg('jet',1080),logo:'/assets/img/logo.png',logoLight:'/assets/img/logo-light.png'};
   const film=IbomFilm.mount(host);
   const fit=()=>host.style.transform=`scale(${box.clientWidth/1920})`;fit();addEventListener('resize',fit);
-  let playing=!reduce,ft=0,last=null,visible=false;
+  let playing=!reduce&&!window.LITE,ft=0,last=null,visible=false;
   new IntersectionObserver(es=>visible=es[0].isIntersecting,{threshold:.2}).observe(box);
   const icon=$('#filmIcon'),PAUSE=icon.innerHTML,PLAY='<path d="M4 2l12 7-12 7z" fill="#005337"/>';
   const ui=()=>{icon.innerHTML=playing?PAUSE:PLAY;$('#filmPlay').setAttribute('aria-label',playing?'Pause':'Play')};ui();

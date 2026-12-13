@@ -69,7 +69,7 @@ MEGA = [
  ('About', 'about', [
    ('Ibom Air', [('Corporate profile','/about'),('On-time performance','/about/on-time-performance'),('News & updates','/about/news'),('The film','/film')]),
    ('Blog corner', [('All stories','/blog'),('Travel guides','/blog?c=Guides'),('Travel tips','/blog?c=Tips'),('Ibom Air news','/blog?c=News')]),
-   ('Get in touch', [('Contact us','/contact'),('Feedback','/feedback'),('Careers','/about/careers')]),
+   ('Get in touch', [('Contact us','/contact'),('Feedback','/feedback'),('Careers','/about/careers'),('Design case study','/case-study')]),
   ], ('fleet','A world-class African regional airline','Corporate profile','/about')),
 ]
 
@@ -87,7 +87,7 @@ def mega_html(cur):
             colhtml += f'<div>{f"<h6>{h}</h6>" if h else "<h6>&nbsp;</h6>"}<ul>{lis}</ul></div>'
         fimg, ft, fs, fh = feat
         colhtml += f'<a class="mega-feature" href="{fh}">{ph(fimg)}<b>{ft}</b><span>{fs} →</span></a>'
-        out.append(f'<li class="has-mega{" current" if key==cur else ""}"><button aria-expanded="false" aria-haspopup="true">{label}{ic("chev")}</button><div class="mega" role="region" aria-label="{label}"><div class="mega-in">{colhtml}</div></div></li>')
+        out.append(f'<li class="has-mega{" current" if key==cur else ""}"><button aria-expanded="false" aria-controls="mega-{key}">{label}{ic("chev")}</button><div class="mega" id="mega-{key}" role="region" aria-label="{label}"><div class="mega-in">{colhtml}</div></div></li>')
     return ''.join(out)
 
 def drawer_html():
@@ -144,7 +144,7 @@ def footer():
     return f'''<footer class="site-footer"><div class="wrap">
   <div class="foot-top"><div><img class="lg" src="/assets/img/logo-light.png" alt="Ibom Air"><p>Akwa Ibom's own airline, flying across Nigeria and on to Accra since 2019 — with the warmth you'd expect from home.</p></div><div class="foot-cols">{c}</div></div>
   <div class="foot-mid"><div class="contact"><div><b>Reservations</b><span>reservations@ibomair.com</span></div><div><b>Customer service</b><span>+234 700 123 594 266 · 7am–5pm WAT</span></div><div><b>Head office</b><span>Victor Attah Int'l Airport, Uyo</span></div></div><img class="iosa" data-src="iosa" alt="IOSA registered operator · IATA member"></div>
-  <div class="foot-bottom"><span>Concept redesign · <span data-curyear>2026</span> · Not affiliated with Ibom Air. Logo, photography and policy content © Ibom Air.</span><div class="socials">{so}</div></div>
+  <div class="foot-bottom"><span>Concept redesign · <span data-curyear>2026</span> · Not affiliated with Ibom Air. Logo, photography and policy content © Ibom Air.</span><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="lite-btn" data-lite aria-pressed="false">Data saver: Off</button><a href="/case-study" style="text-decoration:underline;text-underline-offset:3px">Case study</a><div class="socials">{so}</div></div></div>
 </div></footer>
 <div class="toast" id="toast"><span>Demo only.</span></div>'''
 
@@ -204,7 +204,16 @@ def booking_widget(cls='', notch='var(--paper)'):
         <div class="fld od"><div class="fld"><label for="bw-from">From</label><select id="bw-from" name="from" data-cities="QUO"></select></div><button type="button" class="swap" aria-label="Swap cities">{ic("swap")}</button><div class="fld"><label for="bw-to">To</label><select id="bw-to" name="to" data-cities="LOS"></select></div></div>
         <div class="fld"><label for="bw-dep">Depart</label><input type="date" id="bw-dep" name="dep" data-in="7"></div>
         <div class="fld"><label for="bw-ret">Return</label><input type="date" id="bw-ret" name="ret" data-in="14"></div>
-        <div class="fld"><label for="bw-pax">Travellers · Cabin</label><select id="bw-pax" name="pax"><option value="1-Y">1 adult · Economy</option><option value="2-Y">2 adults · Economy</option><option value="3-Y">3 adults · Economy</option><option value="1-W">1 adult · Premium Economy</option><option value="2-W">2 adults · Premium Economy</option></select></div>
+        <div class="fld pax-fld"><span class="lbl" id="paxLbl">Travellers · Cabin</span><button type="button" class="pax-btn" aria-haspopup="dialog" aria-expanded="false" aria-describedby="paxLbl"><span data-pax-sum>1 adult · Economy</span>{ic("chev")}</button>
+          <input type="hidden" name="adt" value="1"><input type="hidden" name="chd" value="0"><input type="hidden" name="inf" value="0"><input type="hidden" name="cabin" value="Y">
+          <div class="pax-pop" role="dialog" aria-label="Travellers and cabin" hidden>
+            <div class="pax-row"><div><b>Adults</b><span>12 years and over</span></div><div class="stepper"><button type="button" data-k="adt" data-d="-1" aria-label="Fewer adults">−</button><output data-o="adt">1</output><button type="button" data-k="adt" data-d="1" aria-label="More adults">+</button></div></div>
+            <div class="pax-row"><div><b>Children</b><span>2–11 years</span></div><div class="stepper"><button type="button" data-k="chd" data-d="-1" aria-label="Fewer children">−</button><output data-o="chd">0</output><button type="button" data-k="chd" data-d="1" aria-label="More children">+</button></div></div>
+            <div class="pax-row"><div><b>Infants</b><span>Under 2, on an adult’s lap</span></div><div class="stepper"><button type="button" data-k="inf" data-d="-1" aria-label="Fewer infants">−</button><output data-o="inf">0</output><button type="button" data-k="inf" data-d="1" aria-label="More infants">+</button></div></div>
+            <div class="seg-cabin"><button type="button" class="on" data-cab="Y">Economy</button><button type="button" data-cab="W">Premium Economy</button></div>
+            <p class="note" style="margin:10px 0 0">Up to 9 travellers. One infant per adult.</p>
+            <button type="button" class="btn btn-green btn-block btn-sm pax-done" style="margin-top:12px">Done</button>
+          </div></div>
       </div>
       <div class="bw-foot"><label class="chk"><input type="checkbox" class="demo-link" data-msg="Paying with gold stars is shown in the Ibom Flyer account."> Pay with Ibom Flyer gold stars</label><button type="button" class="textlink demo-link" data-msg="Promo codes are part of the concept.">+ Promo code</button></div>
     </form>

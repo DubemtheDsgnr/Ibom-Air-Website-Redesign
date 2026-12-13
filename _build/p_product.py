@@ -43,7 +43,9 @@ def build():
   <h1 class="display" style="font-size:clamp(28px,3vw,38px);margin-bottom:18px">Who's <em>flying?</em></h1>
   <form id="paxForm">
     <div id="paxForms"></div>
-    <div class="pax-card"><h3>{ic('mail','')} Contact details</h3><div class="form-grid"><div class="fld box"><label for="email">Email</label><input id="email" type="email" required placeholder="For your e-ticket"></div><div class="fld box"><label for="phone">Mobile number</label><input id="phone" type="tel" required placeholder="+234"></div></div><p class="note">Demo only — details stay in this browser tab and are never sent.</p></div>
+    <div class="pax-card"><h3>{ic('mail','')} Contact details</h3><div class="form-grid"><div class="fld box"><label for="email">Email</label><input id="email" type="email" required placeholder="For your e-ticket"></div><div class="fld box"><label for="phone">Mobile number</label><input id="phone" type="tel" required placeholder="+234"></div></div>
+    <div class="opt-row"><label class="chk"><input type="checkbox" id="optWa" checked> Send trip updates on <b>WhatsApp</b></label><label class="chk"><input type="checkbox" id="optSms"> Also by <b>SMS</b> (works without data)</label></div>
+    <p class="note">Gate changes, delays and check-in reminders. Demo only — details stay in this browser tab and are never sent.</p></div>
     <div style="display:flex;justify-content:space-between;gap:12px"><a class="btn btn-line" href="/book/flights">← Back</a><button class="btn btn-primary" type="submit">Continue to seats <span class="arr">→</span></button></div>
   </form>''', 'passengers')
 
@@ -79,10 +81,17 @@ def build():
     </div>
     <label class="chk" style="margin:18px 0"><input type="checkbox" id="terms"> I accept the <a href="/travel-information/conditions-of-carriage" style="color:var(--green);text-decoration:underline">conditions of carriage</a> and fare rules.</label>
     <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><a class="btn btn-line" href="/book/extras">← Back</a><button class="btn btn-primary" type="submit" id="payBtn">Pay</button></div>
-  </form>''', 'review')
+    <p class="note" style="text-align:right"><button type="button" class="textlink" id="previewFail" style="text-decoration:underline;font-size:13px">Preview a declined payment</button></p>
+  </form>
+  <div class="pay-fail" id="payFail" tabindex="-1" role="alert" hidden>
+    <div class="pf-ic">{ic('info')}</div>
+    <div><h3 class="h3" style="font-size:21px">Your bank declined this payment</h3><p class="note" style="margin:6px 0 14px">Nothing was charged and your seats are held for <b>20 minutes</b>. This often happens when a card’s online limit is too low.</p>
+    <ul style="margin:0 0 16px 18px;color:var(--ink-2);font-size:14.5px"><li>Try another card, or pay by <b>bank transfer</b> or <b>USSD</b></li><li>Check with your bank that online payments are switched on</li></ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn btn-primary btn-sm" id="retryPay">Try again</button><a class="btn btn-line btn-sm" href="/contact">Get help</a></div></div>
+  </div>''', 'review')
 
     body = band('Booking <em>confirmed</em>', 'sunset', 'Thank you for flying with us') + f'''<section class="paper" style="padding:40px 0 96px"><div class="wrap">
-  <div class="confirm-hero"><span class="kicker light"><i></i>Booking confirmed · demo</span><h1 class="h2" style="margin-top:14px">You're going to <em data-route>Lagos</em></h1><p style="opacity:.8;max-width:520px;margin-top:10px">A confirmation would be on its way to your email. Online check-in opens 24 hours before departure.</p><div class="ref"><small style="opacity:.7">Booking reference</small><b data-ref>6XK2PQ</b></div></div>
+  <div class="confirm-hero"><span class="kicker light"><i></i>Booking confirmed · demo</span><h1 class="h2" style="margin-top:14px">You're going to <em data-route>Lagos</em></h1><p style="opacity:.8;max-width:520px;margin-top:10px">Your e-ticket would be on its way by email and WhatsApp. We’ll remind you when online check-in opens, 24 hours before departure.</p><div class="ref"><small style="opacity:.7">Booking reference</small><b data-ref>6XK2PQ</b></div></div>
   <div class="flow"><div><h2 class="h3" style="margin:6px 0 16px">Your itinerary</h2><div id="tripLegs"></div><div class="card"><b>Passengers</b><ul data-pax style="margin:10px 0 0 18px;color:var(--ink-2)"></ul></div></div>
   <aside class="card" style="position:sticky;top:100px"><b>Total paid (demo)</b><div style="font-size:34px;font-weight:300;letter-spacing:-.03em;color:var(--deep);margin:6px 0 18px" data-total></div><div style="display:grid;gap:10px"><a class="btn btn-green" href="/manage-booking/trip">Manage this booking</a><a class="btn btn-line" href="/check-in">Check in</a><button class="btn btn-line demo-link" data-msg="Calendar export is part of the concept.">{ic('cal')} Add to calendar</button></div></aside></div>
 </div></section>'''
@@ -134,7 +143,8 @@ def build():
     <div class="bp-route"><div><b id="bpFrom">QUO</b><span id="bpFromC">Uyo</span></div><svg viewBox="0 0 24 24">{I['plane']}</svg><div style="text-align:right"><b id="bpTo">LOS</b><span id="bpToC">Lagos</span></div></div>
     <div class="bp-grid"><div><small>Passenger</small><b id="bpName" style="font-size:14px">OKON/ADA MS</b></div><div><small>Flight</small><b id="bpFlight">QI 0312</b></div><div><small>Date</small><b id="bpDate" style="font-size:14px"></b></div><div><small>Boarding</small><b id="bpBoard">09:05</b></div><div><small>Departs</small><b id="bpDep">09:35</b></div><div><small>Seat</small><b id="bpSeat">7A</b></div></div>
     <div class="bp-cut"></div><div class="qr" aria-label="Sample code"></div><p style="text-align:center;font-size:13px;color:var(--ink-3);padding:0 26px 26px">Booking <b id="bpRef" style="color:var(--deep)">6XK2PQ</b> · Not valid for travel — concept sample</p></div>
-  <div class="callout warn" style="max-width:640px;margin:28px auto 0">{ic('info')}<span>Flying domestically? You still need a printed boarding pass from the check-in counter before you board.</span></div>
+  <div class="callout" style="max-width:640px;margin:28px auto 0">{ic('check')}<span><b>Saved for offline.</b> Once opened, this boarding pass stays on this device, even without data.</span></div>
+  <div class="callout warn" style="max-width:640px;margin:14px auto 0">{ic('info')}<span>Flying domestically? You still need a printed boarding pass from the check-in counter before you board.</span></div>
   <div style="display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap"><button class="btn btn-green demo-link" data-msg="Wallet passes are part of the concept.">Add to wallet</button><button class="btn btn-line" onclick="window.print()">Print</button><a class="btn btn-line" href="/manage-booking/trip">Back to trip</a></div>
 </div></section>'''
     page('/check-in/boarding-pass.html', 'Boarding pass', body, cur='book', scripts=FLOWJS, flow='bp')

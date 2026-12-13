@@ -26,12 +26,37 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 window.$=$;window.$$=$$;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;window.REDUCE=reduce;
 
-/* photos */
+/* data saver: honour the browser's Save-Data hint, or the footer toggle */
+let lite=false;try{lite=localStorage.getItem('ibom-lite')==='1'}catch(e){}
+if(!lite&&navigator.connection&&navigator.connection.saveData)lite=true;
+window.LITE=lite;document.documentElement.classList.toggle('lite',lite);
+
+/* photos: optimised (AVIF/WebP, sized) on Vercel, lazy-loaded, with a fallback to the original */
+const OPT=/\.vercel\.app$/.test(location.hostname);
+const Q=lite?40:60;
+const opt=(src,w)=>OPT?`/_vercel/image?url=${encodeURIComponent(src)}&w=${w}&q=${Q}`:src;
+function widthFor(el){
+  if(el.dataset.w)return +el.dataset.w;
+  if(el.closest('.cine-bg'))return lite?1080:1920;
+  if(el.closest('.bfeature,.feature.big,.flyer-band,.post-img,.mega-feature'))return 1080;
+  if(el.closest('.bline'))return 256;
+  return 640;
+}
+function load(el){
+  const src=IMG[el.dataset.img||el.dataset.src];if(!src||el.dataset.done)return;el.dataset.done=1;
+  const url=opt(src,widthFor(el));
+  if(el.tagName==='IMG'){el.onerror=()=>{el.onerror=null;el.src=src};el.src=url;return}
+  const im=new Image();im.onload=()=>el.style.backgroundImage=`url('${url}')`;im.onerror=()=>el.style.backgroundImage=`url('${src}')`;im.src=url;
+}
+const lazy=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(e.target);lazy.unobserve(e.target)}}),{rootMargin:'500px 0px'}):null;
 function paint(root=document){
-  $$('[data-img]',root).forEach(el=>{if(IMG[el.dataset.img])el.style.backgroundImage=`url('${IMG[el.dataset.img]}')`});
-  $$('img[data-src]',root).forEach(el=>{if(IMG[el.dataset.src])el.src=IMG[el.dataset.src]});
+  $$('[data-img],img[data-src]',root).forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(!lazy||el.closest('.cine-bg,.home-hero')||r.top<innerHeight*1.2)load(el);else lazy.observe(el);
+  });
 }
 window.paint=paint;paint();
+window.optImg=(k,w)=>opt(IMG[k],w);
 
 /* toast */
 let tt;window.toast=m=>{const t=$('#toast');if(!t)return;t.firstChild.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3000)};
@@ -49,6 +74,8 @@ items.forEach(li=>{
   li.addEventListener('mouseleave',()=>{if(matchMedia('(hover:hover)').matches){closeT=setTimeout(closeAll,180)}});
 });
 scrim&&scrim.addEventListener('click',closeAll);
+items.forEach(li=>{li.addEventListener('focusout',e=>{if(!li.contains(e.relatedTarget)){li.classList.remove('open');li.querySelector('button').setAttribute('aria-expanded','false');if(!$('.menu>li.open'))scrim&&scrim.classList.remove('on')}});
+  li.querySelector('button').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();open(li);const a=$('.mega a',li);a&&a.focus()}})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();closeDrawer()}});
 
 /* drawer */
@@ -76,12 +103,36 @@ $$('input[name=trip]').forEach(r=>r.addEventListener('change',()=>{const ret=$('
 const fs=$('#flightSearch');
 fs&&fs.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(fs);
   if(f.get('from')===f.get('to')){toast('Choose two different cities.');return}
-  const [pax,cabin]=(f.get('pax')||'1-Y').split('-');
-  const q=new URLSearchParams({from:f.get('from'),to:f.get('to'),dep:f.get('dep'),ret:f.get('trip')==='ow'?'':f.get('ret'),pax,cabin});
+  const q=new URLSearchParams({from:f.get('from'),to:f.get('to'),dep:f.get('dep'),ret:f.get('trip')==='ow'?'':f.get('ret'),adt:f.get('adt')||1,chd:f.get('chd')||0,inf:f.get('inf')||0,cabin:f.get('cabin')||'Y'});
   location.href='/book/flights?'+q});
 const mf=$('#manageForm');mf&&mf.addEventListener('submit',e=>{e.preventDefault();location.href='/manage-booking/trip'});
 const cf=$('#checkinForm');cf&&cf.addEventListener('submit',e=>{e.preventDefault();location.href='/check-in/boarding-pass'});
 const sf=$('#statusForm');sf&&sf.addEventListener('submit',e=>{e.preventDefault();location.href='/flight-status?'+new URLSearchParams(new FormData(sf))});
+
+/* travellers popover */
+$$('.pax-fld').forEach(fl=>{
+  const btn=$('.pax-btn',fl),pop=$('.pax-pop',fl),v=k=>+$(`input[name=${k}]`,fl).value;
+  const set=(k,n)=>{$(`input[name=${k}]`,fl).value=n;$(`[data-o=${k}]`,fl).textContent=n};
+  function sum(){const a=v('adt'),c=v('chd'),i=v('inf'),cab=$('input[name=cabin]',fl).value;
+    const parts=[`${a} adult${a>1?'s':''}`];if(c)parts.push(`${c} child${c>1?'ren':''}`);if(i)parts.push(`${i} infant${i>1?'s':''}`);
+    $('[data-pax-sum]',fl).textContent=parts.join(', ')+' · '+(cab==='W'?'Premium':'Economy');
+    $$('.stepper button',fl).forEach(b=>{const k=b.dataset.k,d=+b.dataset.d,n=v(k)+d,tot=v('adt')+v('chd')+(k!=='inf'?d:0);
+      b.disabled=n<(k==='adt'?1:0)||(k!=='inf'&&d>0&&tot>9)||(k==='inf'&&n>v('adt'))})}
+  const open=o=>{pop.hidden=!o;btn.setAttribute('aria-expanded',o);if(o){const f=$('.stepper button[data-d="1"]:not([disabled])',pop);f&&f.focus()}};
+  btn.addEventListener('click',()=>open(pop.hidden));
+  $('.pax-done',fl).addEventListener('click',()=>{open(false);btn.focus()});
+  $$('.stepper button',fl).forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;set(k,v(k)+ +b.dataset.d);if(k==='adt'&&v('inf')>v('adt'))set('inf',v('adt'));sum()}));
+  $$('[data-cab]',fl).forEach(b=>b.addEventListener('click',()=>{$('input[name=cabin]',fl).value=b.dataset.cab;$$('[data-cab]',fl).forEach(x=>x.classList.toggle('on',x===b));sum()}));
+  document.addEventListener('click',e=>{if(!fl.contains(e.target)&&!pop.hidden)open(false)});
+  pop.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);btn.focus()}});
+  sum();
+});
+
+/* data saver toggle */
+$$('[data-lite]').forEach(b=>{b.textContent='Data saver: '+(lite?'On':'Off');b.setAttribute('aria-pressed',lite);b.addEventListener('click',()=>{try{localStorage.setItem('ibom-lite',lite?'0':'1')}catch(e){}location.reload()})});
+
+/* offline boarding pass */
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
 
 /* current year */
 $$('[data-curyear]').forEach(e=>e.textContent=new Date().getFullYear());
