@@ -143,7 +143,7 @@ def footer():
     return f'''<footer class="site-footer"><div class="wrap">
   <div class="foot-top"><div><img class="lg" src="/assets/img/logo-light.png" alt="Ibom Air"><p>Akwa Ibom's own airline, flying across Nigeria and on to Accra since 2019, with the warmth you'd expect from home.</p></div><div class="foot-cols">{c}</div></div>
   <div class="foot-mid"><div class="contact"><div><b>Reservations</b><span>reservations@ibomair.com</span></div><div><b>Customer service</b><span>+234 700 123 594 266 · 7am to 5pm WAT</span></div><div><b>Head office</b><span>Victor Attah Int'l Airport, Uyo</span></div></div><img class="iosa" data-src="iosa" alt="IOSA registered operator · IATA member"></div>
-  <div class="foot-bottom"><span>© <span data-curyear>2026</span> Ibom Air. Independent concept redesign, not affiliated with Ibom Air.</span><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="lite-btn" data-lite aria-pressed="false">Data saver: Off</button><div class="socials">{so}</div></div></div>
+  <div class="foot-bottom"><span class="foot-legal">Independent redesign by Ifedubem Ezike · not affiliated with Ibom Air · logo and photography © Ibom Air · <span data-curyear>2026</span></span><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="lite-btn" data-lite aria-pressed="false">Data saver: Off</button><div class="socials">{so}</div></div></div>
 </div></footer>
 <div class="toast" id="toast"><span>Demo only.</span></div>'''
 
