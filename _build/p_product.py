@@ -4,7 +4,7 @@ FLOWJS = ('/assets/js/flow.js',)
 BAND = {'flights':'clouds','passengers':'checkin','seats':'onboard','extras':'baggage','review':'fleet','confirmation':'sunset','trip':'tail','bp':'checkin','account':'flyer'}
 
 def band(title, img, kicker='Book with Ibom Air', sub=''):
-    return f'<section class="page-hero cine band">{cine_bg(img)}<div class="wrap"><div class="cine-copy"><span class="kicker light"><i></i>{kicker}</span><h1 class="display" style="font-size:clamp(30px,3.4vw,46px);margin-top:10px">{title}</h1>{f"<p class=lead style=margin-top:6px>{sub}</p>" if sub else ""}</div></div></section>'
+    return f'<section class="page-hero cine band">{cine_bg(img)}<div class="wrap"><div class="cine-copy"><span class="kicker light"><i></i>{kicker}</span><p class="display" style="font-size:clamp(30px,3.4vw,46px);margin-top:10px">{title}</p>{f"<p class=lead style=margin-top:6px>{sub}</p>" if sub else ""}</div></div></section>'
 
 def flow_page(path, title, step_body, flow):
     body = band(title, BAND.get(flow,'clouds')) + f'''<section class="paper" style="padding:36px 0 96px"><div class="wrap">
@@ -61,7 +61,7 @@ def build():
     flow_page('/book/extras.html', 'Extras', f'''
   <h1 class="display" style="font-size:clamp(28px,3vw,38px);margin-bottom:18px">Make it <em>yours</em></h1>
   <div class="extra"><span class="ic">{ic('bag')}</span><div><b>Extra checked bag · 20 kg</b><span id="bagPrice"></span></div><div class="qty"><button id="bagMinus" aria-label="Remove bag">−</button><output id="bagQty">0</output><button id="bagPlus" aria-label="Add bag">+</button></div><span class="price" id="bagTotal">None</span></div>
-  <div class="extra"><span class="ic">{ic('priority')}</span><div><b>Priority boarding</b><span>Board early and settle in · ₦5,000 per passenger</span></div><div class="qty"><output id="prioQty">No</output><button id="prioToggle" class="btn btn-line btn-sm" style="width:auto;border-radius:999px;font-size:13px">Toggle</button></div><span class="price" id="prioTotal">None</span></div>
+  <div class="extra"><span class="ic">{ic('priority')}</span><div><b>Priority boarding</b><span>Board early and settle in · ₦5,000 per passenger</span></div><div class="qty"><output id="prioQty">No</output><button id="prioToggle" class="btn btn-line btn-sm" style="width:auto;border-radius:999px;font-size:13px">Add</button></div><span class="price" id="prioTotal">None</span></div>
   <div class="extra"><span class="ic">{ic('hand')}</span><div><b>Special assistance</b><span>Free. We'll contact you. Please tell us at least 48 hours before departure.</span></div><label class="chk" style="margin-left:auto"><input type="checkbox" id="assist"> Request</label></div>
   <p class="note">Extra-bag and priority prices are sample prices.</p>
   <div style="display:flex;justify-content:space-between;gap:12px;margin-top:20px"><a class="btn btn-line" href="/book/seats">← Back</a><button class="btn btn-primary" id="extrasNext">Review &amp; pay <span class="arr">→</span></button></div>''', 'extras')

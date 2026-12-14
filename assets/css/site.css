@@ -1110,3 +1110,15 @@ input[type=radio],input[type=checkbox]{accent-color:var(--green);width:17px;heig
 .on-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22B573;margin-right:6px;box-shadow:0 0 0 3px rgba(34,181,115,.18)}
 .nav-me small{display:flex;align-items:center}
 @media(max-width:1500px){.nav-me .nm{display:flex}.nav-me{padding:0 14px 0 5px}.nav-r .icon-btn .t{display:none}}
+
+/* ---------- phone layout fixes (audit) ---------- */
+.flow>*,.with-side>*,.two-col>*{min-width:0}
+@media(max-width:680px){
+  .extra{display:grid;grid-template-columns:50px 1fr auto;gap:12px 14px;padding:18px;align-items:center}
+  .extra>div:not(.qty){grid-column:2/4}
+  .extra .qty{grid-column:2;margin-left:0}
+  .extra .price{grid-column:3;min-width:0}
+  .extra>label.chk{grid-column:2/4;margin-left:0!important}
+}
+.otp-bar{min-width:0}
+@media(max-width:680px){.otp-bars{gap:3px!important}.otp-bar small,.otp-bar b{font-size:10px!important}.otp-bar>div:first-child{height:150px!important}}

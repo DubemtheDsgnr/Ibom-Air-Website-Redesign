@@ -151,9 +151,18 @@ def footer():
 </div></footer>
 <div class="toast" id="toast"><span>Demo only.</span></div>'''
 
+import hashlib
+def ver(url):
+    """Cache-busting: append a short hash of the file's contents, so every change gets a new URL."""
+    try:
+        with open(os.path.join(ROOT, url.lstrip('/')),'rb') as fh: h=hashlib.md5(fh.read()).hexdigest()[:8]
+        return f'{url}?v={h}'
+    except OSError:
+        return url
+
 def page(path, title, body, cur='', desc='', scripts=(), css=(), flow='', bodycls='', shell='', nav_right=None):
-    css_links = ''.join(f'<link rel="stylesheet" href="{c}">' for c in ('/assets/css/site.css',)+tuple(css))
-    js = ''.join(f'<script src="{s}" defer></script>' for s in ('/assets/js/site.js',)+tuple(scripts))
+    css_links = ''.join(f'<link rel="stylesheet" href="{ver(c)}">' for c in ('/assets/css/site.css',)+tuple(css))
+    js = ''.join(f'<script src="{ver(s)}" defer></script>' for s in ('/assets/js/site.js',)+tuple(scripts))
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>

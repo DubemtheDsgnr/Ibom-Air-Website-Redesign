@@ -145,7 +145,7 @@ if(page==='seats'){
 if(page==='extras'){
   const s=load()||defaults();steps(3);s.extras=s.extras||{bags:0,prio:0,assist:false};
   const bagP=intl(s.from,s.to)?28000:15000;$('#bagPrice').textContent=naira(bagP)+' each';
-  function sync(){$('#bagQty').value=s.extras.bags;$('#prioQty').value=s.extras.prio?'Yes':'No';$('#bagTotal').textContent=s.extras.bags?naira(s.extras.bags*bagP):'None';$('#prioTotal').textContent=s.extras.prio?naira(5000*paxCount(s)):'None';save(s);summary(s)}
+  function sync(){$('#bagQty').value=s.extras.bags;$('#prioQty').value=s.extras.prio?'Yes':'No';const pt=$('#prioToggle');pt.textContent=s.extras.prio?'Remove':'Add';pt.setAttribute('aria-pressed',!!s.extras.prio);$('#bagTotal').textContent=s.extras.bags?naira(s.extras.bags*bagP):'None';$('#prioTotal').textContent=s.extras.prio?naira(5000*paxCount(s)):'None';save(s);summary(s)}
   $('#bagMinus').onclick=()=>{s.extras.bags=Math.max(0,s.extras.bags-1);sync()};
   $('#bagPlus').onclick=()=>{s.extras.bags=Math.min(4*paxCount(s),s.extras.bags+1);sync()};
   $('#prioToggle').onclick=()=>{s.extras.prio=s.extras.prio?0:1;sync()};
