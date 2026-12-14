@@ -147,7 +147,7 @@ def footer():
 </div></footer>
 <div class="toast" id="toast"><span>Demo only.</span></div>'''
 
-def page(path, title, body, cur='', desc='', scripts=(), css=(), flow='', bodycls=''):
+def page(path, title, body, cur='', desc='', scripts=(), css=(), flow='', bodycls='', shell=''):
     css_links = ''.join(f'<link rel="stylesheet" href="{c}">' for c in ('/assets/css/site.css',)+tuple(css))
     js = ''.join(f'<script src="{s}" defer></script>' for s in ('/assets/js/site.js',)+tuple(scripts))
     html = f'''<!DOCTYPE html>
@@ -163,11 +163,11 @@ def page(path, title, body, cur='', desc='', scripts=(), css=(), flow='', bodycl
 {css_links}
 </head>
 <body{f' data-flow="{flow}"' if flow else ''}{f' class="{bodycls}"' if bodycls else ''}>
-{header(cur)}
+{header(cur) if not shell else ''}
 <main id="main">
 {body}
 </main>
-{footer()}
+{footer() if not shell else '<div class="toast" id="toast"><span>Done.</span></div>'}
 {js}
 </body>
 </html>'''

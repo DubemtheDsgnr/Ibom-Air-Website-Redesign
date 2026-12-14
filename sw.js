@@ -1,5 +1,5 @@
 /* Ibom Air concept: keeps the boarding pass and core assets available offline */
-const V='ibom-concept-v4';
+const V='ibom-concept-v5';
 const CORE=['/check-in/boarding-pass','/assets/css/site.css','/assets/js/site.js','/assets/js/flow.js','/assets/img/logo.png','/assets/img/logo-light.png','/offline'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
