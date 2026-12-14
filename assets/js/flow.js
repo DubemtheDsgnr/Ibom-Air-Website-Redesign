@@ -211,7 +211,8 @@ if(page==='status'){
 /* ---------- flyer account (portal) ---------- */
 if(page==='account'){
   const secs=$$('.pm-sec'),links=$$('.pn-nav .pn-link');
-  const h=new Date().getHours(),g=$('#ptGreet');if(g)g.textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  const h=new Date().getHours(),g=$('#ptGreet');
+  const dp=$('#ptDeparts');if(dp){const d=Math.ceil((new Date('2026-12-19T07:15:00+01:00')-Date.now())/864e5);dp.textContent=d>1?'Departs in '+d+' days':d===1?'Departs tomorrow':d===0?'Departs today':'Sample trip'}if(g)g.textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
   function grow(root){$$('[data-w]',root).forEach(i=>{if(i.tagName==='I'){i.style.width='0';setTimeout(()=>i.style.width=i.dataset.w+'%',120)}})}
   function show(k,focus){
     if(!secs.some(s=>s.dataset.sec===k))k='overview';

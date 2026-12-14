@@ -210,15 +210,15 @@ def build():
   </div>
   <div class="pm-grid">
     <div class="pm-card span2"><div class="pm-card-h"><h2>Next trip</h2><a href="#trips" class="pm-more">All trips →</a></div>
-      <div class="pt-next">{ph('lagos','pt-next-img')}<div class="pt-next-body"><span class="pt-tag ok">Departs in 5 days</span>
+      <div class="pt-next">{ph('lagos','pt-next-img')}<div class="pt-next-body"><span class="pt-tag ok" id="ptDeparts">Upcoming</span>
         <div class="pt-route big"><div><b>QUO</b><small>Uyo</small></div><span class="pt-line">{ic('plane')}<small>1h 05m</small></span><div style="text-align:right"><b>LOS</b><small>Lagos</small></div></div>
         <div class="pt-facts"><div><span>Date</span><b>Sat 19 Dec</b></div><div><span>Departs</span><b>07:15</b></div><div><span>Flight</span><b>QI 0312</b></div><div><span>Seat</span><b>4A</b></div></div>
         <div class="pt-btns"><a class="btn btn-primary btn-sm" href="/manage-booking">Manage booking</a><a class="btn btn-line btn-sm" href="/flight-status">Flight status</a></div></div></div></div>
     <div class="pm-card"><div class="pm-card-h"><h2>Digital card</h2></div>
       <div class="member-card" style="transform:none;max-width:none;justify-self:stretch"><img src="/assets/img/logo-light.png" alt=""><div class="num">QI 0042 7719</div><div class="row"><div>Member<b>Ada Okon</b></div><div style="text-align:right">Tier<b>Green Flyer</b></div></div></div>
       <p class="small muted" style="margin-top:14px">Show this at check-in and boarding to collect stars.</p></div>
-    <div class="pm-card span2"><div class="pm-card-h"><h2>Recent activity</h2><a href="#stars" class="pm-more">Full statement →</a></div><table class="pt-table"><tbody>{''.join(rows.split('</tr>')[i]+'</tr>' for i in range(4))}</tbody></table></div>
     <div class="pm-card pm-tip">{ph('accra','pm-tip-img')}<div><span class="pt-tag">Within reach</span><h3>Fly to <em>Accra</em> on stars</h3><p class="small">You need 2,600 more gold stars, about one return trip between Uyo and Lagos.</p><a href="#redeem" class="pm-more">See rewards →</a></div></div>
+    <div class="pm-card span2"><div class="pm-card-h"><h2>Recent activity</h2><a href="#stars" class="pm-more">Full statement →</a></div><table class="pt-table"><tbody>{''.join(rows.split('</tr>')[i]+'</tr>' for i in range(4))}</tbody></table></div>
   </div>
 </section>
 
@@ -234,14 +234,14 @@ def build():
 
 <section class="pm-sec" id="sec-stars" data-sec="stars" hidden>
   <header class="pm-head"><div><span class="kicker"><i></i>Statement</span><h1 class="display">Gold <em>stars</em></h1></div></header>
-  <div class="pm-kpis three"><div class="pm-kpi"><span>Balance</span><b class="tnum">21,400</b></div><div class="pm-kpi"><span>Earned in 2026</span><b class="tnum ok-c">+24,550</b></div><div class="pm-kpi"><span>Spent in 2026</span><b class="tnum no-c">−13,000</b></div></div>
+  <div class="pm-kpis three"><div class="pm-kpi"><span>Balance</span><b class="tnum">21,400</b><small>Includes 9,850 carried over from 2025</small></div><div class="pm-kpi"><span>Earned in 2026</span><b class="tnum ok-c">+24,550</b></div><div class="pm-kpi"><span>Spent in 2026</span><b class="tnum no-c">−13,000</b></div></div>
   <div class="pm-card"><div class="pm-card-h"><h2>Activity</h2><div class="chips" id="ptFilter" role="group" aria-label="Filter activity"><button class="on" data-f="all">All</button><button data-f="earn">Earned</button><button data-f="spend">Spent</button></div></div>
   <table class="pt-table" id="ptStatement"><tbody>{rows}</tbody></table></div>
 </section>
 
 <section class="pm-sec" id="sec-tier" data-sec="tier" hidden>
   <header class="pm-head"><div><span class="kicker"><i></i>Status</span><h1 class="display">Tier &amp; <em>benefits</em></h1></div></header>
-  <div class="pm-card"><div class="pt-ladder"><div class="pt-ladder-bar"><i data-w="48"></i><span class="pt-you" style="left:48%">You · 19,250</span></div><div class="pt-ladder-lbl"><span>Green · 0</span><span>Orange · 25,000</span><span>Top · 40,000</span></div></div>
+  <div class="pm-card"><div class="pt-ladder"><div class="pt-ladder-bar"><i data-w="48"></i><span class="pt-you" style="left:48%">You · 19,250</span></div><div class="pt-ladder-lbl"><span style="left:0">Green<em> · 0</em></span><span style="left:62.5%">Orange<em> · 25,000</em></span><span style="right:0">Top<em> · 40,000</em></span></div></div>
   <p class="small muted" style="margin-top:22px">Tier stars count flights from 1 January to 31 December. Your tier is kept until the end of next year.</p></div>
   <div class="pt-tiers">{tier_html}</div>
 </section>

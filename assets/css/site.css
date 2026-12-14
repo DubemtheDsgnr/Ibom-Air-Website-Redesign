@@ -1046,3 +1046,23 @@ input[type=radio],input[type=checkbox]{accent-color:var(--green);width:17px;heig
 .feature:after{background:linear-gradient(180deg,rgba(0,26,17,0) 45%,rgba(0,26,17,.8))}
 .bfeature:after{background:linear-gradient(180deg,rgba(0,26,17,0) 42%,rgba(0,26,17,.82))}
 .mega-feature:after{background:linear-gradient(180deg,transparent 40%,rgba(0,26,17,.8))}
+
+/* ---------- portal fixes ---------- */
+.pm h1:focus,.pm h1:focus-visible{outline:none}
+@media(min-width:901px){.pn{top:77px;height:calc(100vh - 77px);gap:14px;padding-top:22px}}
+.pn{scrollbar-width:none}
+.pn::-webkit-scrollbar{display:none}
+.pn-link{height:40px}
+.pt-ladder-lbl{position:relative;height:18px}
+.pt-ladder-lbl span{position:absolute;top:0;white-space:nowrap}
+.pt-ladder-lbl span:nth-child(2){transform:translateX(-50%)}
+.member-card.orange img{filter:brightness(0) invert(1)}
+.pt-tier .member-card .row{gap:12px}
+.pt-tier .member-card .row b{font-size:14px;white-space:nowrap}
+.pm-grid+p,.pt-rewards+p,.pm-card+p,.pt-trips+p{margin-top:14px}
+@media(max-width:1180px) and (min-width:681px){.pm-tip{display:grid;grid-template-columns:1fr;}}
+@media(max-height:760px){.pn-note{display:none}}
+
+.portal+.site-footer,.portal-page .site-footer{margin-top:0}
+.pt-ladder-lbl em{font-style:normal}
+@media(max-width:680px){.pt-ladder-lbl em{display:none}.pt-tier .member-card{max-width:300px!important}}
