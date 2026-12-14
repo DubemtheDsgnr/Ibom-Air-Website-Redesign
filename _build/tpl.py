@@ -51,7 +51,7 @@ DEST = [
 
 MEGA = [
  ('Book', 'book', [
-   ('Plan a trip', [('Book a flight','/book'),('Flight status','/flight-status'),('Destinations','/destinations'),('Sample booking flow','/book/flights')]),
+   ('Plan a trip', [('Book a flight','/book'),('Flight status','/flight-status'),('Destinations','/destinations'),('Book online','/book/flights')]),
    ('Your booking', [('Manage booking','/manage-booking'),('Online check-in','/check-in'),('Boarding pass','/check-in/boarding-pass')]),
    ('Good to know', [('Baggage','/travel-information/baggage'),('Ticket changes','/travel-information/ticket-change-policy'),('Refunds','/travel-information/refund-policy')]),
   ], ('accra','Time to explore Accra','Uyo to Ghana\'s capital','/destinations/accra')),
@@ -63,13 +63,13 @@ MEGA = [
   ], ('onboard','Comfort, considered','See what\'s on board','/travel-information/on-board')),
  ('Ibom Flyer', 'flyer', [
    ('Ibom Flyer', [('Overview','/ibom-flyer'),('Tiers & benefits','/ibom-flyer#tiers'),('Spend gold stars','/ibom-flyer#spend')]),
-   ('Members', [('Log in','/account/login'),('Create an account','/account/create'),('My account (sample)','/ibom-flyer/account'),('Terms & conditions','/ibom-flyer/terms')]),
+   ('Members', [('Log in','/account/login'),('Create an account','/account/create'),('My account','/ibom-flyer/account'),('Terms & conditions','/ibom-flyer/terms')]),
    ('', []),
   ], ('flyer','Fly more. Be known.','Join Ibom Flyer','/ibom-flyer')),
  ('About', 'about', [
    ('Ibom Air', [('Corporate profile','/about'),('On-time performance','/about/on-time-performance'),('News & updates','/about/news'),('The film','/film')]),
    ('Blog corner', [('All stories','/blog'),('Travel guides','/blog?c=Guides'),('Travel tips','/blog?c=Tips'),('Ibom Air news','/blog?c=News')]),
-   ('Get in touch', [('Contact us','/contact'),('Feedback','/feedback'),('Careers','/about/careers'),('Design case study','/case-study')]),
+   ('Get in touch', [('Contact us','/contact'),('Feedback','/feedback'),('Careers','/about/careers')]),
   ], ('fleet','A world-class African regional airline','Corporate profile','/about')),
 ]
 
@@ -111,14 +111,13 @@ SOCIAL = {
 
 def header(cur):
     return f'''<a class="sr" href="#main">Skip to content</a>
-<div class="concept">Unofficial <b>concept redesign</b> · not affiliated with Ibom Air · booking is a demo with sample data</div>
 <header class="site-header"><div class="wrap nav">
   <a href="/" class="logo" aria-label="Ibom Air home"><img src="/assets/img/logo.png" alt="Ibom Air" width="116" height="38"></a>
   <ul class="menu">{mega_html(cur)}</ul>
   <div class="nav-r">
     <a class="icon-btn" href="/faqs">{ic("q")}<span class="t">Help</span></a>
-    <button class="icon-btn demo-link" data-msg="Site search is part of the concept.">{ic("search")}<span class="sr">Search</span></button>
-    <button class="icon-btn demo-link" data-msg="Language and currency switching is part of the concept.">{ic("globe")}<span class="t">NG · EN</span></button>
+    <button class="icon-btn demo-link" data-msg="Site search is not available here.">{ic("search")}<span class="sr">Search</span></button>
+    <button class="icon-btn demo-link" data-msg="Language and currency switching is not available here.">{ic("globe")}<span class="t">NG · EN</span></button>
     <span class="nav-sep"></span>
     <a class="icon-btn" href="/account/login">{ic("user")}Log in</a>
     <a class="btn btn-green btn-sm" href="/account/create">Create account</a>
@@ -144,7 +143,7 @@ def footer():
     return f'''<footer class="site-footer"><div class="wrap">
   <div class="foot-top"><div><img class="lg" src="/assets/img/logo-light.png" alt="Ibom Air"><p>Akwa Ibom's own airline, flying across Nigeria and on to Accra since 2019, with the warmth you'd expect from home.</p></div><div class="foot-cols">{c}</div></div>
   <div class="foot-mid"><div class="contact"><div><b>Reservations</b><span>reservations@ibomair.com</span></div><div><b>Customer service</b><span>+234 700 123 594 266 · 7am to 5pm WAT</span></div><div><b>Head office</b><span>Victor Attah Int'l Airport, Uyo</span></div></div><img class="iosa" data-src="iosa" alt="IOSA registered operator · IATA member"></div>
-  <div class="foot-bottom"><span>Concept redesign · <span data-curyear>2026</span> · Not affiliated with Ibom Air. Logo, photography and policy content © Ibom Air.</span><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="lite-btn" data-lite aria-pressed="false">Data saver: Off</button><a href="/case-study" style="text-decoration:underline;text-underline-offset:3px">Case study</a><div class="socials">{so}</div></div></div>
+  <div class="foot-bottom"><span>© <span data-curyear>2026</span> Ibom Air. Independent concept redesign, not affiliated with Ibom Air.</span><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="lite-btn" data-lite aria-pressed="false">Data saver: Off</button><div class="socials">{so}</div></div></div>
 </div></footer>
 <div class="toast" id="toast"><span>Demo only.</span></div>'''
 
@@ -156,8 +155,8 @@ def page(path, title, body, cur='', desc='', scripts=(), css=(), flow='', bodycl
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · Ibom Air (concept)</title>
-<meta name="description" content="{desc or 'Unofficial concept redesign of the Ibom Air website and booking product.'}">
+<title>{title} · Ibom Air</title>
+<meta name="description" content="{desc or 'Book flights across Nigeria and to Accra with Ibom Air.'}">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/img/logo.png">
 {FONTS}
@@ -199,7 +198,7 @@ def booking_widget(cls='', notch='var(--paper)'):
       <button class="bw-tab" role="tab" aria-selected="false" data-tab="status">{ic("clock")}Flight status</button>
     </div>
     <form class="bw-panel" data-panel="book" id="flightSearch">
-      <div class="trip"><label><input type="radio" name="trip" value="rt" checked> Return</label><label><input type="radio" name="trip" value="ow"> One way</label><label><input type="radio" name="trip" value="mc" class="demo-link" data-msg="Multi-city is part of the concept."> Multi-city</label></div>
+      <div class="trip"><label><input type="radio" name="trip" value="rt" checked> Return</label><label><input type="radio" name="trip" value="ow"> One way</label><label><input type="radio" name="trip" value="mc" class="demo-link" data-msg="Multi-city is not available here."> Multi-city</label></div>
       <div class="fields">
         <div class="fld od"><div class="fld"><label for="bw-from">From</label><select id="bw-from" name="from" data-cities="QUO"></select></div><button type="button" class="swap" aria-label="Swap cities">{ic("swap")}</button><div class="fld"><label for="bw-to">To</label><select id="bw-to" name="to" data-cities="LOS"></select></div></div>
         <div class="fld"><label for="bw-dep">Depart</label><input type="date" id="bw-dep" name="dep" data-in="7"></div>
@@ -215,7 +214,7 @@ def booking_widget(cls='', notch='var(--paper)'):
             <button type="button" class="btn btn-green btn-block btn-sm pax-done" style="margin-top:12px">Done</button>
           </div></div>
       </div>
-      <div class="bw-foot"><label class="chk"><input type="checkbox" class="demo-link" data-msg="Paying with gold stars is shown in the Ibom Flyer account."> Pay with Ibom Flyer gold stars</label><button type="button" class="textlink demo-link" data-msg="Promo codes are part of the concept.">+ Promo code</button></div>
+      <div class="bw-foot"><label class="chk"><input type="checkbox" class="demo-link" data-msg="Paying with gold stars is shown in the Ibom Flyer account."> Pay with Ibom Flyer gold stars</label><button type="button" class="textlink demo-link" data-msg="Promo codes are not available here.">+ Promo code</button></div>
     </form>
     <form class="bw-panel" data-panel="manage" id="manageForm" hidden>
       <div class="alt-fields"><div class="fld"><label>Booking reference</label><input placeholder="e.g. 6XK2PQ" maxlength="6"></div><div class="fld"><label>Last name</label><input placeholder="As on your booking"></div></div>

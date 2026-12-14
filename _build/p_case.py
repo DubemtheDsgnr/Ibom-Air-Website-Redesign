@@ -66,7 +66,6 @@ def build():
     <li><strong>Performance budget</strong>: measure on a mid-range Android over 3G and hold every page to it.</li>
   </ul><p class="note">Logo, photography and policy content © Ibom Air. This concept is unofficial and not affiliated with the airline.</p></div>
 </div></section>'''
-    page('/case-study.html', 'Case study', body, cur='about', desc='Design case study: an unofficial concept redesign of Ibom Air.')
 
     body = page_hero('You’re <em>offline</em>', 'This page isn’t saved on your device. Your boarding pass is, if you’ve opened it before.', [('Offline',None)], img='clouds', kicker='No connection', actions='<div class="cine-cta"><a class="btn btn-primary" href="/check-in/boarding-pass">Open my boarding pass</a></div>')
     page('/offline.html', 'Offline', body)

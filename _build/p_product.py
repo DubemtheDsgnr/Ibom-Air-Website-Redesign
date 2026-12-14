@@ -36,7 +36,7 @@ def build():
   </div>
   <div id="editPanel" hidden style="margin-bottom:20px">{booking_widget(notch='var(--paper)')}</div>
   <div class="datebar" id="datebar"></div>
-  <div class="callout" style="margin-top:16px">{ic('info')}<span>All flights are direct. Times are local. These schedules and fares are <b>sample data</b> for this concept.</span></div>
+  <div class="callout" style="margin-top:16px">{ic('info')}<span>All flights are direct. Times are local. These schedules and fares are <b>sample data</b>.</span></div>
   <div id="flights"></div>''', 'flights')
 
     flow_page('/book/passengers.html', 'Passengers', f'''
@@ -63,7 +63,7 @@ def build():
   <div class="extra"><span class="ic">{ic('bag')}</span><div><b>Extra checked bag · 20 kg</b><span id="bagPrice"></span></div><div class="qty"><button id="bagMinus" aria-label="Remove bag">−</button><output id="bagQty">0</output><button id="bagPlus" aria-label="Add bag">+</button></div><span class="price" id="bagTotal">None</span></div>
   <div class="extra"><span class="ic">{ic('priority')}</span><div><b>Priority boarding</b><span>Board early and settle in · ₦5,000 per passenger</span></div><div class="qty"><output id="prioQty">No</output><button id="prioToggle" class="btn btn-line btn-sm" style="width:auto;border-radius:999px;font-size:13px">Toggle</button></div><span class="price" id="prioTotal">None</span></div>
   <div class="extra"><span class="ic">{ic('hand')}</span><div><b>Special assistance</b><span>Free. We'll contact you. Please tell us at least 48 hours before departure.</span></div><label class="chk" style="margin-left:auto"><input type="checkbox" id="assist"> Request</label></div>
-  <p class="note">Extra-bag and priority prices are sample prices for this concept.</p>
+  <p class="note">Extra-bag and priority prices are sample prices.</p>
   <div style="display:flex;justify-content:space-between;gap:12px;margin-top:20px"><a class="btn btn-line" href="/book/seats">← Back</a><button class="btn btn-primary" id="extrasNext">Review &amp; pay <span class="arr">→</span></button></div>''', 'extras')
 
     flow_page('/book/review.html', 'Review & pay', f'''
@@ -72,7 +72,7 @@ def build():
   <div class="card" style="margin-bottom:14px"><b>Passengers</b><ul id="reviewPax" style="margin:10px 0 0 18px;color:var(--ink-2)"></ul></div>
   <form id="payForm" class="card">
     <b>How would you like to pay?</b>
-    <div class="callout warn" style="margin:14px 0">{ic('info')}<span>Payments are <b>switched off</b> in this concept. No card details are asked for and nothing is charged. Choosing a method just completes the demo.</span></div>
+    <div class="callout warn" style="margin:14px 0">{ic('info')}<span>Payments are <b>switched off</b> in this demo. No card details are asked for and nothing is charged. Choosing a method just completes the demo.</span></div>
     <div class="pay-opts">
       <label class="pay-opt"><input type="radio" name="pm" checked><div><b>Debit or credit card</b><span>Verve, Mastercard, Visa</span></div></label>
       <label class="pay-opt"><input type="radio" name="pm"><div><b>Bank transfer</b><span>Pay into a one-time account number</span></div></label>
@@ -93,7 +93,7 @@ def build():
     body = band('Booking <em>confirmed</em>', 'sunset', 'Thank you for flying with us') + f'''<section class="paper" style="padding:40px 0 96px"><div class="wrap">
   <div class="confirm-hero"><span class="kicker light"><i></i>Booking confirmed · demo</span><h1 class="h2" style="margin-top:14px">You're going to <em data-route>Lagos</em></h1><p style="opacity:.8;max-width:520px;margin-top:10px">Your e-ticket would be on its way by email and WhatsApp. We’ll remind you when online check-in opens, 24 hours before departure.</p><div class="ref"><small style="opacity:.7">Booking reference</small><b data-ref>6XK2PQ</b></div></div>
   <div class="flow"><div><h2 class="h3" style="margin:6px 0 16px">Your itinerary</h2><div id="tripLegs"></div><div class="card"><b>Passengers</b><ul data-pax style="margin:10px 0 0 18px;color:var(--ink-2)"></ul></div></div>
-  <aside class="card" style="position:sticky;top:100px"><b>Total paid (demo)</b><div style="font-size:34px;font-weight:300;letter-spacing:-.03em;color:var(--deep);margin:6px 0 18px" data-total></div><div style="display:grid;gap:10px"><a class="btn btn-green" href="/manage-booking/trip">Manage this booking</a><a class="btn btn-line" href="/check-in">Check in</a><button class="btn btn-line demo-link" data-msg="Calendar export is part of the concept.">{ic('cal')} Add to calendar</button></div></aside></div>
+  <aside class="card" style="position:sticky;top:100px"><b>Total paid (demo)</b><div style="font-size:34px;font-weight:300;letter-spacing:-.03em;color:var(--deep);margin:6px 0 18px" data-total></div><div style="display:grid;gap:10px"><a class="btn btn-green" href="/manage-booking/trip">Manage this booking</a><a class="btn btn-line" href="/check-in">Check in</a><button class="btn btn-line demo-link" data-msg="Calendar export is not available here.">{ic('cal')} Add to calendar</button></div></aside></div>
 </div></section>'''
     page('/book/confirmation.html', 'Booking confirmed', body, cur='book', scripts=FLOWJS, flow='confirmation')
 
@@ -118,7 +118,7 @@ def build():
     <a class="btn btn-primary" href="/check-in/boarding-pass">Check in online</a>
     <a class="btn btn-line" href="/book/seats">Change seats</a>
     <a class="btn btn-line" href="/book/extras">Add bags</a>
-    <button class="btn btn-line demo-link" data-msg="Flight changes are part of the concept. Changes close 4 hours before departure.">Change flight</button>
+    <button class="btn btn-line demo-link" data-msg="Flight changes are not available here. Changes close 4 hours before departure.">Change flight</button>
     <button class="btn btn-line demo-link" data-msg="Cancellations go through reservations@ibomair.com. A 25% surcharge applies to voluntary refunds.">Cancel booking</button>
   </div></aside></div>
 </div></section>'''
@@ -145,7 +145,7 @@ def build():
     <div class="bp-cut"></div><div class="qr" aria-label="Sample code"></div><p style="text-align:center;font-size:13px;color:var(--ink-3);padding:0 26px 26px">Booking <b id="bpRef" style="color:var(--deep)">6XK2PQ</b> · Not valid for travel · concept sample</p></div>
   <div class="callout" style="max-width:640px;margin:28px auto 0">{ic('check')}<span><b>Saved for offline.</b> Once opened, this boarding pass stays on this device, even without data.</span></div>
   <div class="callout warn" style="max-width:640px;margin:14px auto 0">{ic('info')}<span>Flying domestically? You still need a printed boarding pass from the check-in counter before you board.</span></div>
-  <div style="display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap"><button class="btn btn-green demo-link" data-msg="Wallet passes are part of the concept.">Add to wallet</button><button class="btn btn-line" onclick="window.print()">Print</button><a class="btn btn-line" href="/manage-booking/trip">Back to trip</a></div>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap"><button class="btn btn-green demo-link" data-msg="Wallet passes are not available here.">Add to wallet</button><button class="btn btn-line" onclick="window.print()">Print</button><a class="btn btn-line" href="/manage-booking/trip">Back to trip</a></div>
 </div></section>'''
     page('/check-in/boarding-pass.html', 'Boarding pass', body, cur='book', scripts=FLOWJS, flow='bp')
 
@@ -157,11 +157,11 @@ def build():
     <div class="fld box"><label>To</label><select name="to"><option value="">All destinations</option>{''.join(f'<option value="{d[2]}">{d[1]} ({d[2]})</option>' for d in DEST)}</select></div>
     <button class="btn btn-primary" type="submit" style="height:66px">Check status</button></form>
   <h2 class="h3" id="statusTitle" style="margin-bottom:14px"></h2><div id="statusList"></div>
-  <p class="note">Sample statuses generated for this concept, not live flight data.</p>
+  <p class="note">Sample statuses generated, not live flight data.</p>
 </div></section>'''
     page('/flight-status.html', 'Flight status', body, cur='book', scripts=FLOWJS, flow='status')
 
-    # ---------- Ibom Flyer member portal (sample) ----------
+    # ---------- Ibom Flyer member portal  ----------
     NAV = [('overview','Overview','globe',''),('trips','My trips','plane','2'),('stars','Gold stars','star',''),('tier','Tier & benefits','shield',''),
            ('redeem','Redeem','book',''),('profile','Profile','user',''),('prefs','Preferences','bag',''),('help','Help & support','q','')]
     side = ''.join(f'<a href="#{k}" class="pn-link" data-sec="{k}">{ic(i)}<span>{t}</span>{f"<em>{b}</em>" if b else ""}</a>' for k,t,i,b in NAV)
@@ -178,7 +178,7 @@ def build():
                ('baggage','Extra 10 kg bag','On any domestic flight',3000),('checkin','Date change','Waive the change fee',3000)]
     bal = 21400
     rw = ''.join(f'''<article class="pt-reward">{ph(img,'pt-reward-img')}<div><b>{t}</b><p class="muted">{s}</p>
-<div class="pt-reward-foot"><span class="tnum"><b>{n:,}</b> stars</span>{'<button class="btn btn-primary btn-sm demo-link" data-msg="Redemption is part of the concept. Nothing is booked.">Redeem</button>' if n<=bal else f'<span class="pt-need">{n-bal:,} more</span>'}</div></div></article>''' for img,t,s,n in rewards)
+<div class="pt-reward-foot"><span class="tnum"><b>{n:,}</b> stars</span>{'<button class="btn btn-primary btn-sm demo-link" data-msg="Redemption is not available here. Nothing is booked.">Redeem</button>' if n<=bal else f'<span class="pt-need">{n-bal:,} more</span>'}</div></div></article>''' for img,t,s,n in rewards)
     def tog(id_, label, sub, on=True):
         return f'<label class="pt-toggle"><span><b>{label}</b><small>{sub}</small></span><input type="checkbox" id="{id_}"{" checked" if on else ""}><i aria-hidden="true"></i></label>'
     def field(label, value):
@@ -195,7 +195,7 @@ def build():
   <div class="pn-tier"><span>Green Flyer</span><b class="tnum">21,400 <small>stars</small></b></div>
   <nav class="pn-nav">{side}</nav>
   <div class="pn-foot"><a href="/account/login" class="pn-link">{ic('left')}<span>Sign out</span></a>
-  <p class="pn-note">{ic('info')}<span>Sample account for this concept. Nothing here is real or stored.</span></p></div>
+  <p class="pn-note">{ic('info')}<span>Sample account. Nothing here is real or stored.</span></p></div>
 </aside>
 <main class="pm" id="main-portal">
 
@@ -229,7 +229,7 @@ def build():
   {trip('uyo','LOS','QUO','Mon 4 Jan 2027 · 17:45 → 18:50','QI 0315 · Economy Flex · Seat 4A','Booking K7QX2M','<a class="pm-more" href="/manage-booking">Manage →</a>')}</div>
   <h2 class="pm-sub">Past</h2>
   <div class="pt-trips past">{trip('abuja','QUO','ABV','Mon 2 Nov 2026','QI 0322 · Premium Economy','+2,100 stars')}{trip('accra','QUO','ACC','Sat 12 Sep 2026','QI 0360 · Premium Economy (upgrade)','+2,600 stars')}{trip('calabar','QUO','CBQ','Fri 14 Aug 2026','QI 0380 · Economy Discount','+900 stars')}</div>
-  <p class="small muted">Missing a flight? <a class="pm-more demo-link" href="#" data-msg="Claiming missing stars is part of the concept.">Claim missing stars</a> up to 6 months after you fly.</p>
+  <p class="small muted">Missing a flight? <a class="pm-more demo-link" href="#" data-msg="Claiming missing stars is not available here.">Claim missing stars</a> up to 6 months after you fly.</p>
 </section>
 
 <section class="pm-sec" id="sec-stars" data-sec="stars" hidden>
@@ -249,16 +249,16 @@ def build():
 <section class="pm-sec" id="sec-redeem" data-sec="redeem" hidden>
   <header class="pm-head"><div><span class="kicker"><i></i>21,400 stars to spend</span><h1 class="display">Spend your <em>stars</em></h1></div></header>
   <div class="pt-rewards">{rw}</div>
-  <p class="small muted">Taxes and charges are paid separately. Star prices here are samples for this concept. The <a class="pm-more" href="/ibom-flyer">Ibom Flyer page</a> has the published tables.</p>
+  <p class="small muted">Taxes and charges are paid separately. Star prices here are samples. The <a class="pm-more" href="/ibom-flyer">Ibom Flyer page</a> has the published tables.</p>
 </section>
 
 <section class="pm-sec" id="sec-profile" data-sec="profile" hidden>
-  <header class="pm-head"><div><span class="kicker"><i></i>About you</span><h1 class="display">Your <em>profile</em></h1></div><div class="pm-actions"><button class="btn btn-line btn-sm demo-link" data-msg="Editing is part of the concept. This sample profile can't change.">Edit profile</button></div></header>
+  <header class="pm-head"><div><span class="kicker"><i></i>About you</span><h1 class="display">Your <em>profile</em></h1></div><div class="pm-actions"><button class="btn btn-line btn-sm demo-link" data-msg="Editing is not available here. This sample profile can't change.">Edit profile</button></div></header>
   <div class="pm-grid two">
     <div class="pm-card"><div class="pm-card-h"><h2>Personal details</h2></div>{field('Name','Ada Okon')}{field('Email','a••••@example.com')}{field('Mobile','+234 ••• ••• 4417')}{field('Member since','March 2021')}</div>
     <div class="pm-card"><div class="pm-card-h"><h2>Travel preferences</h2></div>{field('Home airport','Uyo (QUO)')}{field('Seat','Window, front of cabin')}{field('Meal','No preference')}{field('Special assistance','None')}</div>
   </div>
-  <div class="callout" style="margin-top:20px">{ic('shield')}<span>Travel documents and payment cards aren't stored in this concept. On a real account they'd be added in a secure, separate step.</span></div>
+  <div class="callout" style="margin-top:20px">{ic('shield')}<span>Travel documents and payment cards aren't stored in this demo. On a real account they'd be added in a secure, separate step.</span></div>
 </section>
 
 <section class="pm-sec" id="sec-prefs" data-sec="prefs" hidden>
@@ -280,4 +280,4 @@ def build():
 </section>
 
 </main></div></section>'''
-    page('/ibom-flyer/account.html', 'My Ibom Flyer (sample)', body, cur='flyer', scripts=FLOWJS, flow='account', bodycls='portal-page')
+    page('/ibom-flyer/account.html', 'My Ibom Flyer ', body, cur='flyer', scripts=FLOWJS, flow='account', bodycls='portal-page')

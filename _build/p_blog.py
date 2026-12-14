@@ -83,13 +83,13 @@ def build():
     for p in POSTS:
         rel = [q for q in POSTS if q is not p and q['cat']==p['cat']][:3]
         if len(rel)<3: rel += [q for q in POSTS if q is not p and q not in rel][:3-len(rel)]
-        src = f'<div class="callout" style="margin-top:28px">{ic("info")}<span>Summary for this concept. Read the original announcement on <a href="{OFF}" target="_blank" rel="noopener">ibomair.com</a>.</span></div>' if p.get('official') else '<p class="note" style="margin-top:28px">Concept editorial written for this redesign, using information published by Ibom Air.</p>'
+        src = f'<div class="callout" style="margin-top:28px">{ic("info")}<span>Summary. Read the original announcement on <a href="{OFF}" target="_blank" rel="noopener">ibomair.com</a>.</span></div>' if p.get('official') else '<p class="note" style="margin-top:28px">Concept editorial written for this redesign, using information published by Ibom Air.</p>'
         body = f'''<article>
 <section class="page-hero cine tall post">{cine_bg(p["img"])}<div class="wrap"><div class="cine-copy"><nav class="crumbs"><a href="/">Home</a><span><a href="/blog">Blog</a></span><span>{p["cat"]}</span></nav>
   <span class="bmeta" style="color:rgba(255,255,255,.8)"><span class="tag {"o" if p["cat"]=="News" else "w"}">{p["cat"]}</span>{p["date"]} · {p["mins"]} min read</span>
   <h1 class="display" style="font-size:clamp(34px,4.4vw,58px);margin:16px 0 14px">{p["title"]}</h1><p class="lead">{p["dek"]}</p></div></div></section>
 <section style="padding:56px 0 40px"><div class="wrap narrow prose">{p["body"]}{src}
-  <div class="divider"></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="note" style="margin:0">Share</span><button class="btn btn-line btn-sm demo-link" data-msg="Sharing is part of the concept.">WhatsApp</button><button class="btn btn-line btn-sm demo-link" data-msg="Sharing is part of the concept.">X</button><button class="btn btn-line btn-sm demo-link" data-msg="Link copying is part of the concept.">Copy link</button></div></div></section>
+  <div class="divider"></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="note" style="margin:0">Share</span><button class="btn btn-line btn-sm demo-link" data-msg="Sharing is not available here.">WhatsApp</button><button class="btn btn-line btn-sm demo-link" data-msg="Sharing is not available here.">X</button><button class="btn btn-line btn-sm demo-link" data-msg="Link copying is not available here.">Copy link</button></div></div></section>
 </article>
 <section class="block paper" style="padding:72px 0"><div class="wrap"><div class="sec-head"><h2 class="h2" style="font-size:32px">Keep <em>reading</em></h2><a class="link" href="/blog">All stories <span class="arr">→</span></a></div><div class="bgrid">{''.join(card(q) for q in rel)}</div></div></section>'''
         page(f'/blog/{p["slug"]}.html', p['title'], body, cur='about')

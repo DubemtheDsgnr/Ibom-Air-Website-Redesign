@@ -16,7 +16,7 @@ def side(cur):
 def travel_page(slug, title, lead, img, content, official):
     body = page_hero(title, lead, [('Travel information','/travel-information'),(title.replace('<em>','').replace('</em>',''),None)], img=img, kicker='Travel information') + f'''
 <section class="block" style="padding-top:64px"><div class="wrap with-side">{side(slug)}<article class="prose">{content}
-<div class="divider"></div><p class="note">Summarised from Ibom Air's published policy for this concept. The official wording always applies: <a href="{OFFICIAL}{official}" target="_blank" rel="noopener">read it on ibomair.com</a>.</p></article></div></section>'''
+<div class="divider"></div><p class="note">Summarised from Ibom Air's published policy. The official wording always applies: <a href="{OFFICIAL}{official}" target="_blank" rel="noopener">read it on ibomair.com</a>.</p></article></div></section>'''
     page(f'/travel-information/{slug}.html', title.replace('<em>','').replace('</em>',''), body, cur='travel')
 
 def table(head, rows):
@@ -213,7 +213,7 @@ def build():
 <p>These terms govern the relationship between Ibom Flyer and each member. Please read them carefully, they contain important information about your rights and obligations, and the limitations and exclusions that may apply. Ibom Air may amend them from time to time.</p>
 <h2>1.1 Enrolment</h2><p>You can apply for membership if you're <strong>16 or over</strong> and have flown Ibom Air, by completing the enrolment form. Every field must be completed:</p><ul><li>Name as it appears on your passport</li><li>Date of birth</li><li>Phone number</li><li>Nationality</li><li>A valid email address</li></ul>
 <p>Submitting the form means you accept these terms. You'll get a unique membership number, which identifies you in the programme.</p>
-<div class="divider"></div><p class="note">Summary of the opening section for this concept. <a href="{OFFICIAL}/ibomflyer-terms/" target="_blank" rel="noopener">Read the full terms on ibomair.com</a>.</p>
+<div class="divider"></div><p class="note">Summary of the opening section. <a href="{OFFICIAL}/ibomflyer-terms/" target="_blank" rel="noopener">Read the full terms on ibomair.com</a>.</p>
 </div></section>'''
     page('/ibom-flyer/terms.html', 'Ibom Flyer terms', body, cur='flyer')
 
@@ -284,7 +284,7 @@ def build():
 
     body = page_hero('Tell us how we <em>did</em>', 'Your feedback helps us keep the welcome warm.', [('Feedback',None)], img='onboard', kicker='Feedback') + f'''
 <section class="block" style="padding-top:56px"><div class="wrap narrow">
-  <form class="card demo" data-msg="Feedback is part of the concept. Nothing was sent.">
+  <form class="card demo" data-msg="Feedback is not available here. Nothing was sent.">
     <b>How was your last flight?</b><div class="chips" style="margin:14px 0 22px" id="rate">{''.join(f'<button type="button" data-v="{i}">{e}</button>' for i,e in enumerate(['Poor','Fair','Good','Great','Excellent']))}</div>
     <div class="form-grid"><div class="fld box"><label>Topic</label><select><option>Booking</option><option>Check-in</option><option>On board</option><option>Baggage</option><option>Ibom Flyer</option><option>Other</option></select></div><div class="fld box"><label>Booking reference (optional)</label><input maxlength="6"></div><div class="fld box full"><label>Your feedback</label><textarea rows="5" style="resize:vertical"></textarea></div></div>
     <p class="note">Demo only. Nothing is sent.</p><button class="btn btn-primary" type="submit" style="margin-top:8px">Send feedback</button></form>

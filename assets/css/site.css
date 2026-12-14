@@ -1066,3 +1066,31 @@ input[type=radio],input[type=checkbox]{accent-color:var(--green);width:17px;heig
 .portal+.site-footer,.portal-page .site-footer{margin-top:0}
 .pt-ladder-lbl em{font-style:normal}
 @media(max-width:680px){.pt-ladder-lbl em{display:none}.pt-tier .member-card{max-width:300px!important}}
+
+/* ---------- auth: robust side panel + password eye (final) ---------- */
+.auth-side{background:var(--deep)}
+.auth-bg{position:absolute!important;inset:0!important;z-index:-2;transform:none!important;animation:none!important;filter:saturate(1.1) contrast(1.05)}
+.auth-side:before,.auth-side:after{content:"";position:absolute;inset:0;z-index:-1}
+.auth-side:after{background:linear-gradient(180deg,rgba(0,41,27,.5) 0%,rgba(0,26,17,.82) 100%)}
+.auth-side-in{display:grid;grid-template-rows:auto 1fr auto;gap:28px;height:100%;padding:48px 56px;position:relative;z-index:1}
+.auth-logo{height:34px;width:auto;justify-self:start}
+.as-copy{align-self:center}
+.as-copy .h2{color:#fff}
+.as-copy>p{opacity:.92;margin:14px 0 26px;max-width:430px}
+.auth-side .auth-list{display:flex;flex-direction:column;gap:12px}
+.auth-side .auth-list li{display:flex;gap:12px;align-items:center;color:#fff;font-size:15px;opacity:.95}
+.auth-side .auth-list svg{width:18px;height:18px;stroke:var(--orange);fill:none;stroke-width:2.6;flex:none}
+.auth-side .as-card{justify-self:start;max-width:330px;width:100%;transform:none;margin:0;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.auth-side .as-card:hover{transform:translateY(-4px)}
+.auth-side .as-card img{height:24px!important}
+/* kill the old fragile illustration bits if any linger */
+.as-net,.as-arch,.as-stage,.as-chip{display:none!important}
+.auth-sec{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-3);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:0 0 22px}
+.auth-sec svg{width:17px;height:17px;flex:none;stroke:var(--green);fill:none;stroke-width:1.8;margin-top:1px}
+.fld.pw{position:relative;padding-right:52px}
+.fld.pw .pw-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:0;background:none;cursor:pointer;color:var(--ink-3);border-radius:9px}
+.fld.pw .pw-eye:hover{color:var(--deep);background:var(--paper)}
+.fld.pw .pw-eye svg{width:20px;height:20px}
+.fld.pw .pw-eye.on{color:var(--green)}
+.fld.pw .pw-eye:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+@media(max-width:860px){.auth{grid-template-columns:1fr}.auth-side{min-height:220px}.auth-side-in{grid-template-rows:auto auto;padding:30px 24px;gap:18px}.auth-side .as-copy>p,.auth-side .auth-list,.auth-side .as-card{display:none}}
