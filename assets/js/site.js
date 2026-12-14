@@ -2,17 +2,17 @@
 (function(){
 const IMG_BASE='https://www.ibomair.com/wp-content/uploads/';
 const IMG={
-  fleet:'2020/07/Ibom-Air-Fleet-scaled.jpg', jet:'revslider/homesliderv3/A220-300-takeoff.png', crj:'2024/04/CRJ-900-takeoofpng.png',
-  clouds:'2023/06/blue-sky-white-clouds-view-from-plane.jpg', sky:'2024/02/white-cloud-blue-sky-scaled.jpg',
+  fleet:'2020/07/Ibom-Air-Fleet.jpg', jet:'revslider/homesliderv3/A220-300-takeoff.png', crj:'2024/04/CRJ-900-takeoofpng.png',
+  clouds:'2023/06/blue-sky-white-clouds-view-from-plane.jpg', sky:'2024/02/white-cloud-blue-sky.jpg',
   sunset:'2021/05/runway-airport-sunset-sun-light-sky-blue-gradient-yellow-color-cumulus-clouds.jpg',
-  onboard:'2018/12/On-Board-1024x683.jpg', tail:'2019/01/ibom-air-aircraft-tail-1024x480.jpg', flyer:'2021/01/ibom-flyer-bannerv3.jpg',
-  checkin:'2018/12/check-in-1024x682.jpg', baggage:'2018/12/baggage-1024x684.jpg', schedule:'2019/01/schedule-1024x480.jpg',
-  updates:'2019/02/Updates-1024x683.jpg', assist:'2019/02/Assistance-1024x768.jpg', faq:'2019/02/question-mark-1872634_960_720.jpg',
+  onboard:'2018/12/On-Board.jpg', tail:'2019/01/ibom-air-aircraft-tail.jpg', flyer:'2021/01/ibom-flyer-bannerv3.jpg',
+  checkin:'2018/12/check-in.jpg', baggage:'2018/12/baggage.jpg', schedule:'2019/01/schedule.jpg',
+  updates:'2019/02/Updates.jpg', assist:'2019/02/Assistance.jpg', faq:'2019/02/question-mark-1872634_960_720.jpg',
   bottom:'2023/04/Home-Bottom-Image.jpg', iosabg:'2023/04/Ibom-Air-IOSA-Certification-Slider-bg.jpg',
-  uyo:'2018/11/Ibibio-Museum-570x400.jpg', abuja:'2018/11/national-assembly-570x400.jpg', accra:'2023/09/tourthumb-103111-570x400.jpg',
-  calabar:'2020/03/Calabar-Bronze-Hands-570x400.jpg', enugu:'2020/09/Coal-City-Enugu-570x400.jpg', lagos:'2016/08/lagos-570x400.jpg',
-  ph:'2021/05/Port_Harcourt_Pleasure_Park_-_Talking_a_walk-570x400.jpg',
-  news1:'2026/11/Ibom-Air-Sustainability-Press-Release-11.20.26-2-570x400.webp', news2:'2026/11/BOARD-OF-IBOM-AIR-ANNOUNCES-CHANGES-TO-THE-BOARD-2-570x400.webp',
+  uyo:'2018/11/Ibibio-Museum.jpg', abuja:'2018/11/national-assembly.jpg', accra:'2023/09/tourthumb-103111.jpg',
+  calabar:'2020/03/Calabar-Bronze-Hands.jpg', enugu:'2020/09/Coal-City-Enugu.jpg', lagos:'2016/08/lagos.jpg',
+  ph:'2021/05/Port_Harcourt_Pleasure_Park_-_Talking_a_walk.jpg',
+  news1:'2026/11/Ibom-Air-Sustainability-Press-Release-11.20.26-2.webp', news2:'2026/11/BOARD-OF-IBOM-AIR-ANNOUNCES-CHANGES-TO-THE-BOARD-2.webp',
   news3:'2026/11/WhatsApp-Image-2026-10-05-at-1.29.40-AM.jpeg', iosa:'2024/04/IBOM-AIR-IOSA-IATA-MEMBER-300x237.png'
 };
 for(const k in IMG) IMG[k]=IMG_BASE+IMG[k];
@@ -38,7 +38,9 @@ window.LITE=lite;document.documentElement.classList.toggle('lite',lite);
 
 /* photos: optimised (AVIF/WebP, sized) on Vercel, lazy-loaded, with a fallback to the original */
 const OPT=/\.vercel\.app$/.test(location.hostname);
-const Q=lite?40:60;
+const Q=lite?60:85;
+const DPR=Math.min(window.devicePixelRatio||1,2),SIZES=[256,640,1080,1920,2560,3840];
+const snap=w=>SIZES.find(x=>x>=w)||3840;
 const opt=(src,w)=>OPT?`/_vercel/image?url=${encodeURIComponent(src)}&w=${w}&q=${Q}`:src;
 function widthFor(el){
   if(el.dataset.w)return +el.dataset.w;
@@ -49,7 +51,7 @@ function widthFor(el){
 }
 function load(el){
   const src=IMG[el.dataset.img||el.dataset.src];if(!src||el.dataset.done)return;el.dataset.done=1;
-  const url=opt(src,widthFor(el));
+  const url=opt(src,lite?widthFor(el):snap(Math.max(widthFor(el),Math.round(el.getBoundingClientRect().width||0))*DPR));
   if(el.tagName==='IMG'){el.onerror=()=>{el.onerror=null;el.src=src};el.src=url;return}
   const im=new Image();im.onload=()=>el.style.backgroundImage=`url('${url}')`;im.onerror=()=>el.style.backgroundImage=`url('${src}')`;im.src=url;
 }

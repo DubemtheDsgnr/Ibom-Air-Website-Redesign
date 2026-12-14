@@ -3,8 +3,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "images": {
-    "sizes": [256, 640, 1080, 1920],
-    "qualities": [40, 60, 75],
+    "sizes": [256, 640, 1080, 1920, 2560, 3840],
+    "qualities": [60, 75, 85],
     "formats": ["image/avif", "image/webp"],
     "minimumCacheTTL": 2678400,
     "remotePatterns": [
