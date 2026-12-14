@@ -284,7 +284,7 @@ def build():
 
     body = page_hero('Tell us how we <em>did</em>', 'Your feedback helps us keep the welcome warm.', [('Feedback',None)], img='onboard', kicker='Feedback') + f'''
 <section class="block" style="padding-top:56px"><div class="wrap narrow">
-  <form class="card demo" data-msg="Feedback is not available here. Nothing was sent.">
+  <form class="card demo" data-ok="Thanks for telling us. A real message would reach our customer team within 2 working days. (Sample: nothing was sent.)">
     <b>How was your last flight?</b><div class="chips" style="margin:14px 0 22px" id="rate">{''.join(f'<button type="button" data-v="{i}">{e}</button>' for i,e in enumerate(['Poor','Fair','Good','Great','Excellent']))}</div>
     <div class="form-grid"><div class="fld box"><label>Topic</label><select><option>Booking</option><option>Check-in</option><option>On board</option><option>Baggage</option><option>Ibom Flyer</option><option>Other</option></select></div><div class="fld box"><label>Booking reference (optional)</label><input maxlength="6"></div><div class="fld box full"><label>Your feedback</label><textarea rows="5" style="resize:vertical"></textarea></div></div>
     <p class="note">Demo only. Nothing is sent.</p><button class="btn btn-primary" type="submit" style="margin-top:8px">Send feedback</button></form>

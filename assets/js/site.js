@@ -106,11 +106,11 @@ $$('[data-cities]').forEach(s=>{s.innerHTML=opts(s.dataset.cities)});
 $$('input[type=date][data-in]').forEach(i=>{i.value=iso(+i.dataset.in);i.min=iso(0)});
 $$('.bw-tab').forEach(t=>t.addEventListener('click',()=>{const w=t.closest('.bw');$$('.bw-tab',w).forEach(x=>x.setAttribute('aria-selected',x===t));$$('.bw-panel',w).forEach(p=>p.hidden=p.dataset.panel!==t.dataset.tab)}));
 $$('.swap').forEach(s=>s.addEventListener('click',()=>{const w=s.closest('.od');const [a,b]=$$('select',w);const v=a.value;a.value=b.value;b.value=v}));
-$$('input[name=trip]').forEach(r=>r.addEventListener('change',()=>{const ret=$('#bw-ret');if(ret)ret.closest('.fld').style.opacity=r.value==='ow'&&r.checked?'.35':'1'}));
+$$('input[name=trip]').forEach(r=>r.addEventListener('change',()=>{const ret=$('#bw-ret');if(ret)ret.closest('.fld').style.opacity=r.value!=='rt'&&r.checked?'.35':'1';const w=r.closest('form')||document;const mn=w.querySelector('.mc-note');mn&&(mn.hidden=!(r.value==='mc'&&r.checked))}));
 const fs=$('#flightSearch');
 fs&&fs.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(fs);
   if(f.get('from')===f.get('to')){toast('Choose two different cities.');return}
-  const q=new URLSearchParams({from:f.get('from'),to:f.get('to'),dep:f.get('dep'),ret:f.get('trip')==='ow'?'':f.get('ret'),adt:f.get('adt')||1,chd:f.get('chd')||0,inf:f.get('inf')||0,cabin:f.get('cabin')||'Y'});
+  const q=new URLSearchParams({from:f.get('from'),to:f.get('to'),dep:f.get('dep'),ret:f.get('trip')!=='rt'?'':f.get('ret'),adt:f.get('adt')||1,chd:f.get('chd')||0,inf:f.get('inf')||0,cabin:f.get('cabin')||'Y'});if(f.get('stars'))q.set('stars','1');
   location.href='/book/flights?'+q});
 const mf=$('#manageForm');mf&&mf.addEventListener('submit',e=>{e.preventDefault();location.href='/manage-booking/trip'});
 const cf=$('#checkinForm');cf&&cf.addEventListener('submit',e=>{e.preventDefault();location.href='/check-in/boarding-pass'});

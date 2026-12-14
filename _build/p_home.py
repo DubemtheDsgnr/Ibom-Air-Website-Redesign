@@ -123,7 +123,7 @@ def build():
     <div class="sec-head rv"><div><span class="kicker"><i></i>The blog corner</span><h2 class="h2">Guides, tips &amp; <em>news</em></h2></div><a class="link" href="/blog">All stories <span class="arr">→</span></a></div>
     {corner_html()}
     <div style="height:80px"></div>
-    <div class="signup rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px)">Fares, routes and stories, <em>first.</em></h2><div><form class="demo" data-msg="Newsletter sign-up is not available here. Nothing was sent."><input type="email" placeholder="Your email address" aria-label="Email address" required><button class="btn btn-green" type="submit">Subscribe</button></form><small>We'll only send what's worth opening.</small></div></div>
+    <div class="signup rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px)">Fares, routes and stories, <em>first.</em></h2><div><form class="demo" data-ok="You’re on the list. (Sample: your email isn’t stored or sent.)"><input type="email" placeholder="Your email address" aria-label="Email address" required><button class="btn btn-green" type="submit">Subscribe</button></form><small>We'll only send what's worth opening.</small></div></div>
   </div>
 </section>'''
     page('/index.html', 'A New Experience', body, cur='', desc='Book flights across Nigeria and to Accra.',

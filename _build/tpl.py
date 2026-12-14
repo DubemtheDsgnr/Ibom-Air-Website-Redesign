@@ -121,8 +121,8 @@ def header(cur, nav_right=None):
   <ul class="menu">{mega_html(cur)}</ul>
   <div class="nav-r">
     <a class="icon-btn" href="/faqs">{ic("q")}<span class="t">Help</span></a>
-    <button class="icon-btn demo-link" data-msg="Site search is not available here.">{ic("search")}<span class="sr">Search</span></button>
-    <button class="icon-btn demo-link" data-msg="Language and currency switching is not available here.">{ic("globe")}<span class="t">NG · EN</span></button>
+    <button class="icon-btn" data-search-open aria-label="Search" aria-haspopup="dialog">{ic("search")}<span class="sr">Search</span></button>
+    <button class="icon-btn" data-lang-open aria-haspopup="dialog" aria-expanded="false" aria-label="Language and currency">{ic("globe")}<span class="t" data-lang-label>NG · EN</span></button>
     <span class="nav-sep"></span>
     {auth_r}
   </div>
@@ -132,8 +132,10 @@ def header(cur, nav_right=None):
 <nav class="drawer" aria-label="Mobile">
   <div class="d-head"><img src="/assets/img/logo.png" alt="Ibom Air"><button class="d-close" aria-label="Close menu">×</button></div>
   {drawer_html()}
-  <div class="d-cta"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">{d_auth}</div><a class="btn btn-primary" href="/book">Book a flight</a><a class="btn btn-line" href="/manage-booking">Manage booking</a><a class="btn btn-line" href="/check-in">Check in</a></div>
+  <div class="d-cta"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">{d_auth}</div><a class="btn btn-primary" href="/book">Book a flight</a><a class="btn btn-line" href="/manage-booking">Manage booking</a><a class="btn btn-line" href="/check-in">Check in</a><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn btn-line" data-search-open>{ic("search")} Search</button><button class="btn btn-line" data-lang-open aria-haspopup="dialog">{ic("globe")} <span data-lang-label>NG · EN</span></button></div></div>
 </nav>'''
+
+SOCIAL_URL={'Facebook':'https://facebook.com/ibomairlines','X':'https://x.com/ibomairlines','Instagram':'https://instagram.com/ibomairlines','YouTube':'https://www.youtube.com/channel/UCPx29ixJJ4oxwrggBiXQboQ','LinkedIn':'https://www.linkedin.com/company/ibomairlines','TikTok':'https://www.tiktok.com/@ibomairlines'}
 
 def footer():
     cols = [
@@ -143,7 +145,7 @@ def footer():
       ('Ibom Air',[('Corporate profile','/about'),('On-time performance','/about/on-time-performance'),('Blog','/blog'),('News','/about/news'),('Careers','/about/careers'),('Ibom Flyer','/ibom-flyer'),('Contact us','/contact'),('Feedback','/feedback')]),
     ]
     c = ''.join(f'<div><h4>{h}</h4><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{t}</a></li>" for t,u in ls)}</ul></div>' for h,ls in cols)
-    so = ''.join(f'<a href="#" class="demo-link" aria-label="{k}"><svg viewBox="0 0 24 24">{v}</svg></a>' for k,v in SOCIAL.items())
+    so = ''.join(f'<a href="{SOCIAL_URL[k]}" target="_blank" rel="noopener" aria-label="Ibom Air on {k}"><svg viewBox="0 0 24 24">{v}</svg></a>' for k,v in SOCIAL.items())
     return f'''<footer class="site-footer"><div class="wrap">
   <div class="foot-top"><div><img class="lg" src="/assets/img/logo-light.png" alt="Ibom Air"><p>Akwa Ibom's own airline, flying across Nigeria and on to Accra since 2019, with the warmth you'd expect from home.</p></div><div class="foot-cols">{c}</div></div>
   <div class="foot-mid"><div class="contact"><div><b>Reservations</b><span>reservations@ibomair.com</span></div><div><b>Customer service</b><span>+234 700 123 594 266 · 7am to 5pm WAT</span></div><div><b>Head office</b><span>Victor Attah Int'l Airport, Uyo</span></div></div><img class="iosa" data-src="iosa" alt="IOSA registered operator · IATA member"></div>
@@ -162,7 +164,7 @@ def ver(url):
 
 def page(path, title, body, cur='', desc='', scripts=(), css=(), flow='', bodycls='', shell='', nav_right=None):
     css_links = ''.join(f'<link rel="stylesheet" href="{ver(c)}">' for c in ('/assets/css/site.css',)+tuple(css))
-    js = ''.join(f'<script src="{ver(s)}" defer></script>' for s in ('/assets/js/site.js',)+tuple(scripts))
+    js = ''.join(f'<script src="{ver(s)}" defer></script>' for s in ('/assets/js/i18n.js','/assets/js/site.js','/assets/js/search.js','/assets/js/features.js')+tuple(scripts))
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -211,7 +213,7 @@ def booking_widget(cls='', notch='var(--paper)'):
       <button class="bw-tab" role="tab" aria-selected="false" data-tab="status">{ic("clock")}Flight status</button>
     </div>
     <form class="bw-panel" data-panel="book" id="flightSearch">
-      <div class="trip"><label><input type="radio" name="trip" value="rt" checked> Return</label><label><input type="radio" name="trip" value="ow"> One way</label><label><input type="radio" name="trip" value="mc" class="demo-link" data-msg="Multi-city is not available here."> Multi-city</label></div>
+      <div class="trip"><label><input type="radio" name="trip" value="rt" checked> Return</label><label><input type="radio" name="trip" value="ow"> One way</label><label><input type="radio" name="trip" value="mc"> Multi-city</label></div>
       <div class="fields">
         <div class="fld od"><div class="fld"><label for="bw-from">From</label><select id="bw-from" name="from" data-cities="QUO"></select></div><button type="button" class="swap" aria-label="Swap cities">{ic("swap")}</button><div class="fld"><label for="bw-to">To</label><select id="bw-to" name="to" data-cities="LOS"></select></div></div>
         <div class="fld"><label for="bw-dep">Depart</label><input type="date" id="bw-dep" name="dep" data-in="7"></div>
@@ -227,7 +229,9 @@ def booking_widget(cls='', notch='var(--paper)'):
             <button type="button" class="btn btn-green btn-block btn-sm pax-done" style="margin-top:12px">Done</button>
           </div></div>
       </div>
-      <div class="bw-foot"><label class="chk"><input type="checkbox" class="demo-link" data-msg="Paying with gold stars is shown in the Ibom Flyer account."> Pay with Ibom Flyer gold stars</label><button type="button" class="textlink demo-link" data-msg="Promo codes are not available here.">+ Promo code</button></div>
+      <div class="bw-foot"><label class="chk"><input type="checkbox" name="stars" value="1"> Pay with Ibom Flyer gold stars</label><button type="button" class="textlink" data-promo-open aria-expanded="false">+ Promo code</button></div>
+      <div class="mc-note" hidden>Multi-city: search each flight as a one-way trip. Fares are the same, and you can keep every trip in one Ibom Flyer account.</div>
+      <div class="promo-row" hidden><input name="promo" placeholder="Promo code" aria-label="Promo code" maxlength="14" autocomplete="off"><button type="button" class="btn btn-line btn-sm" data-promo-apply>Apply</button><span class="promo-msg" role="status"></span></div>
     </form>
     <form class="bw-panel" data-panel="manage" id="manageForm" hidden>
       <div class="alt-fields"><div class="fld"><label>Booking reference</label><input placeholder="e.g. 6XK2PQ" maxlength="6"></div><div class="fld"><label>Last name</label><input placeholder="As on your booking"></div></div>

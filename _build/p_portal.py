@@ -55,7 +55,7 @@ def fld(id_, label, value, half=False):
     return f'<div class="au-fld{" half" if half else ""}"><label for="{id_}">{label}</label><input id="{id_}" value="{value}" readonly></div>'
 
 def auth_shell(img, inner, switch):
-    return f'''{topbar('is-auth', '<a class="pf-ghost" href="/">'+li('back')+'<span>Back to ibomair</span></a>')}
+    return f'''{topbar('is-auth', '<button class="pf-ghost" data-lang-open aria-haspopup="dialog" aria-label="Language and currency">'+ic('globe')+'<span data-lang-label>NG · EN</span></button><a class="pf-ghost" href="/">'+li('back')+'<span>Back to ibomair</span></a>')}
 <section class="au">
   {ph(img,'au-bg')}<div class="au-shade"></div>
   <div class="au-wrap">
@@ -160,8 +160,8 @@ def trip_card(t):
   <span class="tc-foot">{tag}<span class="tc-more">Details {li('chev')}</span></span></span></button>'''
 
 def trip_sheet(t):
-    actions = ('<div class="sh-acts"><button class="pf-btn demo-link" data-msg="Seat changes aren\'t available in this sample.">'+li('seat')+'Change seat</button>'
-               '<button class="pf-btn demo-link" data-msg="Adding bags isn\'t available in this sample.">'+li('bag')+'Add a bag</button>'
+    actions = ('<div class="sh-acts"><button class="pf-btn" data-sh="seat">'+li('seat')+'Change seat</button>'
+               '<button class="pf-btn" data-sh="bag">'+li('bag')+'Add a bag</button>'
                '<a class="pf-btn primary" href="/check-in">'+li('check')+'Check in</a></div>') if t['up'] else \
               f'<div class="sh-earned">{li("stars")}<span><b>+{t["earned"]:,} gold stars</b> earned on this flight</span></div>'
     return f'''<template id="sheet-{t['id']}"><div class="sh-hero">{ph(t['img'],'sh-img')}<div class="sh-hero-txt"><span>{t['date']}</span><h2>{t['ac']} to {t['bc']}</h2></div></div>
@@ -249,7 +249,7 @@ def build_app():
   <div class="seg" role="tablist" aria-label="Trips"><button role="tab" aria-selected="true" data-tf="up">Upcoming <em>2</em></button><button role="tab" aria-selected="false" data-tf="past">Past <em>3</em></button></div>
   <div class="tcs" data-tl="up">{''.join(trip_card(t) for t in TRIPS if t['up'])}</div>
   <div class="tcs" data-tl="past" hidden>{''.join(trip_card(t) for t in TRIPS if not t['up'])}</div>
-  <p class="muted sm">Missing stars from a flight? <button class="au-link demo-link" data-msg="Claims open 14 days after you fly. This sample doesn't send claims.">Claim them</button> within 6 months.</p>
+  <p class="muted sm">Missing stars from a flight? <button class="au-link" data-claim>Claim them</button> within 6 months.</p>
 </section>
 
 <section class="sec" id="sec-stars" data-sec="stars" hidden>
@@ -275,8 +275,8 @@ def build_app():
   <div class="pr-top"><span class="av lg">AO</span><div><h1>Ada <em>Okon</em></h1><p>QI 0042 7719 · Green Flyer · Member since March 2021</p></div></div>
   <div class="seg" role="tablist" aria-label="Profile"><button role="tab" aria-selected="true" data-pt="details">Details</button><button role="tab" aria-selected="false" data-pt="prefs">Preferences</button><button role="tab" aria-selected="false" data-pt="security">Security</button></div>
   <div class="pt" data-pp="details"><div class="g2">
-    <article class="card"><div class="card-h"><h2>Personal</h2><button class="lnk demo-link" data-msg="This sample profile can't be edited.">Edit</button></div>{row('Name','Ms Ada Okon')}{row('Email','a••••@example.com')}{row('Mobile','+234 ••• ••• 0000')}{row('Nationality','Nigerian')}</article>
-    <article class="card"><div class="card-h"><h2>Travel</h2><button class="lnk demo-link" data-msg="This sample profile can't be edited.">Edit</button></div>{row('Home airport','Uyo (QUO)')}{row('Seat','Window, front of cabin')}{row('Meal','No preference')}{row('Assistance','None')}</article>
+    <article class="card"><div class="card-h"><h2>Personal</h2><button class="lnk" data-edit="personal">Edit</button></div>{row('Name','Ms Ada Okon')}{row('Email','a••••@example.com')}{row('Mobile','+234 ••• ••• 0000')}{row('Nationality','Nigerian')}</article>
+    <article class="card"><div class="card-h"><h2>Travel</h2><button class="lnk" data-edit="travel">Edit</button></div>{row('Home airport','Uyo (QUO)')}{row('Seat','Window, front of cabin')}{row('Meal','No preference')}{row('Assistance','None')}</article>
   </div></div>
   <div class="pt" data-pp="prefs" hidden><div class="g2">
     <article class="card"><div class="card-h"><h2>Trip updates</h2></div>{tog('pWa','WhatsApp','Gate changes, delays and boarding passes')}{tog('pSms','SMS','For when data is patchy')}{tog('pMail','Email','Receipts and itineraries')}</article>
@@ -284,7 +284,7 @@ def build_app():
   </div></div>
   <div class="pt" data-pp="security" hidden><div class="g2">
     <article class="card"><div class="card-h"><h2>Sign-in</h2></div>{row('Password','Changed 3 months ago','<button class="lnk demo-link" data-msg="Password changes aren\'t available in this sample.">Change</button>')}{tog('p2s','Two-step verification','A code by SMS when you log in on a new device')}</article>
-    <article class="card"><div class="card-h"><h2>Devices</h2></div>{row('This browser','Active now')}{row('Android phone','Last seen 2 days ago')}<button class="pf-btn demo-link" style="margin-top:14px" data-msg="Signed out of other devices (sample).">{li('out')}Sign out of other devices</button></article>
+    <article class="card"><div class="card-h"><h2>Devices</h2></div>{row('This browser','Active now')}{row('Android phone','Last seen 2 days ago')}<button class="pf-btn" style="margin-top:14px" data-signout-others>{li('out')}Sign out of other devices</button></article>
   </div></div>
 </section>
 

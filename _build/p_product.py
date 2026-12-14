@@ -91,9 +91,9 @@ def build():
   </div>''', 'review')
 
     body = band('Booking <em>confirmed</em>', 'sunset', 'Thank you for flying with us') + f'''<section class="paper" style="padding:40px 0 96px"><div class="wrap">
-  <div class="confirm-hero"><span class="kicker light"><i></i>Booking confirmed · demo</span><h1 class="h2" style="margin-top:14px">You're going to <em data-route>Lagos</em></h1><p style="opacity:.8;max-width:520px;margin-top:10px">Your e-ticket would be on its way by email and WhatsApp. We’ll remind you when online check-in opens, 24 hours before departure.</p><div class="ref"><small style="opacity:.7">Booking reference</small><b data-ref>6XK2PQ</b></div></div>
+  <div class="confirm-hero"><span class="kicker light"><i></i>Booking confirmed · sample</span><h1 class="h2" style="margin-top:14px">You're going to <em data-route>Lagos</em></h1><p style="opacity:.8;max-width:520px;margin-top:10px">Your e-ticket would be on its way by email and WhatsApp. We’ll remind you when online check-in opens, 24 hours before departure.</p><div class="ref"><small style="opacity:.7">Booking reference</small><b data-ref>6XK2PQ</b></div></div>
   <div class="flow"><div><h2 class="h3" style="margin:6px 0 16px">Your itinerary</h2><div id="tripLegs"></div><div class="card"><b>Passengers</b><ul data-pax style="margin:10px 0 0 18px;color:var(--ink-2)"></ul></div></div>
-  <aside class="card" style="position:sticky;top:100px"><b>Total paid (demo)</b><div style="font-size:34px;font-weight:300;letter-spacing:-.03em;color:var(--deep);margin:6px 0 18px" data-total></div><div style="display:grid;gap:10px"><a class="btn btn-green" href="/manage-booking/trip">Manage this booking</a><a class="btn btn-line" href="/check-in">Check in</a><button class="btn btn-line demo-link" data-msg="Calendar export is not available here.">{ic('cal')} Add to calendar</button></div></aside></div>
+  <aside class="card" style="position:sticky;top:100px"><b>Total (sample)</b><div style="font-size:34px;font-weight:300;letter-spacing:-.03em;color:var(--deep);margin:6px 0 18px" data-total></div><div style="display:grid;gap:10px"><a class="btn btn-green" href="/manage-booking/trip">Manage this booking</a><a class="btn btn-line" href="/check-in">Check in</a><button class="btn btn-line" data-ics>{ic('cal')} Add to calendar</button></div></aside></div>
 </div></section>'''
     page('/book/confirmation.html', 'Booking confirmed', body, cur='book', scripts=FLOWJS, flow='confirmation')
 
@@ -118,8 +118,8 @@ def build():
     <a class="btn btn-primary" href="/check-in/boarding-pass">Check in online</a>
     <a class="btn btn-line" href="/book/seats">Change seats</a>
     <a class="btn btn-line" href="/book/extras">Add bags</a>
-    <button class="btn btn-line demo-link" data-msg="Flight changes are not available here. Changes close 4 hours before departure.">Change flight</button>
-    <button class="btn btn-line demo-link" data-msg="Cancellations go through reservations@ibomair.com. A 25% surcharge applies to voluntary refunds.">Cancel booking</button>
+    <a class="btn btn-line" href="/book" data-change-flight>Change flight</a>
+    <button class="btn btn-line" data-cancel>Cancel booking</button>
   </div></aside></div>
 </div></section>'''
     page('/manage-booking/trip.html', 'Your trip', body, cur='book', scripts=FLOWJS, flow='trip')
@@ -138,14 +138,14 @@ def build():
     page('/check-in/index.html', 'Online check-in', body, cur='book')
 
     body = band('Ready to <em>board</em>', 'checkin', 'Online check-in') + f'''<section class="paper" style="padding:48px 0 96px"><div class="wrap">
-  <div style="text-align:center;margin-bottom:28px"><span class="kicker"><i></i>You're checked in · demo</span><h1 class="display" style="font-size:clamp(30px,3.6vw,46px);margin-top:12px">Your boarding <em>pass</em></h1></div>
+  <div style="text-align:center;margin-bottom:28px"><span class="kicker"><i></i>You're checked in · sample</span><h1 class="display" style="font-size:clamp(30px,3.6vw,46px);margin-top:12px">Your boarding <em>pass</em></h1></div>
   <div class="bp"><div class="bp-top"><img src="/assets/img/logo-light.png" alt="Ibom Air"><span style="font-size:13px;opacity:.8">Economy</span></div>
     <div class="bp-route"><div><b id="bpFrom">QUO</b><span id="bpFromC">Uyo</span></div><svg viewBox="0 0 24 24">{I['plane']}</svg><div style="text-align:right"><b id="bpTo">LOS</b><span id="bpToC">Lagos</span></div></div>
     <div class="bp-grid"><div><small>Passenger</small><b id="bpName" style="font-size:14px">OKON/ADA MS</b></div><div><small>Flight</small><b id="bpFlight">QI 0312</b></div><div><small>Date</small><b id="bpDate" style="font-size:14px"></b></div><div><small>Boarding</small><b id="bpBoard">09:05</b></div><div><small>Departs</small><b id="bpDep">09:35</b></div><div><small>Seat</small><b id="bpSeat">7A</b></div></div>
-    <div class="bp-cut"></div><div class="qr" aria-label="Sample code"></div><p style="text-align:center;font-size:13px;color:var(--ink-3);padding:0 26px 26px">Booking <b id="bpRef" style="color:var(--deep)">6XK2PQ</b> · Not valid for travel · concept sample</p></div>
+    <div class="bp-cut"></div><div class="qr" aria-label="Sample code"></div><p style="text-align:center;font-size:13px;color:var(--ink-3);padding:0 26px 26px">Booking <b id="bpRef" style="color:var(--deep)">6XK2PQ</b> · Sample · not valid for travel</p></div>
   <div class="callout" style="max-width:640px;margin:28px auto 0">{ic('check')}<span><b>Saved for offline.</b> Once opened, this boarding pass stays on this device, even without data.</span></div>
   <div class="callout warn" style="max-width:640px;margin:14px auto 0">{ic('info')}<span>Flying domestically? You still need a printed boarding pass from the check-in counter before you board.</span></div>
-  <div style="display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap"><button class="btn btn-green demo-link" data-msg="Wallet passes are not available here.">Add to wallet</button><button class="btn btn-line" onclick="window.print()">Print</button><a class="btn btn-line" href="/manage-booking/trip">Back to trip</a></div>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap"><button class="btn btn-green" data-print data-pdf>Save as PDF</button><button class="btn btn-line" data-print>Print</button><a class="btn btn-line" href="/manage-booking/trip">Back to trip</a></div>
 </div></section>'''
     page('/check-in/boarding-pass.html', 'Boarding pass', body, cur='book', scripts=FLOWJS, flow='bp')
 

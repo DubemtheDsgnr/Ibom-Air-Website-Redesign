@@ -1,4 +1,4 @@
-/* Ibom Air concept: booking product (sample data only; nothing is sent anywhere) */
+/* Ibom Air: booking product (sample data only; nothing is sent anywhere) */
 (function(){
 const $=window.$,$$=window.$$;
 const page=document.body.dataset.flow;
@@ -54,7 +54,7 @@ function summary(s){
   ${t.bags?`<div class="line"><span>Extra bags</span><b>${naira(t.bags)}</b></div>`:''}
   ${t.prio?`<div class="line"><span>Priority boarding</span><b>${naira(t.prio)}</b></div>`:''}
   <div class="total"><span>Total</span><b>${naira(t.total)}</b></div>
-  <p class="note">Sample fares for this concept, not real prices.</p></div>`;
+  <p class="note">Sample fares, not real prices.</p></div>`;
 }
 const defaults=()=>({from:'QUO',to:'LOS',dep:isoIn(7),ret:isoIn(14),adt:1,chd:0,inf:0,cabin:'Y'});
 

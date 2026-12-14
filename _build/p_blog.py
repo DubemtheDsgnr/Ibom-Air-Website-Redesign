@@ -89,7 +89,7 @@ def build():
   <span class="bmeta" style="color:rgba(255,255,255,.8)"><span class="tag {"o" if p["cat"]=="News" else "w"}">{p["cat"]}</span>{p["date"]} · {p["mins"]} min read</span>
   <h1 class="display" style="font-size:clamp(34px,4.4vw,58px);margin:16px 0 14px">{p["title"]}</h1><p class="lead">{p["dek"]}</p></div></div></section>
 <section style="padding:56px 0 40px"><div class="wrap narrow prose">{p["body"]}{src}
-  <div class="divider"></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="note" style="margin:0">Share</span><button class="btn btn-line btn-sm demo-link" data-msg="Sharing is not available here.">WhatsApp</button><button class="btn btn-line btn-sm demo-link" data-msg="Sharing is not available here.">X</button><button class="btn btn-line btn-sm demo-link" data-msg="Link copying is not available here.">Copy link</button></div></div></section>
+  <div class="divider"></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="note" style="margin:0">Share</span><a class="btn btn-line btn-sm" data-share="wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-line btn-sm" data-share="x" href="#" target="_blank" rel="noopener">X</a><button class="btn btn-line btn-sm" data-share="copy">Copy link</button></div></div></section>
 </article>
 <section class="block paper" style="padding:72px 0"><div class="wrap"><div class="sec-head"><h2 class="h2" style="font-size:32px">Keep <em>reading</em></h2><a class="link" href="/blog">All stories <span class="arr">→</span></a></div><div class="bgrid">{''.join(card(q) for q in rel)}</div></div></section>'''
         page(f'/blog/{p["slug"]}.html', p['title'], body, cur='about')
