@@ -16,6 +16,11 @@ const IMG={
   news3:'2026/11/WhatsApp-Image-2026-10-05-at-1.29.40-AM.jpeg', iosa:'2024/04/IBOM-AIR-IOSA-IATA-MEMBER-300x237.png'
 };
 for(const k in IMG) IMG[k]=IMG_BASE+IMG[k];
+/* Fulcrum inflight magazine covers */
+const MAG='https://iafulcrum.com/mag/wp-content/uploads/';
+Object.assign(IMG,{mag20:IMG_BASE+'2026/10/20TH-EDITION-FULCRUM-MAGAZINE.png',mag19:MAG+'2026/04/Screenshot-7.png',mag18:MAG+'2026/01/Screenshot-12.png',
+  mag17:MAG+'2025/10/Screenshot-5.png',mag16:MAG+'2025/07/Screenshot-24.png',mag15:MAG+'2025/04/IMG_20250429_161601.jpg',
+  mag14:MAG+'2025/01/Screenshot-2025-01-03-at-00.33.09.png',mag13:MAG+'2024/08/Screenshot_16-8-2024_112244_.jpeg',mag12:MAG+'2024/08/Screenshot_16-8-2024_105351_.jpeg'});
 window.IMG=IMG;
 
 const CITIES=[['QUO','Uyo','Victor Attah Int\'l'],['LOS','Lagos','Murtala Muhammed'],['ABV','Abuja','Nnamdi Azikiwe'],['ACC','Accra','Kotoka Int\'l'],['CBQ','Calabar','Margaret Ekpo'],['ENU','Enugu','Akanu Ibiam'],['PHC','Port Harcourt','Port Harcourt Int\'l']];

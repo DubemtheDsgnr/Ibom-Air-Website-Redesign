@@ -8,7 +8,8 @@
     "formats": ["image/avif", "image/webp"],
     "minimumCacheTTL": 2678400,
     "remotePatterns": [
-      { "protocol": "https", "hostname": "www.ibomair.com", "pathname": "^/wp-content/uploads/.*$" }
+      { "protocol": "https", "hostname": "www.ibomair.com", "pathname": "^/wp-content/uploads/.*$" },
+      { "protocol": "https", "hostname": "iafulcrum.com", "pathname": "^/mag/wp-content/uploads/.*$" }
     ]
   },
   "headers": [

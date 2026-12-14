@@ -208,9 +208,24 @@ if(page==='status'){
     return `<div class="status-card"><div><div class="route"><b>${a}</b><span class="f-mid" style="min-width:90px">${fmtDur(f.dur)}<div class="bar"></div></span><b>${b}</b></div><p class="note" style="margin-top:6px">${f.no} · Scheduled ${t2s(f.dep)} → ${t2s(f.arr)}${late?` · Expected ${t2s(d)}`:''} · ${f.ac}</p>${prog?`<div class="progress" style="margin-top:12px;max-width:360px"><i style="width:${Math.round(prog*100)}%"></i></div>`:''}</div><span class="st ${cls}">${st}</span></div>`}).join('');
 }
 
-/* ---------- flyer account ---------- */
+/* ---------- flyer account (portal) ---------- */
 if(page==='account'){
-  const bal=21400,tier=19250,next=25000;
-  $$('.progress i').forEach(i=>setTimeout(()=>i.style.width=Math.round(tier/next*100)+'%',300));
+  const secs=$$('.pm-sec'),links=$$('.pn-nav .pn-link');
+  const h=new Date().getHours(),g=$('#ptGreet');if(g)g.textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  function grow(root){$$('[data-w]',root).forEach(i=>{if(i.tagName==='I'){i.style.width='0';setTimeout(()=>i.style.width=i.dataset.w+'%',120)}})}
+  function show(k,focus){
+    if(!secs.some(s=>s.dataset.sec===k))k='overview';
+    secs.forEach(s=>s.hidden=s.dataset.sec!==k);
+    links.forEach(l=>{const on=l.dataset.sec===k;l.classList.toggle('on',on);on?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current')});
+    const sec=$('#sec-'+k);window.paint&&window.paint(sec);grow(sec);
+    const on=links.find(l=>l.dataset.sec===k);on&&on.scrollIntoView&&matchMedia('(max-width:900px)').matches&&on.scrollIntoView({inline:'center',block:'nearest'});
+    if(focus){const h1=sec.querySelector('h1');if(h1){h1.tabIndex=-1;h1.focus({preventScroll:true})}window.scrollTo({top:0,behavior:window.REDUCE?'auto':'smooth'})}
+  }
+  addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+  show(location.hash.slice(1),false);
+  const f=$('#ptFilter');f&&f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    $$('button',f).forEach(x=>x.classList.toggle('on',x===b));
+    $$('#ptStatement tr').forEach(r=>r.hidden=b.dataset.f!=='all'&&r.dataset.k!==b.dataset.f)});
+  const lite=$('#pLite');if(lite){lite.checked=!!window.LITE;lite.addEventListener('change',()=>{const t=document.querySelector('[data-lite]');t?t.click():toast('Data saver lives in the footer.')})}
 }
 })();

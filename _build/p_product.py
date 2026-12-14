@@ -161,21 +161,123 @@ def build():
 </div></section>'''
     page('/flight-status.html', 'Flight status', body, cur='book', scripts=FLOWJS, flow='status')
 
-    # Flyer account (sample)
-    acts = [('5 Dec 2026','QUO → LOS · QI 0312','+1,850'),('28 Nov 2026','LOS → QUO · QI 0315','+1,850'),('14 Nov 2026','Date change','−3,000'),('2 Nov 2026','QUO → ABV · QI 0322','+2,100'),('19 Oct 2026','Patronage bonus','+1,000')]
-    body = band('My Ibom <em>Flyer</em>', 'flyer', 'Member account · sample') + f'''<section class="paper" style="padding:44px 0 96px"><div class="wrap">
-  <div class="callout warn" style="margin-bottom:24px">{ic('info')}<span>This is a <b>sample member account</b> to show the redesigned experience. There's no real log-in on this concept site.</span></div>
-  <div class="dash-top">
-    <div class="card"><span class="kicker"><i></i>Welcome back</span><h1 class="display" style="font-size:clamp(32px,3.6vw,46px);margin:12px 0 4px">Ada <em>Okon</em></h1><p class="note" style="margin:0">Member QI 0042 7719 · Green Flyer</p>
-      <div class="grid-2" style="margin-top:26px"><div class="stat"><b class="tnum">21,400</b><span>Gold stars to spend</span></div><div class="stat"><b class="tnum">19,250</b><span>Tier stars this year</span></div></div>
-      <div style="margin-top:26px"><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3);margin-bottom:8px"><span>Green</span><span>5,750 to <b style="color:var(--orange-d)">Orange</b> (25,000)</span></div><div class="progress"><i></i></div></div></div>
-    <div class="member-card" style="transform:none;justify-self:stretch;max-width:none"><img src="/assets/img/logo-light.png" alt=""><div class="num">QI 0042 7719</div><div class="row"><div>Member<b>Ada Okon</b></div><div style="text-align:right">Tier<b>Green Flyer</b></div></div></div>
+    # ---------- Ibom Flyer member portal (sample) ----------
+    NAV = [('overview','Overview','globe',''),('trips','My trips','plane','2'),('stars','Gold stars','star',''),('tier','Tier & benefits','shield',''),
+           ('redeem','Redeem','book',''),('profile','Profile','user',''),('prefs','Preferences','bag',''),('help','Help & support','q','')]
+    side = ''.join(f'<a href="#{k}" class="pn-link" data-sec="{k}">{ic(i)}<span>{t}</span>{f"<em>{b}</em>" if b else ""}</a>' for k,t,i,b in NAV)
+    acts = [('5 Dec 2026','QUO → LOS','QI 0312 · Economy Flex','+1,850','earn'),('28 Nov 2026','LOS → QUO','QI 0315 · Economy Flex','+1,850','earn'),
+            ('14 Nov 2026','Date change','Booking K7QX2M','−3,000','spend'),('2 Nov 2026','QUO → ABV','QI 0322 · Premium Economy','+2,100','earn'),
+            ('19 Oct 2026','Patronage bonus','10th flight this year','+1,000','earn'),('30 Sep 2026','ABV → QUO','QI 0323 · Economy Discount','+1,400','earn'),
+            ('12 Sep 2026','Cabin upgrade','QUO → ACC','−10,000','spend'),('12 Sep 2026','QUO → ACC','QI 0360 · Economy Flex','+2,600','earn')]
+    rows = ''.join(f'<tr data-k="{k}"><td class="muted">{d}</td><td><b>{t}</b><small>{s}</small></td><td class="num {"ok-c" if k=="earn" else "no-c"}">{v}</td></tr>' for d,t,s,v,k in acts)
+    def trip(img, a, b, when, no, tag, extra=''):
+        return f'''<article class="pt-trip">{ph(img,'pt-trip-img')}<div class="pt-trip-body"><div class="pt-route"><b>{a}</b><span class="pt-line">{ic('plane')}</span><b>{b}</b></div>
+<p class="muted">{when}</p><p class="small">{no}</p><div class="pt-trip-foot"><span class="pt-tag">{tag}</span>{extra}</div></div></article>'''
+    rewards = [('lagos','One-way Economy','Anywhere we fly in Nigeria',18000),('accra','One-way to Accra','Economy, international',24000),
+               ('onboard','Cabin upgrade','Economy to Premium Economy',10000),('abuja','One-way Premium Economy','Anywhere we fly in Nigeria',28000),
+               ('baggage','Extra 10 kg bag','On any domestic flight',3000),('checkin','Date change','Waive the change fee',3000)]
+    bal = 21400
+    rw = ''.join(f'''<article class="pt-reward">{ph(img,'pt-reward-img')}<div><b>{t}</b><p class="muted">{s}</p>
+<div class="pt-reward-foot"><span class="tnum"><b>{n:,}</b> stars</span>{'<button class="btn btn-primary btn-sm demo-link" data-msg="Redemption is part of the concept — nothing is booked.">Redeem</button>' if n<=bal else f'<span class="pt-need">{n-bal:,} more</span>'}</div></div></article>''' for img,t,s,n in rewards)
+    def tog(id_, label, sub, on=True):
+        return f'<label class="pt-toggle"><span><b>{label}</b><small>{sub}</small></span><input type="checkbox" id="{id_}"{" checked" if on else ""}><i aria-hidden="true"></i></label>'
+    def field(label, value):
+        return f'<div class="pt-field"><span>{label}</span><b>{value}</b></div>'
+    tiers = [('Green Flyer','0','Every member starts here','',['Earn gold stars on every flight','Spend stars on flights & extras','Member-only offers']),
+             ('Orange Flyer','25,000','Priority on the ground','orange',['Everything in Green','Priority check-in & boarding','15% bonus gold stars','Extra 5 kg baggage']),
+             ('Top Flyer','40,000','Our most valued flyers','top',['Everything in Orange','Complimentary upgrades when available','25% bonus gold stars','Extra 10 kg baggage'])]
+    tier_html = ''.join(f'''<div class="pt-tier{' now' if i==0 else ''}"><div class="member-card {c}" style="transform:none;max-width:none"><img src="/assets/img/logo-light.png" alt=""><div class="row"><div>Tier<b>{n}</b></div><div style="text-align:right">From<b>{f} stars</b></div></div></div>
+<p class="pt-tier-sub">{'<span class="pt-tag">Your tier</span> ' if i==0 else ''}{s}</p><ul class="pt-list">{''.join(f'<li class="{"" if i==0 else "lock"}">{ic("check")}{x}</li>' for x in L)}</ul></div>''' for i,(n,f,s,c,L) in enumerate(tiers))
+
+    body = f'''<section class="portal"><div class="portal-in">
+<aside class="pn" aria-label="Account">
+  <div class="pn-me"><span class="pn-av" aria-hidden="true">AO</span><div><b>Ada Okon</b><small>QI 0042 7719</small></div></div>
+  <div class="pn-tier"><span>Green Flyer</span><b class="tnum">21,400 <small>stars</small></b></div>
+  <nav class="pn-nav">{side}</nav>
+  <div class="pn-foot"><a href="/account/login" class="pn-link">{ic('left')}<span>Sign out</span></a>
+  <p class="pn-note">{ic('info')}<span>Sample account for this concept. Nothing here is real or stored.</span></p></div>
+</aside>
+<main class="pm" id="main-portal">
+
+<section class="pm-sec" id="sec-overview" data-sec="overview">
+  <header class="pm-head"><div><span class="kicker"><i></i><span id="ptGreet">Welcome back</span></span><h1 class="display">Ada <em>Okon</em></h1></div>
+  <div class="pm-actions"><a class="btn btn-line btn-sm" href="/check-in">Check in</a><a class="btn btn-primary btn-sm" href="/book">Book a flight</a></div></header>
+  <div class="pm-kpis">
+    <div class="pm-kpi"><span>Gold stars to spend</span><b class="tnum" data-count="21400">21,400</b><small>≈ one Economy flight + extras</small></div>
+    <div class="pm-kpi"><span>Tier stars this year</span><b class="tnum" data-count="19250">19,250</b><div class="progress"><i data-w="77"></i></div><small><b style="color:var(--orange-d)">5,750</b> to Orange Flyer</small></div>
+    <div class="pm-kpi"><span>Flights this year</span><b class="tnum" data-count="11">11</b><small>Uyo ↔ Lagos is your top route</small></div>
+    <div class="pm-kpi warn"><span>Expiring soon</span><b class="tnum" data-count="1200">1,200</b><small>on 31 Mar 2027 — spend or fly to keep them</small></div>
   </div>
-  <div class="grid-2" style="margin-top:24px;align-items:start">
-    <div class="card"><h2 class="h3" style="font-size:22px;margin-bottom:10px">Recent activity</h2><table class="table"><tbody>{''.join(f'<tr><td>{d}</td><td><b>{t}</b></td><td class="num {"ok-c" if s.startswith("+") else "no-c"}">{s}</td></tr>' for d,t,s in acts)}</tbody></table></div>
-    <div class="card"><h2 class="h3" style="font-size:22px;margin-bottom:10px">Spend your stars</h2><p class="note" style="margin-top:0">Domestic rewards</p><table class="table"><tbody>
-      {''.join(f'<tr><td><b>{t}</b></td><td class="num">{n}</td><td class="num"><button class="btn btn-line btn-sm demo-link" data-msg="Redemption is part of the concept.">Redeem</button></td></tr>' for t,n in [('One-way Economy ticket','18,000'),('One-way Premium Economy','28,000'),('Cabin upgrade','10,000'),('Date change','3,000'),('No-show','3,000')])}
-    </tbody></table></div>
+  <div class="pm-grid">
+    <div class="pm-card span2"><div class="pm-card-h"><h2>Next trip</h2><a href="#trips" class="pm-more">All trips →</a></div>
+      <div class="pt-next">{ph('lagos','pt-next-img')}<div class="pt-next-body"><span class="pt-tag ok">Departs in 5 days</span>
+        <div class="pt-route big"><div><b>QUO</b><small>Uyo</small></div><span class="pt-line">{ic('plane')}<small>1h 05m</small></span><div style="text-align:right"><b>LOS</b><small>Lagos</small></div></div>
+        <div class="pt-facts"><div><span>Date</span><b>Sat 19 Dec</b></div><div><span>Departs</span><b>07:15</b></div><div><span>Flight</span><b>QI 0312</b></div><div><span>Seat</span><b>4A</b></div></div>
+        <div class="pt-btns"><a class="btn btn-primary btn-sm" href="/manage-booking">Manage booking</a><a class="btn btn-line btn-sm" href="/flight-status">Flight status</a></div></div></div></div>
+    <div class="pm-card"><div class="pm-card-h"><h2>Digital card</h2></div>
+      <div class="member-card" style="transform:none;max-width:none;justify-self:stretch"><img src="/assets/img/logo-light.png" alt=""><div class="num">QI 0042 7719</div><div class="row"><div>Member<b>Ada Okon</b></div><div style="text-align:right">Tier<b>Green Flyer</b></div></div></div>
+      <p class="small muted" style="margin-top:14px">Show this at check-in and boarding to collect stars.</p></div>
+    <div class="pm-card span2"><div class="pm-card-h"><h2>Recent activity</h2><a href="#stars" class="pm-more">Full statement →</a></div><table class="pt-table"><tbody>{''.join(rows.split('</tr>')[i]+'</tr>' for i in range(4))}</tbody></table></div>
+    <div class="pm-card pm-tip">{ph('accra','pm-tip-img')}<div><span class="pt-tag">Within reach</span><h3>Fly to <em>Accra</em> on stars</h3><p class="small">You need 2,600 more gold stars — about one return Uyo–Lagos trip.</p><a href="#redeem" class="pm-more">See rewards →</a></div></div>
   </div>
-</div></section>'''
-    page('/ibom-flyer/account.html', 'My Ibom Flyer (sample)', body, cur='flyer', scripts=FLOWJS, flow='account')
+</section>
+
+<section class="pm-sec" id="sec-trips" data-sec="trips" hidden>
+  <header class="pm-head"><div><span class="kicker"><i></i>Your journeys</span><h1 class="display">My <em>trips</em></h1></div><div class="pm-actions"><a class="btn btn-line btn-sm" href="/manage-booking">Add a booking</a></div></header>
+  <h2 class="pm-sub">Upcoming</h2>
+  <div class="pt-trips">{trip('lagos','QUO','LOS','Sat 19 Dec 2026 · 07:15 → 08:20','QI 0312 · Economy Flex · Seat 4A','Booking K7QX2M','<a class="pm-more" href="/manage-booking">Manage →</a>')}
+  {trip('uyo','LOS','QUO','Mon 4 Jan 2027 · 17:45 → 18:50','QI 0315 · Economy Flex · Seat 4A','Booking K7QX2M','<a class="pm-more" href="/manage-booking">Manage →</a>')}</div>
+  <h2 class="pm-sub">Past</h2>
+  <div class="pt-trips past">{trip('abuja','QUO','ABV','Mon 2 Nov 2026','QI 0322 · Premium Economy','+2,100 stars')}{trip('accra','QUO','ACC','Sat 12 Sep 2026','QI 0360 · Premium Economy (upgrade)','+2,600 stars')}{trip('calabar','QUO','CBQ','Fri 14 Aug 2026','QI 0380 · Economy Discount','+900 stars')}</div>
+  <p class="small muted">Missing a flight? <a class="pm-more demo-link" href="#" data-msg="Claiming missing stars is part of the concept.">Claim missing stars</a> up to 6 months after you fly.</p>
+</section>
+
+<section class="pm-sec" id="sec-stars" data-sec="stars" hidden>
+  <header class="pm-head"><div><span class="kicker"><i></i>Statement</span><h1 class="display">Gold <em>stars</em></h1></div></header>
+  <div class="pm-kpis three"><div class="pm-kpi"><span>Balance</span><b class="tnum">21,400</b></div><div class="pm-kpi"><span>Earned in 2026</span><b class="tnum ok-c">+24,550</b></div><div class="pm-kpi"><span>Spent in 2026</span><b class="tnum no-c">−13,000</b></div></div>
+  <div class="pm-card"><div class="pm-card-h"><h2>Activity</h2><div class="chips" id="ptFilter" role="group" aria-label="Filter activity"><button class="on" data-f="all">All</button><button data-f="earn">Earned</button><button data-f="spend">Spent</button></div></div>
+  <table class="pt-table" id="ptStatement"><tbody>{rows}</tbody></table></div>
+</section>
+
+<section class="pm-sec" id="sec-tier" data-sec="tier" hidden>
+  <header class="pm-head"><div><span class="kicker"><i></i>Status</span><h1 class="display">Tier &amp; <em>benefits</em></h1></div></header>
+  <div class="pm-card"><div class="pt-ladder"><div class="pt-ladder-bar"><i data-w="48"></i><span class="pt-you" style="left:48%">You · 19,250</span></div><div class="pt-ladder-lbl"><span>Green · 0</span><span>Orange · 25,000</span><span>Top · 40,000</span></div></div>
+  <p class="small muted" style="margin-top:22px">Tier stars count flights from 1 January to 31 December. Your tier is kept until the end of next year.</p></div>
+  <div class="pt-tiers">{tier_html}</div>
+</section>
+
+<section class="pm-sec" id="sec-redeem" data-sec="redeem" hidden>
+  <header class="pm-head"><div><span class="kicker"><i></i>21,400 stars to spend</span><h1 class="display">Spend your <em>stars</em></h1></div></header>
+  <div class="pt-rewards">{rw}</div>
+  <p class="small muted">Taxes and charges are paid separately. Star prices here are samples for this concept — the <a class="pm-more" href="/ibom-flyer">Ibom Flyer page</a> has the published tables.</p>
+</section>
+
+<section class="pm-sec" id="sec-profile" data-sec="profile" hidden>
+  <header class="pm-head"><div><span class="kicker"><i></i>About you</span><h1 class="display">Your <em>profile</em></h1></div><div class="pm-actions"><button class="btn btn-line btn-sm demo-link" data-msg="Editing is part of the concept — this sample profile can't change.">Edit profile</button></div></header>
+  <div class="pm-grid two">
+    <div class="pm-card"><div class="pm-card-h"><h2>Personal details</h2></div>{field('Name','Ada Okon')}{field('Email','a••••@example.com')}{field('Mobile','+234 ••• ••• 4417')}{field('Member since','March 2021')}</div>
+    <div class="pm-card"><div class="pm-card-h"><h2>Travel preferences</h2></div>{field('Home airport','Uyo (QUO)')}{field('Seat','Window, front of cabin')}{field('Meal','No preference')}{field('Special assistance','None')}</div>
+  </div>
+  <div class="callout" style="margin-top:20px">{ic('shield')}<span>Travel documents and payment cards aren't stored in this concept. On a real account they'd be added in a secure, separate step.</span></div>
+</section>
+
+<section class="pm-sec" id="sec-prefs" data-sec="prefs" hidden>
+  <header class="pm-head"><div><span class="kicker"><i></i>How we reach you</span><h1 class="display"><em>Preferences</em></h1></div></header>
+  <div class="pm-grid two">
+    <div class="pm-card"><div class="pm-card-h"><h2>Trip updates</h2></div>{tog('pWa','WhatsApp','Gate changes, delays and boarding passes')}{tog('pSms','SMS','For when data is patchy')}{tog('pMail','Email','Receipts and itineraries')}</div>
+    <div class="pm-card"><div class="pm-card-h"><h2>Offers &amp; app</h2></div>{tog('pOff','Member offers','Fare sales and bonus-star promotions',False)}{tog('pNews','Fulcrum & news','A monthly round-up',False)}{tog('pLite','Data saver','Lighter photos and no motion',False)}</div>
+  </div>
+  <p class="small muted">Switches here are for show — nothing is saved, except Data saver, which works across this site.</p>
+</section>
+
+<section class="pm-sec" id="sec-help" data-sec="help" hidden>
+  <header class="pm-head"><div><span class="kicker"><i></i>We're here</span><h1 class="display">Help &amp; <em>support</em></h1></div></header>
+  <div class="pm-grid three">
+    <a class="pm-card pm-link" href="/faqs">{ic('q')}<b>Ibom Flyer FAQs</b><span class="small muted">Earning, tiers and redeeming</span></a>
+    <a class="pm-card pm-link" href="/contact">{ic('phone')}<b>Contact us</b><span class="small muted">Call, email or visit a sales office</span></a>
+    <a class="pm-card pm-link" href="/ibom-flyer/terms">{ic('doc')}<b>Programme terms</b><span class="small muted">The rules, in plain words</span></a>
+  </div>
+</section>
+
+</main></div></section>'''
+    page('/ibom-flyer/account.html', 'My Ibom Flyer (sample)', body, cur='flyer', scripts=FLOWJS, flow='account', bodycls='portal-page')

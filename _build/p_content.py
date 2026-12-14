@@ -114,10 +114,15 @@ def build():
 <h2>Safety and security</h2><p>Safety is our number one priority. Please watch the pre-flight safety demonstration and read the safety card in your seat pocket.</p>
 <h2>Cabin air</h2><p>Our aircraft are fitted with high-efficiency particulate air (HEPA) filters for the best possible cabin air quality.</p>''','/travel-information/on-board/')
 
-    mags = ''.join(f'<a class="mag demo-link" href="#" data-msg="Magazine editions open on ibomair.com."><small>Fulcrum</small><b>{n}</b><small>Edition</small></a>' for n in range(19,7,-1))
+    def ordn(n): return f"{n}{'th' if 10<=n%100<=20 else {1:'st',2:'nd',3:'rd'}.get(n%10,'th')}"
+    def mag_url(n): return 'https://iafulcrum.com/mag/' if n==20 else f'https://iafulcrum.com/mag/{ordn(n)}-edition/'
+    mags = ''.join(f'<a class="mag" href="{mag_url(n)}" target="_blank" rel="noopener"><span class="mag-cover"><img data-src="mag{n}" data-w="640" alt="Cover of Fulcrum, {ordn(n)} edition" loading="lazy"></span><span class="mag-meta"><b>{ordn(n)} edition</b><small>Read on iafulcrum.com ↗</small></span></a>' for n in range(19,11,-1))
     travel_page('fulcrum','<em>Fulcrum</em> magazine','Our inflight magazine — your companion at 30,000 feet.','sky', f'''
-<p>Fulcrum is your gateway to inspiration in the air: destination features, food from every corner of the world, lifestyle, wellness and entertainment, and thoughtful stories that enrich your journey.</p>
-<h2>Read an edition</h2><div class="grid-4" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px">{mags}</div>''','/travel-information/fulcrum-inflight-magazine/')
+<p>Fulcrum is your gateway to inspiration in the air: destination features, food from every corner of the world, lifestyle, wellness and entertainment, and thoughtful stories that enrich your journey. Pick up a copy in your seat pocket, or read every edition online.</p>
+<div class="mag-feature"><a class="mag-hero" href="{mag_url(20)}" target="_blank" rel="noopener"><img data-src="mag20" data-w="640" alt="Cover of Fulcrum, 20th edition"></a>
+  <div><span class="kicker"><i></i>Latest edition</span><h2 class="h3" style="margin:10px 0 8px;font-size:28px">The <em>20th</em> edition is on board</h2><p class="note" style="margin:0 0 20px">On every Ibom Air flight now, and free to read online.</p><a class="btn btn-primary" href="{mag_url(20)}" target="_blank" rel="noopener">Read the latest issue</a></div></div>
+<h2>Previous editions</h2><div class="mag-grid">{mags}</div>
+<p class="note">Covers © Fulcrum magazine. Editions open on iafulcrum.com, the magazine's own site.</p>''','/travel-information/fulcrum-inflight-magazine/')
 
     travel_page('refund-policy','Refund <em>policy</em>','Know whether your fare is refundable — and what you\'ll get back — before you book.','updates', f'''
 <p>Not all fares are fully refundable, and some aren't refundable at all. Your fare rules show refund eligibility and any charges, and specific fare rules take priority over general ones.</p>
