@@ -11,7 +11,7 @@ POSTS = [
       title='Ibom Air signs an interline agreement with Etihad Airways',
       dek='A new partnership that connects Ibom Air customers to the wider world.',
       body='''<p>Ibom Air has signed an interline agreement with <strong>Etihad Airways</strong>, opening onward connections for customers beyond the Ibom Air network.</p>
-<p>Travelling on an itinerary that includes a partner airline? Check the partner's own rules — for example its no-show policy — as well as ours.</p>''', official=True),
+<p>Travelling on an itinerary that includes a partner airline? Check the partner's own rules (for example its no-show policy) as well as ours.</p>''', official=True),
  dict(slug='board-changes', cat='News', date='12 Oct 2026', mins=1, img='news2',
       title='Board of Ibom Air announces changes to the board',
       dek='An update on the airline\'s board of directors.',
@@ -21,21 +21,21 @@ POSTS = [
       dek='Colonial streets, a museum full of history, and the carnival everyone talks about.',
       body='''<p>Calabar sits high on a hill above the Calabar River, and it rewards slow wandering. A short hop from Uyo, it's an easy weekend.</p>
 <h2>Day one: the old town</h2><p>Start in <strong>Duke Town</strong> and <strong>Henshaw Town</strong>, the oldest quarters, where British colonial architecture lines the streets down to the waterfront. Duke Town Church, dating from the 19th century, is widely regarded as one of the oldest churches in Nigeria.</p>
-<h2>Day two: the story of the city</h2><p>Give the <strong>National Museum</strong> a morning — it holds original historical documents and artefacts that make sense of everything you saw the day before. Then end on the waterfront as the light drops over the river.</p>
+<h2>Day two: the story of the city</h2><p>Give the <strong>National Museum</strong> a morning. It holds original historical documents and artefacts that make sense of everything you saw the day before. Then end on the waterfront as the light drops over the river.</p>
 <h2>When to go</h2><p>Calabar is one of Nigeria's major centres of tourism, and the city is at its liveliest during the festive season, when carnival takes over the streets.</p>'''),
  dict(slug='first-time-in-accra', cat='Guides', date='16 Nov 2026', mins=4, img='accra',
       title='First time in Accra? Start here',
-      dek='Markets, music, history and the Gulf of Guinea — plus the paperwork to sort before you fly.',
-      body='''<p>Ghana's capital is a tapestry of history, culture and coastline — and it's our first international city.</p>
-<h2>What to see</h2><ul><li><strong>Independence Square</strong> — a landmark of Ghana's story.</li><li><strong>The National Museum of Ghana</strong> — modern galleries of Ghanaian heritage.</li><li><strong>The markets</strong> — vibrant fabrics and artisan crafts.</li><li><strong>The coast</strong> — beaches along the Gulf of Guinea and tropical sunsets.</li></ul>
-<h2>Before you fly</h2><ul><li>Complete the Ghana health declaration.</li><li>Online check-in closes <strong>3 hours</strong> before international departures.</li><li>Regional allowance: <strong>23 kg</strong> checked in Economy, <strong>32 kg</strong> in Premium Economy. Cabin bags are smaller on regional flights — 40 × 30 × 15 cm.</li><li>Our Accra customer office is at Kotoka International Airport, Terminal 3.</li></ul>'''),
+      dek='Markets, music, history and the Gulf of Guinea, plus the paperwork to sort before you fly.',
+      body='''<p>Ghana's capital is a tapestry of history, culture and coastline, and it's our first international city.</p>
+<h2>What to see</h2><ul><li><strong>Independence Square</strong>: a landmark of Ghana's story.</li><li><strong>The National Museum of Ghana</strong>: modern galleries of Ghanaian heritage.</li><li><strong>The markets</strong>: vibrant fabrics and artisan crafts.</li><li><strong>The coast</strong>: beaches along the Gulf of Guinea and tropical sunsets.</li></ul>
+<h2>Before you fly</h2><ul><li>Complete the Ghana health declaration.</li><li>Online check-in closes <strong>3 hours</strong> before international departures.</li><li>Regional allowance: <strong>23 kg</strong> checked in Economy, <strong>32 kg</strong> in Premium Economy. Cabin bags are smaller on regional flights, 40 × 30 × 15 cm.</li><li>Our Accra customer office is at Kotoka International Airport, Terminal 3.</li></ul>'''),
  dict(slug='a-weekend-in-uyo', cat='Guides', date='2 Nov 2026', mins=4, img='uyo',
       title='A weekend in Uyo, where it all began',
       dek='Beaches, golf, carnival and the culture of Akwa Ibom.',
       body='''<p>Our home city is the gateway to the Niger Delta, and Akwa Ibom is fast becoming one of Nigeria's favourite places to visit.</p>
 <h2>Sun and sand</h2><p><strong>Ibeno Beach</strong> stretches to James Town on the Atlantic, with room for water sports and long walks.</p>
 <h2>Tee off</h2><p>The <strong>Ibom Hotel &amp; Golf Resort</strong> is the state's famous resort and course. Bringing clubs? Golf bags travel with a 15 kg free allowance.</p>
-<h2>Culture</h2><p>Visit the <strong>Ibibio Museum</strong>, and if you can, time your trip for the <strong>Ibom Carnival</strong> — a celebration of colourful Nigerian culture.</p>'''),
+<h2>Culture</h2><p>Visit the <strong>Ibibio Museum</strong>, and if you can, time your trip for the <strong>Ibom Carnival</strong>, a celebration of colourful Nigerian culture.</p>'''),
  dict(slug='baggage-rules-simply', cat='Tips', date='22 Nov 2026', mins=3, img='baggage',
       title='Packing for your flight: our baggage rules, simply',
       dek='How much you can bring, in plain words.',
@@ -45,14 +45,14 @@ POSTS = [
  dict(slug='online-check-in-step-by-step', cat='Tips', date='10 Nov 2026', mins=2, img='checkin',
       title='Online check-in, step by step',
       dek='From 24 hours before you fly to the counter on the day.',
-      body='''<ol><li><strong>24 hours before:</strong> online check-in opens. Choose your seat if you haven't already.</li><li><strong>Get your boarding pass:</strong> print it or download it to your phone.</li><li><strong>Domestic flights:</strong> collect a printed boarding pass at the check-in counter before boarding — even if you checked in online.</li><li><strong>Bags to check?</strong> Drop them at the desk. Excess fees are paid at the counter.</li></ol>
+      body='''<ol><li><strong>24 hours before:</strong> online check-in opens. Choose your seat if you haven't already.</li><li><strong>Get your boarding pass:</strong> print it or download it to your phone.</li><li><strong>Domestic flights:</strong> collect a printed boarding pass at the check-in counter before boarding, even if you checked in online.</li><li><strong>Bags to check?</strong> Drop them at the desk. Excess fees are paid at the counter.</li></ol>
 <p>Online check-in closes 2 hours before domestic and 3 hours before international departures, and you can't check in online once airport check-in has opened.</p><p><a href="/check-in">Check in now</a></p>'''),
  dict(slug='how-gold-stars-work', cat='Tips', date='4 Nov 2026', mins=3, img='flyer',
       title='How Ibom Flyer gold stars work',
       dek='Earn on every flight, then spend on tickets, upgrades and date changes.',
       body='''<p>Every Ibom Flyer member earns gold stars when they fly. Here's how to make them count.</p>
 <h2>Spend them</h2><ul><li>One-way Economy ticket (domestic): <strong>18,000</strong> stars</li><li>One-way Premium Economy (domestic): <strong>28,000</strong></li><li>Cabin upgrade (domestic): <strong>10,000</strong></li><li>Date change or no-show (domestic): <strong>3,000</strong></li></ul>
-<h2>Climb the tiers</h2><p>Reach <strong>25,000</strong> tier stars for Orange — with priority check-in, boarding and baggage, plus 15% bonus stars — and <strong>40,000</strong> for Top, which adds a complimentary cabin upgrade and 10 kg extra baggage.</p><p><a href="/account/create">Create an account</a></p>'''),
+<h2>Climb the tiers</h2><p>Reach <strong>25,000</strong> tier stars for Orange, with priority check-in, boarding and baggage, plus 15% bonus stars, and <strong>40,000</strong> for Top, which adds a complimentary cabin upgrade and 10 kg extra baggage.</p><p><a href="/account/create">Create an account</a></p>'''),
 ]
 CATS = ['News','Guides','Tips']
 

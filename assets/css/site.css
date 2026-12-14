@@ -1,4 +1,4 @@
-/* Ibom Air — concept design system
+/* Ibom Air: concept design system
    Type: Inter only. Light display + italic accents for the classic note; semibold for UI.
    Motifs: the aircraft window ("porthole") and the boarding pass. */
 :root{
@@ -153,7 +153,7 @@ a:hover .arr,.btn:hover .arr,button:hover .arr{transform:translateX(4px)}
 .cine-tag span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);animation:blink 1.6s infinite}
 
 /* Motion is reserved for inspiration pages (home, destinations, stories, Ibom Flyer).
-   Practical pages — policies, booking, account — get a calm, still header. */
+   Practical pages (policies, booking, account) get a calm, still header. */
 .page-hero.cine:not(.tall):not(.post) .cine-cam,.auth-side .cine-cam{animation:none;transform:scale(1.04)}
 .page-hero.cine:not(.tall):not(.post) .cine-light,.page-hero.cine:not(.tall):not(.post) .cine-grain,.auth-side .cine-light,.auth-side .cine-grain{display:none}
 .page-hero.cine:not(.tall):not(.post) .cine-copy{animation:none}
@@ -534,7 +534,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--green);width:17px;heig
 .fare-detail b{display:block;color:var(--deep);font-weight:600;margin-bottom:6px}
 .fare-detail li{list-style:none;padding:3px 0}
 .fare-detail li:before{content:"✓";color:var(--green);font-weight:700;margin-right:8px}
-.fare-detail li.x:before{content:"–";color:var(--ink-3)}
+.fare-detail li.x:before{content:"×";color:var(--ink-3)}
 .pax-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;margin-bottom:16px}
 .pax-card h3{font-size:18px;font-weight:600;color:var(--deep);margin-bottom:16px;display:flex;align-items:center;gap:10px}
 .seatmap{background:#fff;border:1px solid var(--line);border-radius:120px 120px var(--r-lg) var(--r-lg);padding:70px 28px 28px;max-width:420px;margin:0 auto;position:relative}
@@ -725,7 +725,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--green);width:17px;heig
 .cs-bp:after{content:"";position:absolute;top:28px;bottom:28px;right:20px;width:44px;background:#fff;border-left:2px dashed var(--line-2);border-radius:0 12px 12px 0}
 .cs-win:before{content:"";position:absolute;left:50%;top:14px;bottom:14px;width:84px;transform:translateX(-50%);border-radius:48%/34%;background:linear-gradient(#9fc4dd,#f3d9b5);box-shadow:inset 0 0 0 7px #fff,0 0 0 1px var(--line-2)}
 .cs-pax:before{content:"2 adults · 1 child · 1 infant";position:absolute;left:20px;right:20px;top:50%;transform:translateY(-50%);background:#fff;border-radius:12px;padding:16px;font-size:14px;font-weight:600;color:var(--deep);box-shadow:var(--shadow-sm)}
-.cs-fail:before{content:"Payment declined — nothing was charged";position:absolute;left:20px;right:20px;top:50%;transform:translateY(-50%);background:#FFF4EC;border:1px solid #F6C39C;border-radius:12px;padding:16px;font-size:13.5px;font-weight:600;color:var(--orange-d)}
+.cs-fail:before{content:"Payment declined. Nothing was charged";position:absolute;left:20px;right:20px;top:50%;transform:translateY(-50%);background:#FFF4EC;border:1px solid #F6C39C;border-radius:12px;padding:16px;font-size:13.5px;font-weight:600;color:var(--orange-d)}
 .cs-type:before{content:"Aa";position:absolute;left:24px;top:50%;transform:translateY(-50%);font-size:76px;font-weight:200;letter-spacing:-.04em;color:var(--deep)}
 .cs-type:after{content:"";position:absolute;right:24px;top:50%;transform:translateY(-50%);width:110px;height:44px;border-radius:999px;background:linear-gradient(90deg,var(--orange) 50%,var(--green) 50%)}
 .cs-motion:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(241,112,18,.35) 50%,transparent 70%);animation:sweep 4s ease-in-out infinite}
@@ -755,7 +755,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--green);width:17px;heig
   .drawer summary{list-style:none;padding:18px 0;font-size:20px;font-weight:400;letter-spacing:-.01em;color:var(--deep);cursor:pointer;display:flex;justify-content:space-between}
   .drawer summary::-webkit-details-marker{display:none}
   .drawer summary:after{content:"+";color:var(--orange);font-weight:300;font-size:24px;line-height:1}
-  .drawer details[open] summary:after{content:"–"}
+  .drawer details[open] summary:after{content:"−"}
   .drawer details a{display:block;padding:8px 0 8px 2px;color:var(--ink-2);font-size:15.5px}
   .drawer details div{padding-bottom:14px}
   .drawer .d-cta{display:grid;gap:10px;margin-top:24px}

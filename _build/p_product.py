@@ -15,7 +15,7 @@ def flow_page(path, title, step_body, flow):
 
 def build():
     # Book landing
-    body = page_hero('Book a <em>flight</em>', 'Search sample schedules across our seven cities, choose a fare, pick seats and add bags — the full booking journey, redesigned.', [('Book',None)], img='fleet', kicker='Book') + f'''
+    body = page_hero('Book a <em>flight</em>', 'Search sample schedules across our seven cities, choose a fare, pick seats and add bags, the full booking journey, redesigned.', [('Book',None)], img='fleet', kicker='Book') + f'''
 <section class="paper" style="padding:0 0 80px;margin-top:-1px"><div class="wrap">{booking_widget()}</div></section>
 <section class="block" style="padding-top:40px"><div class="wrap">
   <div class="sec-head"><div><span class="kicker"><i></i>How booking works</span><h2 class="h2">Five calm <em>steps</em></h2></div></div>
@@ -24,7 +24,7 @@ def build():
   <div class="grid-3">
     <a class="card soft" href="/travel-information/baggage"><b>Baggage allowances</b><p class="note">20 kg in Economy and 30 kg in Premium on domestic flights; 23 kg and 32 kg on regional.</p></a>
     <a class="card soft" href="/travel-information/ticket-change-policy"><b>Changing your plans</b><p class="note">Change flights up to 4 hours before departure. Fees and fare differences may apply.</p></a>
-    <a class="card soft" href="/faqs"><b>Travelling with children</b><p class="note">Infants are under 2 and fly on an adult's lap; children are 2–11. All need photo ID.</p></a>
+    <a class="card soft" href="/faqs"><b>Travelling with children</b><p class="note">Infants are under 2 and fly on an adult's lap; children are 2 to 11. All need photo ID.</p></a>
   </div>
 </div></section>'''
     page('/book/index.html', 'Book a flight', body, cur='book')
@@ -45,13 +45,13 @@ def build():
     <div id="paxForms"></div>
     <div class="pax-card"><h3>{ic('mail','')} Contact details</h3><div class="form-grid"><div class="fld box"><label for="email">Email</label><input id="email" type="email" required placeholder="For your e-ticket"></div><div class="fld box"><label for="phone">Mobile number</label><input id="phone" type="tel" required placeholder="+234"></div></div>
     <div class="opt-row"><label class="chk"><input type="checkbox" id="optWa" checked> Send trip updates on <b>WhatsApp</b></label><label class="chk"><input type="checkbox" id="optSms"> Also by <b>SMS</b> (works without data)</label></div>
-    <p class="note">Gate changes, delays and check-in reminders. Demo only — details stay in this browser tab and are never sent.</p></div>
+    <p class="note">Gate changes, delays and check-in reminders. Demo only. Details stay in this browser tab and are never sent.</p></div>
     <div style="display:flex;justify-content:space-between;gap:12px"><a class="btn btn-line" href="/book/flights">← Back</a><button class="btn btn-primary" type="submit">Continue to seats <span class="arr">→</span></button></div>
   </form>''', 'passengers')
 
     flow_page('/book/seats.html', 'Seats', f'''
   <h1 class="display" style="font-size:clamp(28px,3vw,38px);margin-bottom:6px">Pick your <em>seats</em></h1>
-  <p class="note" style="margin-bottom:18px">Advance seat selection is included. Rows 1–3 are Premium Economy.</p>
+  <p class="note" style="margin-bottom:18px">Advance seat selection is included. Rows 1 to 3 are Premium Economy.</p>
   <div class="chips" id="legTabs" style="margin-bottom:10px"></div>
   <div class="chips" id="paxTabs" style="margin-bottom:22px"></div>
   <div class="seat-legend"><span><i></i>Available</span><span><i style="background:var(--orange-t);border-color:#F6C39C"></i>Premium</span><span><i style="background:var(--green);border-color:var(--green)"></i>Your seat</span><span><i style="background:var(--sand);border-color:var(--sand)"></i>Taken</span></div>
@@ -60,9 +60,9 @@ def build():
 
     flow_page('/book/extras.html', 'Extras', f'''
   <h1 class="display" style="font-size:clamp(28px,3vw,38px);margin-bottom:18px">Make it <em>yours</em></h1>
-  <div class="extra"><span class="ic">{ic('bag')}</span><div><b>Extra checked bag · 20 kg</b><span id="bagPrice"></span></div><div class="qty"><button id="bagMinus" aria-label="Remove bag">−</button><output id="bagQty">0</output><button id="bagPlus" aria-label="Add bag">+</button></div><span class="price" id="bagTotal">—</span></div>
-  <div class="extra"><span class="ic">{ic('priority')}</span><div><b>Priority boarding</b><span>Board early and settle in · ₦5,000 per passenger</span></div><div class="qty"><output id="prioQty">No</output><button id="prioToggle" class="btn btn-line btn-sm" style="width:auto;border-radius:999px;font-size:13px">Toggle</button></div><span class="price" id="prioTotal">—</span></div>
-  <div class="extra"><span class="ic">{ic('hand')}</span><div><b>Special assistance</b><span>Free. We'll contact you — please tell us at least 48 hours before departure.</span></div><label class="chk" style="margin-left:auto"><input type="checkbox" id="assist"> Request</label></div>
+  <div class="extra"><span class="ic">{ic('bag')}</span><div><b>Extra checked bag · 20 kg</b><span id="bagPrice"></span></div><div class="qty"><button id="bagMinus" aria-label="Remove bag">−</button><output id="bagQty">0</output><button id="bagPlus" aria-label="Add bag">+</button></div><span class="price" id="bagTotal">None</span></div>
+  <div class="extra"><span class="ic">{ic('priority')}</span><div><b>Priority boarding</b><span>Board early and settle in · ₦5,000 per passenger</span></div><div class="qty"><output id="prioQty">No</output><button id="prioToggle" class="btn btn-line btn-sm" style="width:auto;border-radius:999px;font-size:13px">Toggle</button></div><span class="price" id="prioTotal">None</span></div>
+  <div class="extra"><span class="ic">{ic('hand')}</span><div><b>Special assistance</b><span>Free. We'll contact you. Please tell us at least 48 hours before departure.</span></div><label class="chk" style="margin-left:auto"><input type="checkbox" id="assist"> Request</label></div>
   <p class="note">Extra-bag and priority prices are sample prices for this concept.</p>
   <div style="display:flex;justify-content:space-between;gap:12px;margin-top:20px"><a class="btn btn-line" href="/book/seats">← Back</a><button class="btn btn-primary" id="extrasNext">Review &amp; pay <span class="arr">→</span></button></div>''', 'extras')
 
@@ -72,7 +72,7 @@ def build():
   <div class="card" style="margin-bottom:14px"><b>Passengers</b><ul id="reviewPax" style="margin:10px 0 0 18px;color:var(--ink-2)"></ul></div>
   <form id="payForm" class="card">
     <b>How would you like to pay?</b>
-    <div class="callout warn" style="margin:14px 0">{ic('info')}<span>Payments are <b>switched off</b> in this concept. No card details are asked for and nothing is charged — choosing a method just completes the demo.</span></div>
+    <div class="callout warn" style="margin:14px 0">{ic('info')}<span>Payments are <b>switched off</b> in this concept. No card details are asked for and nothing is charged. Choosing a method just completes the demo.</span></div>
     <div class="pay-opts">
       <label class="pay-opt"><input type="radio" name="pm" checked><div><b>Debit or credit card</b><span>Verve, Mastercard, Visa</span></div></label>
       <label class="pay-opt"><input type="radio" name="pm"><div><b>Bank transfer</b><span>Pay into a one-time account number</span></div></label>
@@ -98,7 +98,7 @@ def build():
     page('/book/confirmation.html', 'Booking confirmed', body, cur='book', scripts=FLOWJS, flow='confirmation')
 
     # Manage booking
-    body = page_hero('Manage your <em>booking</em>', 'Change flights, choose seats, add bags or cancel — most changes can be made here without calling us.', [('Manage booking',None)], img='tail', kicker='Your booking') + f'''
+    body = page_hero('Manage your <em>booking</em>', 'Change flights, choose seats, add bags or cancel. Most changes can be made here without calling us.', [('Manage booking',None)], img='tail', kicker='Your booking') + f'''
 <section class="block" style="padding-top:56px"><div class="wrap two-col">
   <form class="card" id="manageForm"><h2 class="h3">Find your booking</h2><p class="note" style="margin-bottom:18px">Use the 6-character reference from your confirmation email.</p>
     <div class="form-grid"><div class="fld box"><label>Booking reference</label><input placeholder="e.g. 6XK2PQ" maxlength="6" required></div><div class="fld box"><label>Last name</label><input placeholder="As on your booking" required></div></div>
@@ -142,7 +142,7 @@ def build():
   <div class="bp"><div class="bp-top"><img src="/assets/img/logo-light.png" alt="Ibom Air"><span style="font-size:13px;opacity:.8">Economy</span></div>
     <div class="bp-route"><div><b id="bpFrom">QUO</b><span id="bpFromC">Uyo</span></div><svg viewBox="0 0 24 24">{I['plane']}</svg><div style="text-align:right"><b id="bpTo">LOS</b><span id="bpToC">Lagos</span></div></div>
     <div class="bp-grid"><div><small>Passenger</small><b id="bpName" style="font-size:14px">OKON/ADA MS</b></div><div><small>Flight</small><b id="bpFlight">QI 0312</b></div><div><small>Date</small><b id="bpDate" style="font-size:14px"></b></div><div><small>Boarding</small><b id="bpBoard">09:05</b></div><div><small>Departs</small><b id="bpDep">09:35</b></div><div><small>Seat</small><b id="bpSeat">7A</b></div></div>
-    <div class="bp-cut"></div><div class="qr" aria-label="Sample code"></div><p style="text-align:center;font-size:13px;color:var(--ink-3);padding:0 26px 26px">Booking <b id="bpRef" style="color:var(--deep)">6XK2PQ</b> · Not valid for travel — concept sample</p></div>
+    <div class="bp-cut"></div><div class="qr" aria-label="Sample code"></div><p style="text-align:center;font-size:13px;color:var(--ink-3);padding:0 26px 26px">Booking <b id="bpRef" style="color:var(--deep)">6XK2PQ</b> · Not valid for travel · concept sample</p></div>
   <div class="callout" style="max-width:640px;margin:28px auto 0">{ic('check')}<span><b>Saved for offline.</b> Once opened, this boarding pass stays on this device, even without data.</span></div>
   <div class="callout warn" style="max-width:640px;margin:14px auto 0">{ic('info')}<span>Flying domestically? You still need a printed boarding pass from the check-in counter before you board.</span></div>
   <div style="display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap"><button class="btn btn-green demo-link" data-msg="Wallet passes are part of the concept.">Add to wallet</button><button class="btn btn-line" onclick="window.print()">Print</button><a class="btn btn-line" href="/manage-booking/trip">Back to trip</a></div>
@@ -157,7 +157,7 @@ def build():
     <div class="fld box"><label>To</label><select name="to"><option value="">All destinations</option>{''.join(f'<option value="{d[2]}">{d[1]} ({d[2]})</option>' for d in DEST)}</select></div>
     <button class="btn btn-primary" type="submit" style="height:66px">Check status</button></form>
   <h2 class="h3" id="statusTitle" style="margin-bottom:14px"></h2><div id="statusList"></div>
-  <p class="note">Sample statuses generated for this concept — not live flight data.</p>
+  <p class="note">Sample statuses generated for this concept, not live flight data.</p>
 </div></section>'''
     page('/flight-status.html', 'Flight status', body, cur='book', scripts=FLOWJS, flow='status')
 
@@ -178,7 +178,7 @@ def build():
                ('baggage','Extra 10 kg bag','On any domestic flight',3000),('checkin','Date change','Waive the change fee',3000)]
     bal = 21400
     rw = ''.join(f'''<article class="pt-reward">{ph(img,'pt-reward-img')}<div><b>{t}</b><p class="muted">{s}</p>
-<div class="pt-reward-foot"><span class="tnum"><b>{n:,}</b> stars</span>{'<button class="btn btn-primary btn-sm demo-link" data-msg="Redemption is part of the concept — nothing is booked.">Redeem</button>' if n<=bal else f'<span class="pt-need">{n-bal:,} more</span>'}</div></div></article>''' for img,t,s,n in rewards)
+<div class="pt-reward-foot"><span class="tnum"><b>{n:,}</b> stars</span>{'<button class="btn btn-primary btn-sm demo-link" data-msg="Redemption is part of the concept. Nothing is booked.">Redeem</button>' if n<=bal else f'<span class="pt-need">{n-bal:,} more</span>'}</div></div></article>''' for img,t,s,n in rewards)
     def tog(id_, label, sub, on=True):
         return f'<label class="pt-toggle"><span><b>{label}</b><small>{sub}</small></span><input type="checkbox" id="{id_}"{" checked" if on else ""}><i aria-hidden="true"></i></label>'
     def field(label, value):
@@ -206,7 +206,7 @@ def build():
     <div class="pm-kpi"><span>Gold stars to spend</span><b class="tnum" data-count="21400">21,400</b><small>≈ one Economy flight + extras</small></div>
     <div class="pm-kpi"><span>Tier stars this year</span><b class="tnum" data-count="19250">19,250</b><div class="progress"><i data-w="77"></i></div><small><b style="color:var(--orange-d)">5,750</b> to Orange Flyer</small></div>
     <div class="pm-kpi"><span>Flights this year</span><b class="tnum" data-count="11">11</b><small>Uyo ↔ Lagos is your top route</small></div>
-    <div class="pm-kpi warn"><span>Expiring soon</span><b class="tnum" data-count="1200">1,200</b><small>on 31 Mar 2027 — spend or fly to keep them</small></div>
+    <div class="pm-kpi warn"><span>Expiring soon</span><b class="tnum" data-count="1200">1,200</b><small>on 31 Mar 2027. Spend or fly to keep them</small></div>
   </div>
   <div class="pm-grid">
     <div class="pm-card span2"><div class="pm-card-h"><h2>Next trip</h2><a href="#trips" class="pm-more">All trips →</a></div>
@@ -218,7 +218,7 @@ def build():
       <div class="member-card" style="transform:none;max-width:none;justify-self:stretch"><img src="/assets/img/logo-light.png" alt=""><div class="num">QI 0042 7719</div><div class="row"><div>Member<b>Ada Okon</b></div><div style="text-align:right">Tier<b>Green Flyer</b></div></div></div>
       <p class="small muted" style="margin-top:14px">Show this at check-in and boarding to collect stars.</p></div>
     <div class="pm-card span2"><div class="pm-card-h"><h2>Recent activity</h2><a href="#stars" class="pm-more">Full statement →</a></div><table class="pt-table"><tbody>{''.join(rows.split('</tr>')[i]+'</tr>' for i in range(4))}</tbody></table></div>
-    <div class="pm-card pm-tip">{ph('accra','pm-tip-img')}<div><span class="pt-tag">Within reach</span><h3>Fly to <em>Accra</em> on stars</h3><p class="small">You need 2,600 more gold stars — about one return Uyo–Lagos trip.</p><a href="#redeem" class="pm-more">See rewards →</a></div></div>
+    <div class="pm-card pm-tip">{ph('accra','pm-tip-img')}<div><span class="pt-tag">Within reach</span><h3>Fly to <em>Accra</em> on stars</h3><p class="small">You need 2,600 more gold stars, about one return trip between Uyo and Lagos.</p><a href="#redeem" class="pm-more">See rewards →</a></div></div>
   </div>
 </section>
 
@@ -249,11 +249,11 @@ def build():
 <section class="pm-sec" id="sec-redeem" data-sec="redeem" hidden>
   <header class="pm-head"><div><span class="kicker"><i></i>21,400 stars to spend</span><h1 class="display">Spend your <em>stars</em></h1></div></header>
   <div class="pt-rewards">{rw}</div>
-  <p class="small muted">Taxes and charges are paid separately. Star prices here are samples for this concept — the <a class="pm-more" href="/ibom-flyer">Ibom Flyer page</a> has the published tables.</p>
+  <p class="small muted">Taxes and charges are paid separately. Star prices here are samples for this concept. The <a class="pm-more" href="/ibom-flyer">Ibom Flyer page</a> has the published tables.</p>
 </section>
 
 <section class="pm-sec" id="sec-profile" data-sec="profile" hidden>
-  <header class="pm-head"><div><span class="kicker"><i></i>About you</span><h1 class="display">Your <em>profile</em></h1></div><div class="pm-actions"><button class="btn btn-line btn-sm demo-link" data-msg="Editing is part of the concept — this sample profile can't change.">Edit profile</button></div></header>
+  <header class="pm-head"><div><span class="kicker"><i></i>About you</span><h1 class="display">Your <em>profile</em></h1></div><div class="pm-actions"><button class="btn btn-line btn-sm demo-link" data-msg="Editing is part of the concept. This sample profile can't change.">Edit profile</button></div></header>
   <div class="pm-grid two">
     <div class="pm-card"><div class="pm-card-h"><h2>Personal details</h2></div>{field('Name','Ada Okon')}{field('Email','a••••@example.com')}{field('Mobile','+234 ••• ••• 4417')}{field('Member since','March 2021')}</div>
     <div class="pm-card"><div class="pm-card-h"><h2>Travel preferences</h2></div>{field('Home airport','Uyo (QUO)')}{field('Seat','Window, front of cabin')}{field('Meal','No preference')}{field('Special assistance','None')}</div>
@@ -267,7 +267,7 @@ def build():
     <div class="pm-card"><div class="pm-card-h"><h2>Trip updates</h2></div>{tog('pWa','WhatsApp','Gate changes, delays and boarding passes')}{tog('pSms','SMS','For when data is patchy')}{tog('pMail','Email','Receipts and itineraries')}</div>
     <div class="pm-card"><div class="pm-card-h"><h2>Offers &amp; app</h2></div>{tog('pOff','Member offers','Fare sales and bonus-star promotions',False)}{tog('pNews','Fulcrum & news','A monthly round-up',False)}{tog('pLite','Data saver','Lighter photos and no motion',False)}</div>
   </div>
-  <p class="small muted">Switches here are for show — nothing is saved, except Data saver, which works across this site.</p>
+  <p class="small muted">Switches here are for show. Nothing is saved, except Data saver, which works across this site.</p>
 </section>
 
 <section class="pm-sec" id="sec-help" data-sec="help" hidden>

@@ -1,4 +1,4 @@
-# Ibom Air — Website & Product Redesign
+# Ibom Air: Website & Product Redesign
 
 Unofficial concept redesign of Ibom Air's website and booking product, from the homepage to search, booking, check-in and Ibom Flyer. Story-led, in Ibom Air's brand colours, with real fleet photography.
 
@@ -10,13 +10,13 @@ Unofficial concept redesign of Ibom Air's website and booking product, from the 
 
 | Area | Pages |
 | --- | --- |
-| Home | `/` — changing four-scene hero, boarding-pass booking widget, destinations, stories, experience, route-map story, film, Ibom Flyer, help, news |
+| Home | `/`: changing four-scene hero, boarding-pass booking widget, destinations, stories, experience, route-map story, film, Ibom Flyer, help, news |
 | Booking product | `/book` → `/book/flights` → `/book/passengers` → `/book/seats` → `/book/extras` → `/book/review` → `/book/confirmation` |
 | Manage & travel | `/manage-booking`, `/manage-booking/trip`, `/check-in`, `/check-in/boarding-pass`, `/flight-status` |
 | Destinations | `/destinations` + Uyo, Lagos, Abuja, Accra, Calabar, Enugu, Port Harcourt |
 | Travel information | `/travel-information` + online check-in, baggage, restricted items, assistance, on board, Fulcrum magazine, refund, ticket change, no-show, conditions of carriage, GDS and ADM policies |
 | Ibom Flyer | `/ibom-flyer`, `/ibom-flyer/account` (sample member), `/ibom-flyer/terms` |
-| Accounts | `/account/login`, `/account/create` — concept screens with sample values (no credentials collected) |
+| Accounts | `/account/login`, `/account/create`: concept screens with sample values (no credentials collected) |
 | Blog corner | `/blog` + 9 stories: city guides, travel tips and Ibom Air news |
 | About | `/about`, `/about/on-time-performance`, `/about/news`, `/about/careers`, `/contact`, `/feedback`, `/faqs`, `/film`, `404` |
 
@@ -40,8 +40,8 @@ The design thinking (audit findings, principles and key decisions) is at [`/case
 
 An identity of its own, built from two airline objects:
 
-- **The porthole** — photos sit in aircraft-window frames
-- **The boarding pass** — the booking widget, destination cards and confirmations use perforations, notches and stubs
+- **The porthole**: photos sit in aircraft-window frames
+- **The boarding pass**: the booking widget, destination cards and confirmations use perforations, notches and stubs
 
 | Token | Value |
 | --- | --- |
@@ -49,7 +49,7 @@ An identity of its own, built from two airline objects:
 | Brand green | `#005337` (sampled from the logo) |
 | Deep green | `#00291B` |
 | Paper | `#F6F1E8` |
-| Typeface | Inter only — Light for display, Light Italic for accents, Semibold for UI |
+| Typeface | Inter only: Light for display, Light Italic for accents, Semibold for UI |
 
 The header uses mega-menu dropdowns (hover on desktop, tap on touch) and a slide-in drawer on mobile.
 
@@ -61,9 +61,9 @@ Pages are generated from shared templates:
 python3 _build/build.py
 ```
 
-- `_build/tpl.py` — header, mega menu, footer, booking widget
-- `_build/p_home.py`, `p_product.py`, `p_content.py` — page content
-- `assets/css/site.css` — design system
+- `_build/tpl.py`: header, mega menu, footer, booking widget
+- `_build/p_home.py`, `p_product.py`, `p_content.py`: page content
+- `assets/css/site.css`: design system
 - `assets/js/site.js` (shared), `flow.js` (booking product), `home.js` (hero, story map, film), `film.js`
 
 Deployed on Vercel with clean URLs (`vercel.json`).

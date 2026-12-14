@@ -1,6 +1,6 @@
 from tpl import *
 
-NOTE = f'<div class="callout warn" style="margin-bottom:22px">{ic("info")}<span><b>Concept screen.</b> Fields hold sample values and can\'t be edited. This site never collects log-in details — never enter your real Ibom Air password on a concept site.</span></div>'
+NOTE = f'<div class="callout warn" style="margin-bottom:22px">{ic("info")}<span><b>Concept screen.</b> Fields hold sample values and can\'t be edited. This site never collects log-in details. Never enter your real Ibom Air password on a concept site.</span></div>'
 
 def aside(title, lead, items, img, chip=('+1,850','gold stars','QUO → LOS · QI 0312')):
     lis = ''.join(f'<li>{ic("check")}<span>{t}</span></li>' for t in items)

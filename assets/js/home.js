@@ -1,4 +1,4 @@
-/* Ibom Air concept — homepage + story + film */
+/* Ibom Air concept: homepage + story + film */
 (function(){
 const $=window.$,$$=window.$$,reduce=window.REDUCE;
 

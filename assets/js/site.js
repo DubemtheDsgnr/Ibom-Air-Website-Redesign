@@ -1,4 +1,4 @@
-/* Ibom Air concept — shared behaviour */
+/* Ibom Air concept: shared behaviour */
 (function(){
 const IMG_BASE='https://www.ibomair.com/wp-content/uploads/';
 const IMG={
@@ -65,8 +65,8 @@ window.optImg=(k,w)=>opt(IMG[k],w);
 
 /* toast */
 let tt;window.toast=m=>{const t=$('#toast');if(!t)return;t.firstChild.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3000)};
-document.addEventListener('click',e=>{const a=e.target.closest('.demo-link');if(a){e.preventDefault();toast(a.dataset.msg||'Part of the concept — not wired up in this demo.')}});
-$$('form.demo').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();toast(f.dataset.msg||"Demo only — nothing is sent or stored.")}));
+document.addEventListener('click',e=>{const a=e.target.closest('.demo-link');if(a){e.preventDefault();toast(a.dataset.msg||'Part of the concept. Not wired up in this demo.')}});
+$$('form.demo').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();toast(f.dataset.msg||"Demo only. Nothing is sent or stored.")}));
 
 /* mega menu */
 const items=$$('.menu>li.has-mega'),scrim=$('.scrim');let closeT;

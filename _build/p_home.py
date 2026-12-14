@@ -20,8 +20,8 @@ def build():
   <div class="wrap hh-grid">
     <div class="hh-copy">
       <div class="hh-stack">
-        <div class="hh-scene on"><span class="kicker light"><i></i>Akwa Ibom's own airline · since 2019</span><h1 class="display h1">Fly the warmth of <em>Akwa Ibom.</em></h1><p class="lead">Seven cities, one standard of care. From Uyo across Nigeria and on to Accra — on time, every time we can.</p><div class="hh-cta"><a href="#book" class="btn btn-primary">Book a flight <span class="arr">→</span></a><a href="/film" class="btn btn-ghost-w">▶&nbsp; Watch our story</a></div></div>
-        <div class="hh-scene"><span class="kicker light"><i></i>International · Ghana</span><h2 class="display h1">Accra is <em>calling.</em></h2><p class="lead">Our first international city — markets, music and the Gulf of Guinea coast, with our own office at Kotoka Terminal 3.</p><div class="hh-cta"><a href="/book/flights?from=QUO&to=ACC" class="btn btn-primary">Find flights to Accra <span class="arr">→</span></a><a href="/blog/first-time-in-accra" class="btn btn-ghost-w">Read the guide</a></div></div>
+        <div class="hh-scene on"><span class="kicker light"><i></i>Akwa Ibom's own airline · since 2019</span><h1 class="display h1">Fly the warmth of <em>Akwa Ibom.</em></h1><p class="lead">Seven cities, one standard of care. From Uyo across Nigeria and on to Accra, on time, every time we can.</p><div class="hh-cta"><a href="#book" class="btn btn-primary">Book a flight <span class="arr">→</span></a><a href="/film" class="btn btn-ghost-w">▶&nbsp; Watch our story</a></div></div>
+        <div class="hh-scene"><span class="kicker light"><i></i>International · Ghana</span><h2 class="display h1">Accra is <em>calling.</em></h2><p class="lead">Our first international city, markets, music and the Gulf of Guinea coast, with our own office at Kotoka Terminal 3.</p><div class="hh-cta"><a href="/book/flights?from=QUO&to=ACC" class="btn btn-primary">Find flights to Accra <span class="arr">→</span></a><a href="/blog/first-time-in-accra" class="btn btn-ghost-w">Read the guide</a></div></div>
         <div class="hh-scene"><span class="kicker light"><i></i>IOSA registered · IATA member</span><h2 class="display h1">Safety, <em>audited.</em></h2><p class="lead">A modern fleet of Airbus A220s and Bombardier CRJ900s, flown to world-class standards and independently certified.</p><div class="hh-cta"><a href="/about" class="btn btn-primary">Our standards <span class="arr">→</span></a><a href="/about/on-time-performance" class="btn btn-ghost-w">On-time performance</a></div></div>
         <div class="hh-scene"><span class="kicker light"><i></i>Ibom Flyer</span><h2 class="display h1">Fly more. <em>Be known.</em></h2><p class="lead">Earn gold stars from your very first flight and spend them on tickets, upgrades and date changes.</p><div class="hh-cta"><a href="/account/create" class="btn btn-primary">Create an account <span class="arr">→</span></a><a href="/ibom-flyer" class="btn btn-ghost-w">How it works</a></div></div>
       </div>
@@ -46,7 +46,7 @@ def build():
   <div class="wrap">
     <div class="sec-head rv"><div><span class="kicker"><i></i>Now boarding</span><h2 class="h2">Stories from <em>the sky</em></h2></div><a class="link" href="/about/news">All news <span class="arr">→</span></a></div>
     <div class="features">
-      <a class="feature big rv" href="/destinations/accra">{ph('accra')}<span class="tag w">International</span><h3>Time to explore Accra</h3><p>Markets, music and the Gulf of Guinea coast — with our own customer office at Kotoka Terminal 3.</p><span class="link">Discover Accra <span class="arr">→</span></span></a>
+      <a class="feature big rv" href="/destinations/accra">{ph('accra')}<span class="tag w">International</span><h3>Time to explore Accra</h3><p>Markets, music and the Gulf of Guinea coast, with our own customer office at Kotoka Terminal 3.</p><span class="link">Discover Accra <span class="arr">→</span></span></a>
       <a class="feature rv d1" href="/about/news">{ph('news3')}<span class="tag w">Partnership</span><h3>Interline with Etihad Airways</h3><span class="link">Read more <span class="arr">→</span></span></a>
       <a class="feature rv d2" href="/ibom-flyer">{ph('flyer')}<span class="tag w">Ibom Flyer</span><h3>Earn gold stars on every flight</h3><span class="link">Join now <span class="arr">→</span></span></a>
     </div>
@@ -80,14 +80,14 @@ def build():
 
 <section class="block story" id="story">
   <div class="wrap">
-    <div class="sec-head rv"><div><span class="kicker light"><i></i>Our story</span><h2 class="h2">From Uyo, <em>with care</em></h2></div><p>How a home-grown airline grew from one city into a network — and kept its welcome intact.</p></div>
+    <div class="sec-head rv"><div><span class="kicker light"><i></i>Our story</span><h2 class="h2">From Uyo, <em>with care</em></h2></div><p>How a home-grown airline grew from one city into a network, and kept its welcome intact.</p></div>
     <div class="story-grid">
       <div class="story-map rv"><div class="yr"><b id="mapYear">2019</b><small id="mapCap">Wings over Akwa Ibom</small></div><svg id="storySvg" viewBox="60 -60 1040 760" preserveAspectRatio="xMidYMax meet"></svg></div>
       <div class="chapters">
         <article class="chap" data-step="0" data-year="2019" data-cap="Wings over Akwa Ibom"><div class="shot">{ph('tail')}</div><span class="num">CHAPTER I</span><h3>Born in <em>Uyo</em></h3><p>Ibom Air received its Air Operator's Certificate in May 2019 and launched services on 7 June 2019 from Victor Attah International Airport.</p></article>
-        <article class="chap" data-step="1" data-year="Lagos" data-cap="Connecting the commercial capital"><div class="shot">{ph('lagos')}</div><span class="num">CHAPTER II</span><h3>Lagos &amp; <em>Abuja</em></h3><p>The routes that matter most to business and family — linking the South-South to Nigeria's commercial heart and its capital.</p></article>
-        <article class="chap" data-step="2" data-year="South-East" data-cap="Calabar, Enugu, Port Harcourt"><div class="shot">{ph('calabar')}</div><span class="num">CHAPTER III</span><h3>Closer to <em>home</em></h3><p>Calabar, Enugu and Port Harcourt join the map — short hops that bring the region together.</p></article>
-        <article class="chap" data-step="3" data-year="Accra" data-cap="Across the Gulf of Guinea"><div class="shot">{ph('accra')}</div><span class="num">CHAPTER IV</span><h3>Across the <em>Gulf</em></h3><p>Accra makes Ibom Air international — and an interline agreement with Etihad Airways opens the world beyond.</p></article>
+        <article class="chap" data-step="1" data-year="Lagos" data-cap="Connecting the commercial capital"><div class="shot">{ph('lagos')}</div><span class="num">CHAPTER II</span><h3>Lagos &amp; <em>Abuja</em></h3><p>The routes that matter most to business and family, linking the South-South to Nigeria's commercial heart and its capital.</p></article>
+        <article class="chap" data-step="2" data-year="South-East" data-cap="Calabar, Enugu, Port Harcourt"><div class="shot">{ph('calabar')}</div><span class="num">CHAPTER III</span><h3>Closer to <em>home</em></h3><p>Calabar, Enugu and Port Harcourt join the map, short hops that bring the region together.</p></article>
+        <article class="chap" data-step="3" data-year="Accra" data-cap="Across the Gulf of Guinea"><div class="shot">{ph('accra')}</div><span class="num">CHAPTER IV</span><h3>Across the <em>Gulf</em></h3><p>Accra makes Ibom Air international, and an interline agreement with Etihad Airways opens the world beyond.</p></article>
       </div>
     </div>
   </div>
@@ -123,8 +123,8 @@ def build():
     <div class="sec-head rv"><div><span class="kicker"><i></i>The blog corner</span><h2 class="h2">Guides, tips &amp; <em>news</em></h2></div><a class="link" href="/blog">All stories <span class="arr">→</span></a></div>
     {corner_html()}
     <div style="height:80px"></div>
-    <div class="signup rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px)">Fares, routes and stories, <em>first.</em></h2><div><form class="demo" data-msg="Newsletter sign-up is part of the concept — nothing was sent."><input type="email" placeholder="Your email address" aria-label="Email address" required><button class="btn btn-green" type="submit">Subscribe</button></form><small>We'll only send what's worth opening.</small></div></div>
+    <div class="signup rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px)">Fares, routes and stories, <em>first.</em></h2><div><form class="demo" data-msg="Newsletter sign-up is part of the concept. Nothing was sent."><input type="email" placeholder="Your email address" aria-label="Email address" required><button class="btn btn-green" type="submit">Subscribe</button></form><small>We'll only send what's worth opening.</small></div></div>
   </div>
 </section>'''
-    page('/index.html', 'A New Experience', body, cur='', desc='Ibom Air concept redesign — book flights across Nigeria and to Accra.',
+    page('/index.html', 'A New Experience', body, cur='', desc='Ibom Air concept redesign: book flights across Nigeria and to Accra.',
          scripts=('/assets/js/film.js','/assets/js/home.js'), css=('/assets/css/film.css',))

@@ -4,25 +4,25 @@ def build():
     findings = [
       ('Broken content','Every destination page on ibomair.com opens with the text “Error: Contact form not found” above the city guide.'),
       ('Conflicting rules','The homepage asks for 72 hours’ notice for special assistance; the assistance page says 48. Check-in timings also differ between the baggage and online check-in pages.'),
-      ('Dated proof points','On-time performance — one of the airline’s strongest stories — was last published for November 2025.'),
+      ('Dated proof points','On-time performance, one of the airline’s strongest stories, was last published for November 2025.'),
       ('Dense loyalty content','Ibom Flyer’s tiers, earning and spending rules are presented as long runs of text, hard to compare on a phone.'),
       ('Low-resolution imagery','City photos are 570 px wide, so they can’t carry large, immersive layouts.'),
     ]
     principles = [
-      ('Warm, then calm','Inspire on the pages people dream on — home, destinations, stories. Stay out of the way on pages people work on — booking, policies, account.'),
+      ('Warm, then calm','Inspire on the pages people dream on: home, destinations, stories. Stay out of the way on pages people work on: booking, policies, account.'),
       ('Mobile and low-data first','Most travellers book on phones over costly, patchy data. Images are resized and lazy-loaded, motion switches off in data-saver mode, and the boarding pass works offline.'),
       ('Local by default','Naira first. USSD and bank transfer beside cards. Trip updates on WhatsApp and SMS, not just email.'),
-      ('Every rule, in plain words','Policies are rewritten as scannable summaries — tables, key numbers, short lists — with a link to the official wording.'),
+      ('Every rule, in plain words','Policies are rewritten as scannable summaries (tables, key numbers, short lists) with a link to the official wording.'),
     ]
     decisions = [
       ('The boarding pass','Search lives on a boarding-pass card: the form is the pass, the stub holds the action. The same perforations and notches return on destination tickets, trip summaries and the boarding pass itself.','bp'),
-      ('The aircraft window','Photos sit in window frames — a quiet signature that only an airline can own.','win'),
+      ('The aircraft window','Photos sit in window frames, a quiet signature that only an airline can own.','win'),
       ('Travellers, honestly','Adults, children and infants are counted separately, with the real rules built in: up to nine travellers, one infant per adult, child and infant prices shown in the total.','pax'),
       ('Designing for failure','A declined payment explains what happened, confirms nothing was charged, holds the seats and offers transfer or USSD instead of a dead end.','fail'),
       ('One type family','Inter only. Light for display with an italic accent word for warmth; semibold for interface. Colours are sampled from the logo: orange #F17012 and green #005337.','type'),
       ('Motion with a purpose','Cinematic, slowly moving photography on inspiration pages; still headers on practical ones; none at all with reduced motion or data saver.','motion'),
     ]
-    body = page_hero('Designing an airline that feels like <em>home</em>', 'A concept redesign of Ibom Air’s website and booking product — the thinking behind it.', [('Case study',None)], img='fleet', kicker='Design case study', actions='<div class="cine-cta"><a class="btn btn-primary" href="/">See the site</a><a class="btn btn-ghost-w" href="https://github.com/DubemtheDsgnr/Ibom-Air-Website-Redesign" target="_blank" rel="noopener">View the code</a></div>').replace('class="page-hero cine"','class="page-hero cine tall"',1) + f'''
+    body = page_hero('Designing an airline that feels like <em>home</em>', 'A concept redesign of Ibom Air’s website and booking product, and the thinking behind it.', [('Case study',None)], img='fleet', kicker='Design case study', actions='<div class="cine-cta"><a class="btn btn-primary" href="/">See the site</a><a class="btn btn-ghost-w" href="https://github.com/DubemtheDsgnr/Ibom-Air-Website-Redesign" target="_blank" rel="noopener">View the code</a></div>').replace('class="page-hero cine"','class="page-hero cine tall"',1) + f'''
 <section class="block"><div class="wrap">
   <div class="cs-meta">
     <div><small>Role</small><b>Product &amp; visual design, front-end build</b></div>
@@ -33,8 +33,8 @@ def build():
 </div></section>
 
 <section class="block paper"><div class="wrap two-col">
-  <div><span class="kicker"><i></i>The brief</span><h2 class="h2" style="margin:14px 0 18px">A home-grown airline with a <em>world-class</em> reputation — and a website that hadn’t caught up.</h2></div>
-  <div class="prose"><p>Ibom Air is known for punctuality and service. The goal was a site that feels as reliable as the airline: easy to book on a phone, honest about the rules, and proud of where it comes from.</p><p>I rebuilt every page of ibomair.com — destinations, travel information, policies, Ibom Flyer and corporate — and designed the booking product end to end: search, fares, passengers, seats, extras, payment, confirmation, manage booking, check-in and flight status.</p></div>
+  <div><span class="kicker"><i></i>The brief</span><h2 class="h2" style="margin:14px 0 18px">A home-grown airline with a <em>world-class</em> reputation, and a website that hadn’t caught up.</h2></div>
+  <div class="prose"><p>Ibom Air is known for punctuality and service. The goal was a site that feels as reliable as the airline: easy to book on a phone, honest about the rules, and proud of where it comes from.</p><p>I rebuilt every page of ibomair.com (destinations, travel information, policies, Ibom Flyer and corporate) and designed the booking product end to end: search, fares, passengers, seats, extras, payment, confirmation, manage booking, check-in and flight status.</p></div>
 </div></section>
 
 <section class="block"><div class="wrap">
@@ -60,7 +60,7 @@ def build():
 <section class="block"><div class="wrap two-col">
   <div><span class="kicker"><i></i>05 · Next</span><h2 class="h2" style="margin-top:14px">What would take it <em>further</em></h2></div>
   <div class="prose"><ul>
-    <li><strong>Usability testing</strong> with five travellers who fly Ibom Air — planned, not yet run.</li>
+    <li><strong>Usability testing</strong> with five travellers who fly Ibom Air (planned, not yet run).</li>
     <li><strong>Original photography and film</strong> of the crew, cabins and cities, to replace low-resolution images.</li>
     <li><strong>Real fares and schedules</strong>, replacing the sample data in the booking product.</li>
     <li><strong>Performance budget</strong>: measure on a mid-range Android over 3G and hold every page to it.</li>

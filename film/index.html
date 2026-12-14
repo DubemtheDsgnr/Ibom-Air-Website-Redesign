@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ibom Air — Concept Film</title>
+<title>Ibom Air · Concept Film</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#host{position:absolute;width:1920px;height:1080px;left:50%;top:50%}.f-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;font-family:"Inter",system-ui,sans-serif;color:#fff;background:#00291B;-webkit-font-smoothing:antialiased}
 .f-stage *{box-sizing:border-box}
@@ -86,7 +86,7 @@ window.IbomFilm = (function(){
     <section class="f-s f-s4">${bg(A.onboard)}<div class="f-shade"></div><div class="f-h f-black">Thoughtful from<br>check-in to <span class="f-serif f-o" >touchdown.</span></div>
       <div class="f-cards"><div class="f-card"><div class="f-num" data-n="24">0<small>h</small></div><div class="f-lab">Online check-in opens<br>before you fly</div></div>
       <div class="f-card"><div class="f-num" data-n="20">0<small>kg</small></div><div class="f-lab">Checked baggage<br>in Economy</div></div>
-      <div class="f-card"><div class="f-num">IOSA</div><div class="f-lab">Certified operator —<br>safety, audited</div></div></div></section>
+      <div class="f-card"><div class="f-num">IOSA</div><div class="f-lab">Certified operator,<br>safety audited</div></div></div></section>
     <section class="f-s f-s5">${bg(A.sunset)}<div class="f-shade"></div><img class="f-jet" src="${A.jet}" alt="">
       <div class="f-end"><img class="f-logo" src="${A.logo}" alt="Ibom Air"><div class="f-tagline">A New Experience.</div>
       <svg class="f-ul" width="1920" height="1080"><path id="ful" d="M560 860 C820 900 1100 900 1360 860" fill="none" stroke="#F17012" stroke-width="5" stroke-linecap="round"/></svg>
@@ -103,29 +103,29 @@ window.IbomFilm = (function(){
       t=((t%DUR)+DUR)%DUR;
       const win=[[0,5.2],[4,10.8],[9.6,16.8],[15.8,20.8],[19.8,DUR+1]];
       S.forEach((s,i)=>s.style.display=(t>=win[i][0]&&t<=win[i][1])?'':'none');
-      // S1 — clouds, slow push
+      // S1: clouds, slow push
       kb(0,t,0,5.2,1.0,1.12,0,-40,0,20);
       lines.forEach((l,i)=>{const p=eo(P(t,.3+i*.28,1.3+i*.28));set(l,{transform:`translateY(${(1-p)*110}%)`})});
       set($('.f-tag'),{opacity:P(t,1.4,2.2)});
-      // S2 — fleet, circle reveal + pan
+      // S2: fleet, circle reveal + pan
       S[1].style.clipPath=`circle(${eio(P(t,4,5.1))*2300}px at 1650px 300px)`;
       kb(1,t,4,10.8,1.14,1.02,60,-60);
       const h2=eo(P(t,5,6)); set($('.f-s2 .f-h'),{opacity:h2,transform:`translateY(${(1-h2)*60}px)`});
       const s2=eo(P(t,5.6,6.6)); set($('.f-s2 .f-sub'),{opacity:s2,transform:`translateY(${(1-s2)*40}px)`});
-      // S3 — map
+      // S3: map
       set(S[2],{transform:`translateY(${(1-eio(P(t,9.6,10.6)))*1080}px)`});
       cts.forEach((c,i)=>{const d=i?0.6+i*.42:0;const p=eb(P(t,10.4+d,10.9+d));c.setAttribute('transform',`translate(${pts[i][0]} ${pts[i][1]}) scale(${p})`)});
       let last=-1; rts.forEach((r,i)=>{const p=eio(P(t,11+i*.42,11.8+i*.42));r.style.strokeDasharray=lens[i];r.style.strokeDashoffset=lens[i]*(1-p);if(p>0)last=i});
       if(last>=0){const p=eio(P(t,11+last*.42,11.8+last*.42));const q=rts[last].getPointAtLength(lens[last]*p);dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y)}else dot.setAttribute('cx',-50);
       const h3=eo(P(t,10.5,11.4)); set($('.f-s3 .f-h'),{opacity:h3,transform:`translateY(${(1-h3)*50}px)`});
       set($('.f-s3 .f-sub'),{opacity:eo(P(t,11.2,12))});
-      // S4 — on board
+      // S4: on board
       S[3].style.clipPath=`inset(0 0 0 ${(1-eio(P(t,15.8,16.7)))*100}%)`;
       kb(3,t,15.8,20.8,1.05,1.16,0,0,0,-20);
       const h4=eo(P(t,16.3,17.1)); set($('.f-s4 .f-h'),{opacity:h4,transform:`translateX(${(1-h4)*-60}px)`});
       cards.forEach((c,i)=>{const p=eb(P(t,16.8+i*.25,17.6+i*.25));set(c,{transform:`translateY(${(1-p)*500}px) rotate(${(1-p)*(i-1)*6}deg)`})});
       nums.forEach((n,i)=>{if(n.dataset.n){const v=Math.round(eo(P(t,17+i*.25,18.4+i*.25))*n.dataset.n);n.innerHTML=`${v}<small>${i?'kg':'h'}</small>`}else{const k=Math.ceil(P(t,17.6,18.6)*4);n.textContent='IOSA'.slice(0,k)||' '}});
-      // S5 — sunset take-off, then logo
+      // S5: sunset take-off, then logo
       S[4].style.clipPath=`circle(${eio(P(t,19.8,20.8))*1200}px at 960px 540px)`;
       kb(4,t,19.8,22.6,1.15,1.0,0,0);
       const j=P(t,20,22.4); const je=eio(j);
