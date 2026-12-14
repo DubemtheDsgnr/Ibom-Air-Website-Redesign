@@ -142,5 +142,12 @@ $$('[data-lite]').forEach(b=>{b.textContent='Data saver: '+(lite?'On':'Off');b.s
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
 
 /* current year */
+/* logged-in header (sample session, this tab only) */
+let signedIn=false;try{signedIn=sessionStorage.getItem('ibom-in')==='1'}catch(e){}
+document.addEventListener('click',e=>{if(e.target.closest('[data-signout]')){try{sessionStorage.removeItem('ibom-in')}catch(x){}}});
+if(signedIn){const li=$('.nav-r [data-auth=login]'),cr=$('.nav-r [data-auth=create]');
+  if(li){li.outerHTML='<a class="nav-me" href="/ibom-flyer/account" title="Logged in as Ada Okon"><span class="av">AO</span><span class="nm"><b>Ada Okon</b><small><i class="on-dot"></i>Logged in</small></span></a>';cr&&cr.remove();
+    const bg=$('.site-header .burger');bg&&bg.insertAdjacentHTML('beforebegin','<a class="nav-me-m" href="/ibom-flyer/account" aria-label="My account"><span class="av">AO</span></a>');
+    const dc=$('.drawer .d-cta > div');dc&&(dc.innerHTML='<a class="btn btn-line" href="/ibom-flyer/account">My account</a><a class="btn btn-green" href="/account/login" data-signout>Sign out</a>');}}
 $$('[data-curyear]').forEach(e=>e.textContent=new Date().getFullYear());
 })();

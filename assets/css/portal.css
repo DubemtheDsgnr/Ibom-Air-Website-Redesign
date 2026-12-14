@@ -449,3 +449,17 @@ body.pf{background:#F4F1EA;color:var(--ink);min-height:100vh}
 .pf-top{display:block}
 .pf-top.is-auth{top:0;bottom:auto;height:auto;inset:0 0 auto 0}
 .sh-acts .primary{margin-left:0;flex-basis:100%}.sh-acts .pf-btn:not(.primary){flex:1}
+
+/* member app under the site header */
+.app-pg .site-header .nav-r{gap:8px}
+.app-pg .site-header .pf-me{height:46px}
+.pf-app{min-height:calc(100vh - var(--hdr,77px))}
+.pf-rail{top:var(--hdr,77px);height:calc(100vh - var(--hdr,77px))}
+@media(max-width:1180px){.app-pg .pop{position:fixed;left:12px;right:12px;top:calc(var(--hdr,64px) + 8px);width:auto}}
+.app-pg .site-header .me-t{white-space:nowrap}
+@media(max-width:1500px){.app-pg .site-header .me-t{display:none}.app-pg .site-header .pf-me{padding:0 10px 0 4px}}
+.pop-who{display:flex;gap:12px;align-items:center;padding:10px 12px 8px}
+.pop-who b{display:block;color:var(--deep);font-size:14.5px}
+.pop-who small{font-size:12.5px;color:var(--ink-3);display:flex;align-items:center}
+@media(max-width:1500px){.app-pg .site-header .me-t{display:flex}.app-pg .site-header .me-t small{display:flex}.app-pg .nav-r .icon-btn .t{display:none}}
+.pop-me{width:260px}.pop-who small{white-space:nowrap}

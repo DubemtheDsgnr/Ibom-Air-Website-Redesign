@@ -186,8 +186,8 @@ def build_app():
     notes_html = ''.join(f'<li class="nt{" new" if n else ""}"><span class="nt-ic">{li(i)}</span><div><b>{t}</b><p>{d}</p><small>{w}</small></div></li>' for i,t,d,w,n in notes)
     right = f'''<div class="pf-pop"><button class="pf-icon" data-pop="notif" aria-label="Notifications, 2 new" aria-expanded="false">{li('bell')}<i class="dot"></i></button>
   <div class="pop pop-notif" id="pop-notif" hidden><div class="pop-h"><b>Notifications</b><button class="au-link" data-readall>Mark all read</button></div><ul>{notes_html}</ul></div></div>
-<div class="pf-pop"><button class="pf-me" data-pop="me" aria-label="Account menu" aria-expanded="false"><span class="av">AO</span><span class="me-t"><b>Ada Okon</b><small>Green Flyer</small></span>{li('chev','rot')}</button>
-  <div class="pop pop-me" id="pop-me" hidden><a href="#profile">{li('user')}Profile</a><a href="#profile" data-ptab="prefs">{li('bell')}Preferences</a><a href="/faqs">{li('help')}Help</a><hr><a href="/account/login">{li('out')}Sign out</a></div></div>'''
+<div class="pf-pop"><button class="pf-me" data-pop="me" aria-label="Account menu" aria-expanded="false"><span class="av">AO</span><span class="me-t"><b>Ada Okon</b><small><i class="on-dot"></i>Logged in</small></span>{li('chev','rot')}</button>
+  <div class="pop pop-me" id="pop-me" hidden><div class="pop-who"><span class="av">AO</span><div><b>Ada Okon</b><small><i class="on-dot"></i>Logged in · QI 0042 7719</small></div></div><hr><a href="#profile">{li('user')}Profile</a><a href="#profile" data-ptab="prefs">{li('bell')}Preferences</a><a href="/faqs">{li('help')}Help</a><hr><a href="/account/login" data-signout>{li('out')}Sign out</a></div></div>'''
 
     acts = ''.join(act_row(*a) for a in ACTS)
     mx = max(v for _,v in MONTHS)
@@ -199,11 +199,10 @@ def build_app():
     def row(k, v, act=''):
         return f'<div class="pr-row"><span>{k}</span><b>{v}</b>{act}</div>'
 
-    body = f'''{topbar('is-app', right)}
-<div class="pf-app">
+    body = f'''<div class="pf-app">
 <aside class="pf-rail" aria-label="Ibom Flyer">
   <nav>{rail}</nav>
-  <div class="rl-foot"><a href="/faqs" class="rl">{li('help')}<span>Help</span></a><a href="/account/login" class="rl">{li('out')}<span>Sign out</span></a>{LEGAL}</div>
+  <div class="rl-foot"><a href="/faqs" class="rl">{li('help')}<span>Help</span></a><a href="/account/login" class="rl" data-signout>{li('out')}<span>Sign out</span></a>{LEGAL}</div>
 </aside>
 <div class="pf-main">
 
@@ -299,7 +298,7 @@ def build_app():
   <div class="rd-ok" hidden><span class="rd-ic ok">{li('check')}</span><h2>Nice choice</h2><p>In a live account you'd choose dates next. This sample doesn't book anything or spend your stars.</p><div class="rd-b"><button class="pf-btn primary" data-mclose>Done</button></div></div>
 </div></div>
 {''.join(trip_sheet(t) for t in TRIPS)}'''
-    page('/ibom-flyer/account.html', 'My Ibom Flyer', body, css=CSS, scripts=JS, bodycls='pf app-pg', shell='app', flow='app')
+    page('/ibom-flyer/account.html', 'My Ibom Flyer', body, css=CSS, scripts=JS, cur='flyer', bodycls='pf app-pg', shell='app', flow='app', nav_right=right)
 
 def build():
     build_auth()

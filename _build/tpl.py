@@ -109,7 +109,12 @@ SOCIAL = {
  'TikTok':'<path d="M14 3h3a4 4 0 004 4v3a7 7 0 01-4-1v6a6 6 0 11-6-6v3a3 3 0 103 3z"/>',
 }
 
-def header(cur):
+def header(cur, nav_right=None):
+    auth_r = nav_right if nav_right else f'''<a class="icon-btn" href="/account/login" data-auth="login">{ic("user")}Log in</a>
+    <a class="btn btn-green btn-sm" href="/account/create" data-auth="create">Create account</a>'''
+    me_m = '<a class="nav-me-m" href="/ibom-flyer/account" aria-label="My account"><span class="av">AO</span></a>' if nav_right else ''
+    d_auth = ('<a class="btn btn-line" href="/ibom-flyer/account">My account</a><a class="btn btn-green" href="/account/login" data-signout>Sign out</a>' if nav_right else
+              '<a class="btn btn-line" href="/account/login">Log in</a><a class="btn btn-green" href="/account/create">Create account</a>')
     return f'''<a class="sr" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap nav">
   <a href="/" class="logo" aria-label="Ibom Air home"><img src="/assets/img/logo.png" alt="Ibom Air" width="116" height="38"></a>
@@ -119,16 +124,15 @@ def header(cur):
     <button class="icon-btn demo-link" data-msg="Site search is not available here.">{ic("search")}<span class="sr">Search</span></button>
     <button class="icon-btn demo-link" data-msg="Language and currency switching is not available here.">{ic("globe")}<span class="t">NG · EN</span></button>
     <span class="nav-sep"></span>
-    <a class="icon-btn" href="/account/login">{ic("user")}Log in</a>
-    <a class="btn btn-green btn-sm" href="/account/create">Create account</a>
+    {auth_r}
   </div>
-  <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  {me_m}<button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
 </div></header>
 <div class="scrim"></div>
 <nav class="drawer" aria-label="Mobile">
   <div class="d-head"><img src="/assets/img/logo.png" alt="Ibom Air"><button class="d-close" aria-label="Close menu">×</button></div>
   {drawer_html()}
-  <div class="d-cta"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn btn-line" href="/account/login">Log in</a><a class="btn btn-green" href="/account/create">Create account</a></div><a class="btn btn-primary" href="/book">Book a flight</a><a class="btn btn-line" href="/manage-booking">Manage booking</a><a class="btn btn-line" href="/check-in">Check in</a></div>
+  <div class="d-cta"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">{d_auth}</div><a class="btn btn-primary" href="/book">Book a flight</a><a class="btn btn-line" href="/manage-booking">Manage booking</a><a class="btn btn-line" href="/check-in">Check in</a></div>
 </nav>'''
 
 def footer():
@@ -147,7 +151,7 @@ def footer():
 </div></footer>
 <div class="toast" id="toast"><span>Demo only.</span></div>'''
 
-def page(path, title, body, cur='', desc='', scripts=(), css=(), flow='', bodycls='', shell=''):
+def page(path, title, body, cur='', desc='', scripts=(), css=(), flow='', bodycls='', shell='', nav_right=None):
     css_links = ''.join(f'<link rel="stylesheet" href="{c}">' for c in ('/assets/css/site.css',)+tuple(css))
     js = ''.join(f'<script src="{s}" defer></script>' for s in ('/assets/js/site.js',)+tuple(scripts))
     html = f'''<!DOCTYPE html>
@@ -163,7 +167,7 @@ def page(path, title, body, cur='', desc='', scripts=(), css=(), flow='', bodycl
 {css_links}
 </head>
 <body{f' data-flow="{flow}"' if flow else ''}{f' class="{bodycls}"' if bodycls else ''}>
-{header(cur) if not shell else ''}
+{header(cur, nav_right) if shell!='auth' else ''}
 <main id="main">
 {body}
 </main>

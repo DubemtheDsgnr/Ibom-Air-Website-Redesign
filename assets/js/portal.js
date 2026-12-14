@@ -4,6 +4,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const flow=document.body.dataset.flow;
 const say=m=>window.toast&&window.toast(m);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const signIn=()=>{try{sessionStorage.setItem('ibom-in','1')}catch(e){}};
 
 /* password eye (both auth pages) */
 document.addEventListener('click',e=>{const b=e.target.closest('.au-eye');if(!b)return;const i=document.getElementById(b.dataset.eye);if(!i)return;
@@ -24,19 +25,20 @@ if(flow==='login'){
   $('[data-resend]').addEventListener('click',()=>{say('A new code would be sent by SMS. This sample sends nothing.');countdown()});
   f.addEventListener('submit',e=>{e.preventDefault();
     if(mode==='otp'&&!sent){busy(btn,700,()=>{btn.classList.remove('busy');btn.disabled=false;sent=true;$('.otp-sent').hidden=false;t.textContent='Verify and log in';countdown()});return}
-    busy(btn,900,()=>location.href='/ibom-flyer/account');
+    busy(btn,900,()=>{signIn();location.href='/ibom-flyer/account'});
   });
 }
 
 /* ---------------- create account ---------------- */
 if(flow==='create'){
   const f=$('#auCreate'),btn=$('.au-btn',f);
-  f.addEventListener('submit',e=>{e.preventDefault();busy(btn,1000,()=>{$('.au-make').hidden=true;const d=$('.au-done');d.hidden=false;
+  f.addEventListener('submit',e=>{e.preventDefault();busy(btn,1000,()=>{signIn();$('.au-make').hidden=true;const d=$('.au-done');d.hidden=false;
     const sw=$('.au-switch');sw&&(sw.hidden=true);$('.au-card').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});})});
 }
 
 /* ---------------- member app ---------------- */
 if(flow==='app'){
+  signIn();
   const secs=$$('.sec'),links=$$('[data-sec]').filter(a=>a.tagName==='A');
   const greet=$('#pfGreet');if(greet){const h=new Date().getHours();greet.textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
   const dp=$('#pfDeparts');if(dp){const d=Math.ceil((new Date('2026-12-19T07:15:00+01:00')-Date.now())/864e5);dp.textContent=d>1?'Departs in '+d+' days':d===1?'Departs tomorrow':d===0?'Departs today':'Recent trip'}
