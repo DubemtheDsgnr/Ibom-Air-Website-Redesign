@@ -1283,16 +1283,13 @@ html[lang=de] h1,html[lang=de] h2,html[lang=de] h3,html[lang=de] .btn{overflow-w
 .sm-acts{display:flex;gap:8px;flex-wrap:wrap}
 .sm-end .sm-body{padding:28px 24px}
 .sm-bar{position:absolute;z-index:4;left:var(--edge);right:calc(var(--edge) + var(--pw) + 56px);bottom:26px;display:flex;gap:10px;align-items:center;justify-content:center}
-.sm-play{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,41,27,.55);backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer}
-.sm-play svg{width:18px;height:18px;fill:#fff}
-.sm-play .pl{display:none}.sm-stage.paused .sm-play .pl{display:block}.sm-stage.paused .sm-play .pz{display:none}
 .sm-chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;border-radius:999px;background:rgba(0,41,27,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);min-width:0}
 .sm-chips::-webkit-scrollbar{display:none}
 .sm-chip{flex:none;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:0;background:transparent;color:rgba(255,255,255,.72);font:500 13.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .sm-chip i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .3s}
 .sm-chip.done i{background:var(--orange)}
 .sm-chip.on{background:#fff;color:var(--green)}
-.sm-chip:focus-visible,.sm-play:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.sm-chip:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 @media (max-width:1100px) and (min-width:861px){.sm-stage{--pw:340px}.sm-card h3 b{font-size:30px}}
 @media (max-width:860px){
   .sm-stage{height:auto;display:flex;flex-direction:column}

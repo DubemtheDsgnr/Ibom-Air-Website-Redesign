@@ -115,7 +115,6 @@ def build():
     <div class="sm-panel"><div class="sm-hud"><b id="mapYear">2019</b><small id="mapCap">Wings over Akwa Ibom</small></div>
     <div class="sm-cards">{story_cards()}</div></div>
     <div class="sm-bar">
-      <button class="sm-play" id="smPlay" aria-label="Pause the tour" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="pz" x="6" y="5" width="4" height="14" rx="1"/><rect class="pz" x="14" y="5" width="4" height="14" rx="1"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button>
       <div class="sm-chips" role="group" aria-label="Jump to a city">{story_chips()}</div>
     </div>
   </div>

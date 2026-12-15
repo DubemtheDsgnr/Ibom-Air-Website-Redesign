@@ -47,7 +47,7 @@ if(ss&&stage){
   ss.innerHTML=svg;
   const routes={};$$('.map-route',ss).forEach(r=>{const L=r.getTotalLength();r.dataset.len=L;r.style.strokeDasharray=L;r.style.strokeDashoffset=L;routes[r.dataset.k]=r});
   const city=k=>$(`.map-city[data-k="${k}"]`,ss),card=k=>$(`.sm-card[data-k="${k}"]`,stage),chip=k=>$(`.sm-chip[data-k="${k}"]`,stage);
-  const mp=$('#mapPlane'),yr=$('#mapYear'),cap=$('#mapCap'),playBtn=$('#smPlay'),panel=$('.sm-panel',stage);
+  const mp=$('#mapPlane'),yr=$('#mapYear'),cap=$('#mapCap'),panel=$('.sm-panel',stage);
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches||window.LITE;
   const FLY=still?900:2300,HOLD=4200,END=4200;
   let vb=[0,0,1,1],sc=1,cur=null;
@@ -77,14 +77,14 @@ if(ss&&stage){
   fit();
   {
     const PH=[{t:'hold',k:'UYO',d:HOLD}];SEQ.slice(1).forEach(k=>{PH.push({t:'fly',k,d:FLY},{t:'hold',k,d:HOLD})});PH.push({t:'end',k:'END',d:END});
-    let i=0,el=0,last=null,playing=true,visible=false;
+    let i=0,el=0,last=null,visible=false;
     function enter(n){const ph=PH[n];el=0;
       if(ph.t==='hold'){mp.setAttribute('opacity',ph.k==='UYO'?'0':'1');land(ph.k);showCard(ph.k)}
       else if(ph.t==='fly'){mp.setAttribute('opacity','1');const c=card(cur);c&&c.classList.add('dim')}
       else{showCard('END');mp.setAttribute('opacity','0')}
       if(ph.t!=='fly')$$('.sm-card.dim',stage).forEach(c=>c.classList.remove('dim'))}
     function tick(n){
-      if(last!=null&&playing&&visible&&!document.hidden){el+=Math.max(0,Math.min(100,n-last));const ph=PH[i];
+      if(last!=null&&!hover&&visible&&!document.hidden){el+=Math.max(0,Math.min(100,n-last));const ph=PH[i];
         if(ph.t==='fly'){const r=routes[ph.k],L=+r.dataset.len,p=Math.min(1,el/ph.d),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
           r.style.strokeDashoffset=L*(1-e);const q=r.getPointAtLength(L*e),q2=r.getPointAtLength(Math.min(L,L*e+2));
           const a=Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI;mp.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${a})`)}
@@ -92,10 +92,11 @@ if(ss&&stage){
       last=n;requestAnimationFrame(tick)}
     enter(0);requestAnimationFrame(tick);
     new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting}),{threshold:.2}).observe(stage);
-    function setPlay(on){playing=on;playBtn.setAttribute('aria-pressed',!on);playBtn.setAttribute('aria-label',on?'Pause the tour':'Play the tour');stage.classList.toggle('paused',!on)}
-    playBtn.addEventListener('click',()=>setPlay(!playing));
+    let hover=false;const cards=$('.sm-cards',stage);
+    cards.addEventListener('mouseenter',()=>{hover=true});cards.addEventListener('mouseleave',()=>{hover=false});
+    cards.addEventListener('focusin',()=>{hover=true});cards.addEventListener('focusout',()=>{hover=false});
     $$('.sm-chip',stage).forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;jump(SEQ.indexOf(k));
-      i=PH.findIndex(p=>p.t==='hold'&&p.k===k);const p=prj(...C[k]);mp.setAttribute('transform',`translate(${p[0]} ${p[1]})`);enter(i);setPlay(true)}));
+      i=PH.findIndex(p=>p.t==='hold'&&p.k===k);const p=prj(...C[k]);mp.setAttribute('transform',`translate(${p[0]} ${p[1]})`);enter(i)}));
   }
   let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
   document.fonts&&document.fonts.ready.then(fit);
