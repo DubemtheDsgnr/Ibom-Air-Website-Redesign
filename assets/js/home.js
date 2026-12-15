@@ -49,7 +49,7 @@ if(ss&&stage){
   const city=k=>$(`.map-city[data-k="${k}"]`,ss),card=k=>$(`.sm-card[data-k="${k}"]`,stage),chip=k=>$(`.sm-chip[data-k="${k}"]`,stage);
   const mp=$('#mapPlane'),yr=$('#mapYear'),cap=$('#mapCap'),playBtn=$('#smPlay'),panel=$('.sm-panel',stage);
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches||window.LITE;
-  const FLY=2300,HOLD=4200,END=4200;
+  const FLY=still?900:2300,HOLD=4200,END=4200;
   let vb=[0,0,1,1],sc=1,cur=null;
   const mob=()=>innerWidth<=860;
   /* fit the cities into the free area beside the panel */
@@ -75,10 +75,7 @@ if(ss&&stage){
   function reset(){Object.values(routes).forEach(r=>r.style.strokeDashoffset=r.dataset.len);SEQ.forEach(k=>{lit(k,false);city(k).classList.remove('pop');const ch=chip(k);ch&&ch.classList.remove('done')});mp.setAttribute('opacity','0')}
   function jump(i){reset();for(let j=0;j<=i&&j<SEQ.length;j++){const k=SEQ[j];if(routes[k])routes[k].style.strokeDashoffset=0;lit(k,true);const ch=chip(k);ch&&ch.classList.add('done')}}
   fit();
-  if(still){
-    jump(SEQ.length-1);showCard('UYO');stage.classList.add('still');
-    $$('.sm-chip',stage).forEach(b=>b.addEventListener('click',()=>showCard(b.dataset.k)));playBtn.hidden=true;
-  }else{
+  {
     const PH=[{t:'hold',k:'UYO',d:HOLD}];SEQ.slice(1).forEach(k=>{PH.push({t:'fly',k,d:FLY},{t:'hold',k,d:HOLD})});PH.push({t:'end',k:'END',d:END});
     let i=0,el=0,last=null,playing=true,visible=false;
     function enter(n){const ph=PH[n];el=0;
@@ -94,11 +91,11 @@ if(ss&&stage){
         if(el>=ph.d){i=(i+1)%PH.length;if(i===0){reset();cur=null}enter(i)}}
       last=n;requestAnimationFrame(tick)}
     enter(0);requestAnimationFrame(tick);
-    new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting}),{threshold:.35}).observe(stage);
+    new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting}),{threshold:.2}).observe(stage);
     function setPlay(on){playing=on;playBtn.setAttribute('aria-pressed',!on);playBtn.setAttribute('aria-label',on?'Pause the tour':'Play the tour');stage.classList.toggle('paused',!on)}
     playBtn.addEventListener('click',()=>setPlay(!playing));
     $$('.sm-chip',stage).forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;jump(SEQ.indexOf(k));
-      i=PH.findIndex(p=>p.t==='hold'&&p.k===k);const p=prj(...C[k]);mp.setAttribute('transform',`translate(${p[0]} ${p[1]})`);enter(i);setPlay(false)}));
+      i=PH.findIndex(p=>p.t==='hold'&&p.k===k);const p=prj(...C[k]);mp.setAttribute('transform',`translate(${p[0]} ${p[1]})`);enter(i);setPlay(true)}));
   }
   let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
   document.fonts&&document.fonts.ready.then(fit);
