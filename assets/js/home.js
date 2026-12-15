@@ -49,7 +49,7 @@ if(ss&&stage){
   const city=k=>$(`.map-city[data-k="${k}"]`,ss),card=k=>$(`.sm-card[data-k="${k}"]`,stage),chip=k=>$(`.sm-chip[data-k="${k}"]`,stage);
   const mp=$('#mapPlane'),yr=$('#mapYear'),cap=$('#mapCap'),panel=$('.sm-panel',stage);
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches||window.LITE;
-  const FLY=still?900:2300,HOLD=4200,END=4200;
+  const FLY=still?700:1500,HOLD=2800,END=3000;
   let vb=[0,0,1,1],sc=1,cur=null;
   const mob=()=>innerWidth<=860;
   /* fit the cities into the free area beside the panel */
