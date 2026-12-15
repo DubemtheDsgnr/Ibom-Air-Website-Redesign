@@ -31,9 +31,10 @@ const PAT=[
  [/ · Expected /,{ha:' · Ana sa ran ',ig:' · A na-atụ anya ',yo:' · A retí ',fr:' · Estimé ',es:' · Estimado ',pt:' · Previsto ',de:' · Erwartet ',ar:' · متوقعة ',zh:' · 预计 '}],
  [/^or ([\d,]+) stars \+ taxes$/,{ha:'ko taurari $1 + haraji',ig:'ma ọ bụ kpakpando $1 + ụtụ',yo:'tàbí ìràwọ̀ $1 + owó orí',fr:'ou $1 étoiles + taxes',es:'o $1 estrellas + impuestos',pt:'ou $1 estrelas + taxas',de:'oder $1 Sterne + Steuern',ar:'أو $1 نجمة + الضرائب',zh:'或 $1 颗星 + 税费'}],
  [/^Seat changed to (\w+)\.$/,{ha:'An canza kujera zuwa $1.',ig:'Agbanweela oche ka ọ bụrụ $1.',yo:'A ti yí ìjókòó sí $1.',fr:'Siège changé : $1.',es:'Asiento cambiado a $1.',pt:'Assento alterado para $1.',de:'Sitz geändert auf $1.',ar:'تم تغيير المقعد إلى $1.',zh:'座位已改为 $1。'}],
+ [/^Booking ([A-Z0-9]{6})$/,{ha:'Tikiti $1',ig:'Ntinye $1',yo:'Ìfiṣura $1',fr:'Réservation $1',es:'Reserva $1',pt:'Reserva $1',de:'Buchung $1',ar:'الحجز $1',zh:'预订 $1'}],
  [/^(.*) each$/,{ha:'$1 kowanne',ig:'$1 nke ọ bụla',yo:'$1 ọ̀kọ̀ọ̀kan',fr:'$1 chacun',es:'$1 cada uno',pt:'$1 cada',de:'je $1',ar:'$1 لكل واحدة',zh:'每件 $1'}],
 ];
-function patt(s){if(lang==='en')return null;let o=s,ch=false;for(const [re,v] of PAT){if(v[lang]&&re.test(o)){o=o.replace(re,v[lang]);ch=true}}return ch?o:null}
+function patt(s){if(lang==='en')return null;let o=s,ch=false;if(o.includes(' · ')&&/Economy|Premium/.test(o)){for(const k of ['Premium Economy','Economy Flex','Economy Discount','Economy']){if(D[k]&&o.includes(k)){o=o.split(k).join(D[k]);ch=true}}}for(const [re,v] of PAT){if(v[lang]&&re.test(o)){o=o.replace(re,v[lang]);ch=true}}return ch?o:null}
 
 
 /* dates & weekdays in the chosen language */
@@ -61,10 +62,10 @@ function dates(s){
 const CITY={ha:{},ig:{},yo:{Lagos:'Èkó'},fr:{},es:{},pt:{},de:{},ar:{Uyo:'أويو',Lagos:'لاغوس',Abuja:'أبوجا',Accra:'أكرا',Calabar:'كالابار',Enugu:'إينوغو','Port Harcourt':'بورت هاركورت'},zh:{Uyo:'乌约',Lagos:'拉各斯',Abuja:'阿布贾',Accra:'阿克拉',Calabar:'卡拉巴尔',Enugu:'埃努古','Port Harcourt':'哈科特港'}};
 const TO={ha:'$1 zuwa $2',ig:'$1 gaa $2',yo:'$1 sí $2',fr:'$1 → $2',es:'$1 a $2',pt:'$1 para $2',de:'$1 nach $2',ar:'$1 إلى $2',zh:'$1 至 $2'};
 const CRE=/^(Uyo|Lagos|Abuja|Accra|Calabar|Enugu|Port Harcourt) to (Uyo|Lagos|Abuja|Accra|Calabar|Enugu|Port Harcourt)$/;
-function route2(s){if(lang==='en')return null;const m=s.match(CRE);if(!m)return null;const c=CITY[lang]||{};return TO[lang].replace('$1',c[m[1]]||m[1]).replace('$2',c[m[2]]||m[2])}
+function route2(s){if(lang==='en')return null;const cm=s.match(/^(Uyo|Lagos|Abuja|Accra|Calabar|Enugu|Port Harcourt),$/);if(cm){const c=(CITY[lang]||{})[cm[1]];return c?c+(lang==='zh'?'，':'،'):null}const m=s.match(CRE);if(!m)return null;const c=CITY[lang]||{};return TO[lang].replace('$1',c[m[1]]||m[1]).replace('$2',c[m[2]]||m[2])}
 /* ---------- translator ---------- */
 const SKIP=new Set(['SCRIPT','STYLE','SVG','TEXTAREA','CODE','NOSCRIPT','TEMPLATE']);
-function tr(s){if(lang==='en')return null;const k=s.trim();if(!k)return null;const v=D[k];if(!v)return null;return s.replace(k,v)}
+function tr(s){if(lang==='en')return null;const k=s.trim();if(!k)return null;let v=D[k];if(!v&&/^[a-z]/.test(k)){const c=D[k[0].toUpperCase()+k.slice(1)];if(c)v=/^[A-ZÀ-Ý]/.test(c)?c[0].toLowerCase()+c.slice(1):c}if(!v)return null;return s.replace(k,v)}
 const money=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0});
 function conv(s){if(cur==='NGN'||s.indexOf('₦')<0)return null;let ch=false;
   const o=s.replace(/₦\s?([\d,]+)/g,(m,n)=>{const v=+n.replace(/,/g,'')/RATE[cur];if(!isFinite(v))return m;ch=true;const x='≈'+SYM[cur]+(v===0?'0':v<10?v.toFixed(2):money.format(Math.round(v)));return document.documentElement.dir==='rtl'?'\u2066'+x+'\u2069':x});return ch?o:null}
@@ -74,6 +75,8 @@ function walk(root){
   if(root.nodeType===3){if(!root.parentElement||!SKIP.has(root.parentElement.tagName))doText(root);return}
   if(root.nodeType!==1||SKIP.has(root.tagName)||root.closest&&root.closest('[data-no-i18n]'))return;
   doEl(root);
+  if(lang!=='en'&&root.querySelectorAll){const hs=[...root.querySelectorAll('h1,h2,h3,.display')];if(root.matches&&root.matches('h1,h2,h3,.display'))hs.push(root);
+    hs.forEach(h=>{if(h.__ih||!h.querySelector('em'))return;const full=h.textContent.replace(/\s+/g,' ').trim();const v=D[full];if(v){h.__ih=1;h.textContent=v}})}
   const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:x=>x.nodeType===1?(SKIP.has(x.tagName)||x.hasAttribute('data-no-i18n')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_SKIP):NodeFilter.FILTER_ACCEPT});
   root.querySelectorAll&&root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(doEl);
   let x;while((x=tw.nextNode()))doText(x);
