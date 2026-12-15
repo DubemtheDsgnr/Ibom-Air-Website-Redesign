@@ -1,542 +1,46 @@
 /* Ibom Air: language and currency.
-   Translates the interface (navigation, buttons, forms, booking, check-in, member app).
-   Long policy and blog text stays in English. Prices convert at indicative rates; bookings are charged in naira. */
+   Translates the interface (navigation, buttons, forms, booking, check-in, member app) into 10 languages.
+   Each language lives in /assets/i18n/<code>.json and loads only when chosen.
+   Long policy and blog text stays in English. Prices convert at indicative CBN rates; bookings are charged in naira. */
 (()=>{
-const LANGS=[['en','English','EN'],['ha','Hausa','HA'],['ig','Igbo','IG'],['yo','Yorùbá','YO'],['fr','Français','FR']];
-const CURS=[['NGN','Nigerian naira','₦'],['USD','US dollar','$'],['GHS','Ghana cedi','GH₵']];
-/* naira per unit, official NFEM / reference rates, mid-December 2026 */
-const RATE={NGN:1,USD:1395,GHS:115.6};
-const RATE_NOTE='Indicative rates, December 2026';
+const LANGS=[
+  // [code, native name, short label, group, direction]
+  ['en','English','EN','africa'],['ha','Hausa','HA','africa'],['ig','Igbo','IG','africa'],['yo','Yorùbá','YO','africa'],
+  ['fr','Français','FR','world'],['es','Español','ES','world'],['pt','Português','PT','world'],['de','Deutsch','DE','world'],['ar','العربية','AR','world','rtl'],['zh','中文','中','world']];
+/* naira per unit: CBN official selling rates, 7–11 December 2026 (GHS: reference rate, 2 December 2026) */
+const CURS=[['NGN','Nigerian naira','₦',1],['USD','US dollar','$',1396.49],['EUR','Euro','€',1510.45],['GBP','British pound','£',1802.54],
+  ['CNY','Chinese yuan','¥',209.02],['AED','UAE dirham','AED ',377.81],['GHS','Ghana cedi','GH₵',115.6],['XOF','West African CFA franc','CFA ',2.31]];
+const RATE=Object.fromEntries(CURS.map(c=>[c[0],c[3]])),SYM=Object.fromEntries(CURS.map(c=>[c[0],c[2]]));
+const RATE_NOTE='Central Bank of Nigeria rates, December 2026';
 let lang='en',cur='NGN';
 try{lang=localStorage.getItem('ibom-lang')||'en';cur=localStorage.getItem('ibom-cur')||'NGN'}catch(e){}
 if(!LANGS.some(l=>l[0]===lang))lang='en';if(!RATE[cur])cur='NGN';
-const IX={ha:0,ig:1,yo:2,fr:3}[lang];
+const L=LANGS.find(l=>l[0]===lang);
+document.documentElement.lang=lang;
+document.documentElement.dir=L[4]==='rtl'?'rtl':'ltr';
+let D={};
 
-/* English → [Hausa, Igbo, Yorùbá, Français] */
-const T={
-/* navigation & header */
-'Book':['Yi tikiti','Gbaa tiketi','Ra tíkẹ́ẹ̀tì','Réserver'],
-'Book a flight':['Yi tikitin jirgi','Gbaa tiketi ụgbọelu','Ra tíkẹ́ẹ̀tì ọkọ̀ òfurufú','Réserver un vol'],
-'Book online':['Yi tikiti a yanar gizo','Gbaa tiketi n’ịntanetị','Ra tíkẹ́ẹ̀tì lórí ayélujára','Réserver en ligne'],
-'Destinations':['Wuraren zuwa','Ebe anyị na-aga','Àwọn ibi tí a ń lọ','Destinations'],
-'All destinations':['Duk wuraren zuwa','Ebe niile anyị na-aga','Gbogbo ibi tí a ń lọ','Toutes les destinations'],
-'Travel information':['Bayanan tafiya','Ozi njem','Ìmọ̀ ìrìn àjò','Infos voyage'],
-'Ibom Flyer':['Ibom Flyer','Ibom Flyer','Ibom Flyer','Ibom Flyer'],
-'About':['Game da mu','Gbasara anyị','Nípa wa','À propos'],
-'Help':['Taimako','Enyemaka','Ìrànlọ́wọ́','Aide'],
-'Search':['Bincika','Chọọ','Wá','Rechercher'],
-'Log in':['Shiga','Banye','Wọlé','Se connecter'],
-'Create account':['Buɗe asusu','Mepụta akaụntụ','Ṣí àkáǹtì','Créer un compte'],
-'Create an account':['Buɗe asusu','Mepụta akaụntụ','Ṣí àkáǹtì','Créer un compte'],
-'My account':['Asusuna','Akaụntụ m','Àkáǹtì mi','Mon compte'],
-'Sign out':['Fita','Pụọ','Jáde','Se déconnecter'],
-'Logged in':['An shiga','Ị banyela','O ti wọlé','Connecté'],
-'Skip to content':['Tsallaka zuwa abun ciki','Gaa n’ọdịnaya','Fò lọ sí àkóónú','Aller au contenu'],
-'Plan a trip':['Tsara tafiya','Hazie njem','Ṣètò ìrìn àjò','Préparer un voyage'],
-'Before you fly':['Kafin ka tashi','Tupu ị fepụ','Kí o tó fò','Avant le vol'],
-'In the air':['A sararin sama','N’ikuku','Lójú òfurufú','En vol'],
-'Policies':['Manufofi','Iwu','Àwọn ìlànà','Règles'],
-'Members':['Membobi','Ndị otu','Àwọn ọmọ ẹgbẹ́','Membres'],
-'Get in touch':['Tuntuɓe mu','Kpọtụrụ anyị','Kàn sí wa','Nous contacter'],
-'More':['Ƙari','Ọzọ','Síwájú sí i','Plus'],
-'Home':['Gida','Ụlọ','Ilé','Accueil'],
-'Blog':['Blog','Blọọgụ','Búlọ́ọ̀gù','Blog'],
-'Blog corner':['Kusurwar blog','Akụkụ blọọgụ','Igun búlọ́ọ̀gù','Le coin blog'],
-'News':['Labarai','Akụkọ','Ìròyìn','Actualités'],
-'News & updates':['Labarai da sabuntawa','Akụkọ na mmelite','Ìròyìn àti àfikún','Actualités'],
-'Ibom Air news':['Labaran Ibom Air','Akụkọ Ibom Air','Ìròyìn Ibom Air','Actualités Ibom Air'],
-'Travel guides':['Jagororin tafiya','Ntụziaka njem','Ìtọ́sọ́nà ìrìn àjò','Guides de voyage'],
-'Travel tips':['Shawarwarin tafiya','Ndụmọdụ njem','Ìmọ̀ràn ìrìn àjò','Conseils de voyage'],
-'All stories':['Duk labarai','Akụkọ niile','Gbogbo ìtàn','Tous les articles'],
-'The film':['Fim ɗin','Ihe nkiri','Fíìmù náà','Le film'],
-'Guides':['Jagorori','Ntụziaka','Ìtọ́sọ́nà','Guides'],
-'Tips':['Shawarwari','Ndụmọdụ','Ìmọ̀ràn','Conseils'],
-/* travel information */
-'Baggage':['Kaya','Akpa','Ẹrù','Bagages'],
-'Online check-in':['Rajista ta yanar gizo','Ndebanye n’ịntanetị','Ìforúkọsílẹ̀ lórí ayélujára','Enregistrement en ligne'],
-'Check in':['Yi rajista','Debanye aha','Forúkọsílẹ̀','S’enregistrer'],
-'Check-in':['Rajista','Ndebanye aha','Ìforúkọsílẹ̀','Enregistrement'],
-'Check in now':['Yi rajista yanzu','Debanye aha ugbu a','Forúkọsílẹ̀ báyìí','S’enregistrer maintenant'],
-'Check in online':['Yi rajista ta yanar gizo','Debanye aha n’ịntanetị','Forúkọsílẹ̀ lórí ayélujára','S’enregistrer en ligne'],
-'Manage booking':['Sarrafa tikiti','Jikwaa ntinye','Ṣàkóso ìfiṣura','Gérer ma réservation'],
-'Flight status':['Matsayin jirgi','Ọnọdụ ụgbọelu','Ipò ọkọ̀ òfurufú','Statut du vol'],
-'Special assistance':['Taimako na musamman','Enyemaka pụrụ iche','Ìrànlọ́wọ́ àkànṣe','Assistance spéciale'],
-'On board':['A cikin jirgi','N’ime ụgbọelu','Nínú ọkọ̀','À bord'],
-'Restricted items':['Abubuwan da aka hana','Ihe a machibidoro','Àwọn nǹkan tí a kò gbà láàyè','Objets interdits'],
-'Refund policy':['Manufar mayar da kuɗi','Iwu nkwụghachi ego','Ìlànà ìdápadà owó','Politique de remboursement'],
-'Ticket change policy':['Manufar canza tikiti','Iwu mgbanwe tiketi','Ìlànà àyípadà tíkẹ́ẹ̀tì','Politique de modification'],
-'No-show policy':['Manufar rashin zuwa','Iwu maka ndị na-abịaghị','Ìlànà àìwá','Politique de non-présentation'],
-'Conditions of carriage':['Sharuɗɗan ɗaukar fasinja','Ọnọdụ ibuga','Àwọn ìlànà ìgbé èrò','Conditions de transport'],
-'GDS policy':['Manufar GDS','Iwu GDS','Ìlànà GDS','Politique GDS'],
-'ADM policy':['Manufar ADM','Iwu ADM','Ìlànà ADM','Politique ADM'],
-'FAQs':['Tambayoyi','Ajụjụ ndị a na-ajụkarị','Àwọn ìbéèrè','FAQ'],
-'Fulcrum inflight magazine':['Mujallar Fulcrum ta cikin jirgi','Magazin Fulcrum n’ụgbọelu','Ìwé ìròyìn Fulcrum inú ọkọ̀','Magazine de bord Fulcrum'],
-'Refunds':['Mayar da kuɗi','Nkwụghachi ego','Ìdápadà owó','Remboursements'],
-'Ticket changes':['Canza tikiti','Mgbanwe tiketi','Àyípadà tíkẹ́ẹ̀tì','Modifications de billet'],
-'Boarding pass':['Katin shiga jirgi','Kaadị mbata ụgbọelu','Káàdì ìwọlé ọkọ̀','Carte d’embarquement'],
-'Good to know':['Abin da ya kamata ka sani','Ihe ọ dị mma ịmara','Ó dára láti mọ̀','Bon à savoir'],
-/* Ibom Flyer menu */
-'Overview':['Taƙaitawa','Nchịkọta','Àkópọ̀','Aperçu'],
-'Tiers & benefits':['Matakai da fa’idodi','Ọkwa na uru','Ìpele àti àǹfààní','Niveaux et avantages'],
-'Spend gold stars':['Kashe taurarin zinariya','Jiri kpakpando ọla edo','Ná ìràwọ̀ wúrà','Utiliser vos étoiles d’or'],
-'Terms & conditions':['Sharuɗɗa','Usoro na ọnọdụ','Àwọn òfin àti ìlànà','Conditions générales'],
-/* about menu */
-'Corporate profile':['Bayanan kamfani','Nkọwa ụlọ ọrụ','Àpèjúwe ilé-iṣẹ́','Profil de l’entreprise'],
-'On-time performance':['Lokacin tashi','Ịga n’oge','Ìṣe ní àkókò','Ponctualité'],
-'Careers':['Ayyuka','Ọrụ','Iṣẹ́','Carrières'],
-'Contact us':['Tuntuɓe mu','Kpọtụrụ anyị','Kàn sí wa','Nous contacter'],
-'Feedback':['Ra’ayi','Nzaghachi','Èsì','Votre avis'],
-/* footer */
-'Book & manage':['Yi tikiti da sarrafa','Gbaa ma jikwaa','Ra kí o sì ṣàkóso','Réserver et gérer'],
-'Reservations':['Ajiye wuri','Ntinye oche','Ìfiṣura','Réservations'],
-'Customer service':['Hidimar abokan ciniki','Ọrụ ndị ahịa','Iṣẹ́ oníbàárà','Service client'],
-'Head office':['Babban ofis','Isi ụlọ ọrụ','Olú ilé-iṣẹ́','Siège'],
-'Data saver: Off':['Ajiye data: A kashe','Nchekwa data: Gbanyụọ','Ìfipamọ́ data: Pa á','Économie de données : désactivée'],
-'Data saver: On':['Ajiye data: A kunna','Nchekwa data: Gbanye','Ìfipamọ́ data: Tàn án','Économie de données : activée'],
-/* booking widget */
-'Return':['Zuwa da dawowa','Ịga na ịlọta','Lọ àti àbọ̀','Aller-retour'],
-'One way':['Zuwa kawai','Naanị ịga','Lọ nìkan','Aller simple'],
-'Multi-city':['Birane da yawa','Obodo dị iche iche','Ìlú púpọ̀','Multi-destinations'],
-'From':['Daga','Site na','Láti','De'],
-'To':['Zuwa','Gaa','Sí','À'],
-'Depart':['Tashi','Ọpụpụ','Ìlọ','Départ'],
-'Travellers · Cabin':['Fasinjoji · Aji','Ndị njem · Klaasị','Àwọn arìnrìn-àjò · Kíláàsì','Voyageurs · Cabine'],
-'Adults':['Manya','Ndị okenye','Àgbàlagbà','Adultes'],
-'Children':['Yara','Ụmụaka','Ọmọdé','Enfants'],
-'Infants':['Jarirai','Ụmụ ọhụrụ','Ọmọ ọwọ́','Bébés'],
-'12 years and over':['Shekara 12 zuwa sama','Afọ 12 gaa n’ihu','Ọdún 12 sókè','12 ans et plus'],
-'2 to 11 years':['Shekara 2 zuwa 11','Afọ 2 ruo 11','Ọdún 2 sí 11','De 2 à 11 ans'],
-'Under 2, on an adult’s lap':['Ƙasa da 2, a cinyar babba','N’okpuru 2, n’apata okenye','Lábẹ́ 2, lórí itan àgbà','Moins de 2 ans, sur les genoux'],
-'Up to 9 travellers. One infant per adult.':['Har fasinjoji 9. Jariri ɗaya ga kowane babba.','Ruo ndị njem 9. Nwa ọhụrụ otu kwa okenye.','Títí dé arìnrìn-àjò 9. Ọmọ ọwọ́ kan fún àgbà kan.','Jusqu’à 9 voyageurs. Un bébé par adulte.'],
-'Economy':['Aji na talakawa','Klaasị nkịtị','Kíláàsì àárín','Économique'],
-'Premium Economy':['Aji na musamman','Klaasị dị elu','Kíláàsì gíga','Premium Économique'],
-'Premium':['Na musamman','Dị elu','Gíga','Premium'],
-'Done':['An gama','Emechaala','Ó ti parí','Terminé'],
-'Search flights':['Bincika jirage','Chọọ ụgbọelu','Wá ọkọ̀ òfurufú','Rechercher des vols'],
-'Pay with Ibom Flyer gold stars':['Biya da taurarin zinariya na Ibom Flyer','Jiri kpakpando ọla edo Ibom Flyer kwụọ','Sanwó pẹ̀lú ìràwọ̀ wúrà Ibom Flyer','Payer avec vos étoiles d’or'],
-'+ Promo code':['+ Lambar rangwame','+ Koodu mbelata','+ Kóòdù ẹ̀dínwó','+ Code promo'],
-'Promo code':['Lambar rangwame','Koodu mbelata','Kóòdù ẹ̀dínwó','Code promo'],
-'Apply':['Yi amfani','Tinye','Lò ó','Appliquer'],
-'Booking reference':['Lambar tikiti','Nọmba ntinye','Nọ́mbà ìfiṣura','Référence de réservation'],
-'Booking reference or ticket number':['Lambar tikiti ko lambar takarda','Nọmba ntinye ma ọ bụ tiketi','Nọ́mbà ìfiṣura tàbí tíkẹ́ẹ̀tì','Référence ou numéro de billet'],
-'Last name':['Sunan mahaifi','Aha nna','Orúkọ ìdílé','Nom'],
-'First name':['Suna na farko','Aha mbụ','Orúkọ àkọ́kọ́','Prénom'],
-'Find booking':['Nemo tikiti','Chọta ntinye','Wá ìfiṣura','Trouver la réservation'],
-'Check status':['Duba matsayi','Lelee ọnọdụ','Wo ipò','Vérifier le statut'],
-/* booking flow */
-'Book with Ibom Air':['Yi tikiti da Ibom Air','Soro Ibom Air gbaa tiketi','Ra pẹ̀lú Ibom Air','Réservez avec Ibom Air'],
-'Flights':['Jirage','Ụgbọelu','Àwọn ọkọ̀','Vols'],
-'Passengers':['Fasinjoji','Ndị njem','Àwọn èrò','Passagers'],
-'Seats':['Kujeru','Oche','Ìjókòó','Sièges'],
-'Extras':['Ƙarin abubuwa','Ihe mgbakwunye','Àfikún','Options'],
-'Review & pay':['Duba ka biya','Nyochaa ma kwụọ','Ṣàyẹ̀wò kí o sì sanwó','Vérifier et payer'],
-'Choose your departing flight':['Zaɓi jirgin tashi','Họrọ ụgbọelu ọpụpụ','Yan ọkọ̀ ìlọ','Choisissez votre vol aller'],
-'Choose your return flight':['Zaɓi jirgin dawowa','Họrọ ụgbọelu nlọghachi','Yan ọkọ̀ àbọ̀','Choisissez votre vol retour'],
-'Edit search':['Gyara bincike','Dezie nchọ','Ṣàtúnṣe ìwádìí','Modifier la recherche'],
-'Lowest fare':['Mafi ƙarancin farashi','Ọnụahịa kacha ala','Owó tó kéré jù','Meilleur prix'],
-'Sold out':['Ya ƙare','Agwụla','Ó ti tán','Complet'],
-'Economy Discount':['Aji na talakawa (rangwame)','Klaasị nkịtị (mbelata)','Kíláàsì àárín (ẹ̀dínwó)','Économique Réduit'],
-'Economy Flex':['Aji na talakawa (sassauci)','Klaasị nkịtị (mgbanwe)','Kíláàsì àárín (rọ̀rùn)','Économique Flex'],
-'Continue to seats':['Ci gaba zuwa kujeru','Gaa n’ihu n’oche','Tẹ̀síwájú sí ìjókòó','Continuer vers les sièges'],
-'Continue to extras':['Ci gaba zuwa ƙari','Gaa n’ihu n’ihe mgbakwunye','Tẹ̀síwájú sí àfikún','Continuer vers les options'],
-'Contact details':['Bayanan tuntuɓa','Nkọwa kọntaktị','Àwọn àlàyé ìkànsí','Coordonnées'],
-'Mobile number':['Lambar waya','Nọmba ekwentị','Nọ́mbà fóònù','Numéro de mobile'],
-'Email':['Imel','Email','Ímeèlì','E-mail'],
-'Email address':['Adireshin imel','Adreesị email','Àdírẹ́sì ímeèlì','Adresse e-mail'],
-'Adult':['Babba','Okenye','Àgbàlagbà','Adulte'],
-'Child':['Yaro','Nwata','Ọmọdé','Enfant'],
-'Infant':['Jariri','Nwa ọhụrụ','Ọmọ ọwọ́','Bébé'],
-'Passenger':['Fasinja','Onye njem','Èrò','Passager'],
-'Pick your':['Zaɓi','Họrọ','Yan','Choisissez vos'],
-'Available':['Akwai','Dị','Ó wà','Disponible'],
-'Your seat':['Kujerarka','Oche gị','Ìjókòó rẹ','Votre siège'],
-'Taken':['An ɗauka','E were ya','A ti gbà á','Occupé'],
-'Make it':['Mayar da shi','Mee ya','Ṣe é ní','Faites-le'],
-'yours':['naka','nke gị','tìrẹ','vôtre'],
-'Extra checked bag · 20 kg':['Ƙarin jaka · kg 20','Akpa mgbakwunye · kg 20','Ẹrù àfikún · kg 20','Bagage supplémentaire · 20 kg'],
-'Priority boarding':['Shiga jirgi da fifiko','Mbata mbụ','Ìwọlé àkọ́kọ́','Embarquement prioritaire'],
-'Add':['Ƙara','Tinye','Fi kún','Ajouter'],
-'Remove':['Cire','Wepụ','Yọ kúrò','Retirer'],
-'Request':['Nema','Rịọ','Bèèrè','Demander'],
-'Yes':['Ee','Ee','Bẹ́ẹ̀ni','Oui'],
-'No':['A’a','Mba','Rárá','Non'],
-'None':['Babu','Ọ dịghị','Kò sí','Aucun'],
-'How would you like to pay?':['Yaya kake son biya?','Kedu ka ị chọrọ isi kwụọ?','Báwo lo ṣe fẹ́ sanwó?','Comment souhaitez-vous payer ?'],
-'Debit or credit card':['Katin banki','Kaadị ụlọ akụ','Káàdì báńkì','Carte bancaire'],
-'Bank transfer':['Tura kuɗi ta banki','Nyefe ego ụlọ akụ','Gbígbé owó báńkì','Virement bancaire'],
-'Ibom Flyer gold stars':['Taurarin zinariya na Ibom Flyer','Kpakpando ọla edo Ibom Flyer','Ìràwọ̀ wúrà Ibom Flyer','Étoiles d’or Ibom Flyer'],
-'Pay':['Biya','Kwụọ','Sanwó','Payer'],
-'Try again':['Sake gwadawa','Nwaa ọzọ','Gbìyànjú lẹ́ẹ̀kan sí i','Réessayer'],
-'Get help':['Nemi taimako','Nweta enyemaka','Gba ìrànlọ́wọ́','Obtenir de l’aide'],
-'Your booking':['Tikitinka','Ntinye gị','Ìfiṣura rẹ','Votre réservation'],
-'Your itinerary':['Jadawalin tafiyarka','Usoro njem gị','Ètò ìrìn àjò rẹ','Votre itinéraire'],
-'Manage this booking':['Sarrafa wannan tikiti','Jikwaa ntinye a','Ṣàkóso ìfiṣura yìí','Gérer cette réservation'],
-'Add to calendar':['Saka a kalanda','Tinye na kalenda','Fi sí kàlẹ́ńdà','Ajouter au calendrier'],
-'Thank you for flying with us':['Na gode da tashi tare da mu','Daalụ maka iso anyị fee','A dúpẹ́ pé o bá wa fò','Merci de voyager avec nous'],
-'Back':['Koma','Laghachi','Padà','Retour'],
-'← Back':['← Koma','← Laghachi','← Padà','← Retour'],
-'Continue':['Ci gaba','Gaa n’ihu','Tẹ̀síwájú','Continuer'],
-'Select':['Zaɓi','Họrọ','Yan','Choisir'],
-'Selected':['An zaɓa','Ahọrọla','A ti yàn án','Sélectionné'],
-/* check-in & boarding pass */
-'Start check-in':['Fara rajista','Malite ndebanye','Bẹ̀rẹ̀ ìforúkọsílẹ̀','Commencer l’enregistrement'],
-'Ready to':['A shirye don','Dị njikere','Ṣetán láti','Prêt à'],
-'board':['shiga','banye','wọlé','embarquer'],
-'Boarding':['Shiga jirgi','Mbata','Ìwọlé','Embarquement'],
-'Departs':['Tashi','Ọpụpụ','Ìlọ','Départ'],
-'Date':['Kwanan wata','Ụbọchị','Ọjọ́','Date'],
-'Seat':['Kujera','Oche','Ìjókòó','Siège'],
-'Flight':['Jirgi','Ụgbọelu','Ọkọ̀','Vol'],
-'Gate':['Ƙofa','Ọnụ ụzọ','Ẹnu-ọ̀nà','Porte'],
-'Print':['Buga','Bipụta','Tẹ̀ jáde','Imprimer'],
-'Save as PDF':['Ajiye a matsayin PDF','Chekwaa dị ka PDF','Fipamọ́ bí PDF','Enregistrer en PDF'],
-'Back to trip':['Koma ga tafiya','Laghachi na njem','Padà sí ìrìn àjò','Retour au voyage'],
-'Saved for offline.':['An ajiye don amfani ba tare da intanet ba.','Echekwara maka mgbe ịntanetị adịghị.','A ti fipamọ́ fún àìsí ìntánẹ́ẹ̀tì.','Enregistré hors ligne.'],
-/* manage */
-'Change your flight':['Canza jirginka','Gbanwee ụgbọelu gị','Yí ọkọ̀ rẹ padà','Changer de vol'],
-'Choose or change seats':['Zaɓi ko canza kujeru','Họrọ ma ọ bụ gbanwee oche','Yan tàbí yí ìjókòó padà','Choisir ou changer de siège'],
-'Add extra baggage':['Ƙara kaya','Tinye akpa ọzọ','Fi ẹrù kún','Ajouter un bagage'],
-'Cancel or request a refund':['Soke ko nemi a mayar da kuɗi','Kagbuo ma ọ bụ rịọ nkwụghachi','Fagilé tàbí bèèrè ìdápadà owó','Annuler ou demander un remboursement'],
-'Confirmed':['An tabbatar','Akwadoro','A ti fìdí rẹ̀ múlẹ̀','Confirmé'],
-'Manage':['Sarrafa','Jikwaa','Ṣàkóso','Gérer'],
-'Change seats':['Canza kujeru','Gbanwee oche','Yí ìjókòó padà','Changer de siège'],
-'Add bags':['Ƙara jakunkuna','Tinye akpa','Fi ẹrù kún','Ajouter des bagages'],
-'Change flight':['Canza jirgi','Gbanwee ụgbọelu','Yí ọkọ̀ padà','Changer de vol'],
-'Cancel booking':['Soke tikiti','Kagbuo ntinye','Fagilé ìfiṣura','Annuler la réservation'],
-/* flight status */
-'On time':['A kan lokaci','N’oge','Ní àkókò','À l’heure'],
-'Landed':['Ya sauka','Ọ rutela','Ó ti balẹ̀','Atterri'],
-'Delayed':['An jinkirta','Egbuola oge','Ó ti pẹ́','Retardé'],
-'Departed':['Ya tashi','Ọ pụọla','Ó ti lọ','Parti'],
-/* auth */
-'Back to ibomair':['Koma ibomair','Laghachi na ibomair','Padà sí ibomair','Retour à ibomair'],
-'Every flight':['Kowane jirgi','Ụgbọelu ọ bụla','Gbogbo ọkọ̀','Chaque vol'],
-'counts.':['yana da muhimmanci.','na-agụ.','ló ṣe pàtàkì.','compte.'],
-'Welcome':['Barka da','Nnọọ','Ẹ káàbọ̀','Bon'],
-'back':['dawowa','ọzọ','padà','retour'],
-'Welcome back':['Barka da dawowa','Nnọọ ọzọ','Ẹ káàbọ̀ padà','Bon retour'],
-'Log in to see your trips and gold stars.':['Shiga don ganin tafiye-tafiyenka da taurari.','Banye ka hụ njem gị na kpakpando gị.','Wọlé láti rí ìrìn àjò àti ìràwọ̀ rẹ.','Connectez-vous pour voir vos voyages et vos étoiles.'],
-'Sample sign-in. Fields hold demo details and won\'t accept a real password.':['Shiga na misali. Filayen suna da bayanan gwaji kuma ba za su karɓi kalmar sirri ta gaskiya ba.','Nbanye ihe atụ. Ebe ndị a nwere ozi nnwale, ha agaghị anabata paswọọdụ n’ezie.','Ìwọlé àpẹẹrẹ. Àwọn àyè ní àlàyé ìdánwò, wọn kò ní gba ọ̀rọ̀ aṣínà gidi.','Connexion d’exemple. Les champs contiennent des données de démonstration et n’acceptent pas de vrai mot de passe.'],
-'Password':['Kalmar sirri','Paswọọdụ','Ọ̀rọ̀ aṣínà','Mot de passe'],
-'One-time code':['Lambar lokaci ɗaya','Koodu otu ugboro','Kóòdù ẹ̀ẹ̀kan','Code à usage unique'],
-'Email or Ibom Flyer number':['Imel ko lambar Ibom Flyer','Email ma ọ bụ nọmba Ibom Flyer','Ímeèlì tàbí nọ́mbà Ibom Flyer','E-mail ou numéro Ibom Flyer'],
-'Keep me logged in':['Ka bar ni a ciki','Hapụ m ka m nọrọ n’ime','Jẹ́ kí n wà nínú','Rester connecté'],
-'Forgot password?':['Ka manta kalmar sirri?','Ị chefuru paswọọdụ?','Ṣé o gbàgbé ọ̀rọ̀ aṣínà?','Mot de passe oublié ?'],
-'Send code':['Aika lamba','Zipu koodu','Fi kóòdù ránṣẹ́','Envoyer le code'],
-'Verify and log in':['Tabbatar ka shiga','Kwado ma banye','Jẹ́rìí kí o sì wọlé','Vérifier et se connecter'],
-'Resend code':['Sake aika lamba','Zipu koodu ọzọ','Tún kóòdù ránṣẹ́','Renvoyer le code'],
-'New to Ibom Flyer?':['Sabon shiga Ibom Flyer?','Ọ bụ ọhụrụ na Ibom Flyer?','Ṣé o jẹ́ tuntun sí Ibom Flyer?','Nouveau sur Ibom Flyer ?'],
-'Join free':['Shiga kyauta','Sonye n’efu','Darapọ̀ lọ́fẹ̀ẹ́','Inscription gratuite'],
-'Join':['Shiga','Sonye','Darapọ̀ mọ́','Rejoindre'],
-'It\'s free and takes about a minute.':['Kyauta ne kuma yana ɗaukar kusan minti ɗaya.','Ọ bụ n’efu, ọ na-ewe ihe dị ka otu nkeji.','Ọ̀fẹ́ ni, ó sì gba ìṣẹ́jú kan.','C’est gratuit et prend environ une minute.'],
-'About you':['Game da kai','Gbasara gị','Nípa rẹ','À propos de vous'],
-'Title':['Laƙabi','Aha nsọpụrụ','Àkọlé','Civilité'],
-'Nationality':['Ƙasa','Obodo','Orílẹ̀-èdè','Nationalité'],
-'Contact':['Tuntuɓa','Kọntaktị','Ìkànsí','Contact'],
-'Mobile':['Waya','Ekwentị','Fóònù','Mobile'],
-'Security':['Tsaro','Nchekwa','Ààbò','Sécurité'],
-'Create a password':['Ƙirƙiri kalmar sirri','Mepụta paswọọdụ','Ṣẹ̀dá ọ̀rọ̀ aṣínà','Créer un mot de passe'],
-'Strong':['Mai ƙarfi','Siri ike','Lágbára','Fort'],
-'Send me fares and member offers':['Aiko mini farashi da tayi','Zitere m ọnụahịa na onyinye','Fi owó àti ẹ̀bùn ránṣẹ́ sí mi','Envoyez-moi tarifs et offres'],
-'Create my account':['Ƙirƙiri asusuna','Mepụta akaụntụ m','Ṣẹ̀dá àkáǹtì mi','Créer mon compte'],
-'Already a member?':['Kai memba ne?','Ị bụbu onye otu?','Ṣé o ti jẹ́ ọmọ ẹgbẹ́?','Déjà membre ?'],
-'Go to my account':['Je zuwa asusuna','Gaa n’akaụntụ m','Lọ sí àkáǹtì mi','Aller à mon compte'],
-'Welcome aboard,':['Barka da shiga,','Nnọọ n’ụgbọ,','Ẹ káàbọ̀ sínú ọkọ̀,','Bienvenue à bord,'],
-'cities':['birane','obodo','ìlú','villes'],
-'member tiers':['matakan membobi','ọkwa ndị otu','ìpele ọmọ ẹgbẹ́','niveaux'],
-'account':['asusu','akaụntụ','àkáǹtì','compte'],
-/* member app */
-'Trips':['Tafiye-tafiye','Njem','Ìrìn àjò','Voyages'],
-'Gold stars':['Taurarin zinariya','Kpakpando ọla edo','Ìràwọ̀ wúrà','Étoiles d’or'],
-'Rewards':['Kyaututtuka','Ụgwọ ọrụ','Ẹ̀bùn','Récompenses'],
-'Profile':['Bayanan kai','Profaịlụ','Àpèjúwe ara','Profil'],
-'Stars':['Taurari','Kpakpando','Ìràwọ̀','Étoiles'],
-'Notifications':['Sanarwa','Ọkwa','Ìfitónilétí','Notifications'],
-'Mark all read':['Alama duka an karanta','Kaa ha niile dị ka agụrụ','Sàmì gbogbo rẹ̀ bí a ti kà á','Tout marquer comme lu'],
-'Preferences':['Zaɓuɓɓuka','Mmasị','Àwọn àṣàyàn','Préférences'],
-'Good morning':['Barka da safiya','Ụtụtụ ọma','Ẹ káàárọ̀','Bonjour'],
-'Good afternoon':['Barka da rana','Ehihie ọma','Ẹ káàsán','Bon après-midi'],
-'Good evening':['Barka da yamma','Mgbede ọma','Ẹ káalẹ́','Bonsoir'],
-'to Orange':['zuwa Orange','ruo Orange','sí Orange','avant Orange'],
-'Tap the card to flip':['Taɓa katin don juya shi','Pịa kaadị ka ọ tụgharịa','Tẹ káàdì láti yí i padà','Touchez la carte pour la retourner'],
-'Show at check-in and boarding':['Nuna a wurin rajista da shiga','Gosi ya na ndebanye na mbata','Fi hàn níbi ìforúkọsílẹ̀ àti ìwọlé','À présenter à l’enregistrement'],
-'Earn on every fare':['Samu a kowane farashi','Nweta na ọnụahịa ọ bụla','Jèrè lórí gbogbo owó','Gagnez sur chaque tarif'],
-'From 24h before':['Daga awa 24 kafin','Site n’awa 24 tupu','Láti wákàtí 24 ṣáájú','Dès 24 h avant'],
-'Seats, bags, dates':['Kujeru, jakunkuna, kwanaki','Oche, akpa, ụbọchị','Ìjókòó, ẹrù, ọjọ́','Sièges, bagages, dates'],
-'Live times':['Lokuta kai tsaye','Oge ugbu a','Àkókò lọ́wọ́lọ́wọ́','Horaires en direct'],
-'Next trip':['Tafiya ta gaba','Njem ọzọ','Ìrìn àjò tó kàn','Prochain voyage'],
-'Upcoming':['Mai zuwa','Na-abịa','Tó ń bọ̀','À venir'],
-'Past':['Na baya','Gara aga','Tó ti kọjá','Passés'],
-'Recent activity':['Ayyukan kwanan nan','Ihe mere n’oge na-adịbeghị anya','Ìgbòkègbodò àìpẹ́','Activité récente'],
-'See all':['Duba duka','Hụ ha niile','Wo gbogbo rẹ̀','Tout voir'],
-'Within reach':['Kusa da kai','Dị nso','Ó súnmọ́','À portée'],
-'See rewards':['Duba kyaututtuka','Hụ ụgwọ ọrụ','Wo ẹ̀bùn','Voir les récompenses'],
-'Tap a trip for the full itinerary.':['Taɓa tafiya don ganin cikakken jadawali.','Pịa njem ka ịhụ usoro zuru oke.','Tẹ ìrìn àjò kan láti rí ètò kíkún.','Touchez un voyage pour l’itinéraire complet.'],
-'Add a booking':['Ƙara tikiti','Tinye ntinye','Fi ìfiṣura kún','Ajouter une réservation'],
-'Details':['Cikakkun bayanai','Nkọwa','Àlàyé','Détails'],
-'Direct':['Kai tsaye','Ozugbo','Tààrà','Direct'],
-'Fare':['Farashi','Ọnụahịa','Owó ìrìn','Tarif'],
-'Bags':['Jakunkuna','Akpa','Ẹrù','Bagages'],
-'Booking':['Tikiti','Ntinye','Ìfiṣura','Réservation'],
-'Change seat':['Canza kujera','Gbanwee oche','Yí ìjókòó padà','Changer de siège'],
-'Add a bag':['Ƙara jaka','Tinye akpa','Fi ẹrù kún','Ajouter un bagage'],
-'Balance':['Ma’auni','Ego fọdụrụ','Ìyókù','Solde'],
-'Earned':['An samu','Enwetara','Tí a jèrè','Gagnées'],
-'Spent':['An kashe','Ejiri','Tí a ná','Utilisées'],
-'Earned by month':['Abin da aka samu kowane wata','Ihe enwetara kwa ọnwa','Èrè lóṣooṣù','Gagnées par mois'],
-'Statement':['Bayanin asusu','Nkwupụta','Ìwé àkọsílẹ̀','Relevé'],
-'All':['Duka','Niile','Gbogbo','Tout'],
-'No activity matches that.':['Babu aiki da ya dace.','Ọ dịghị ihe dakọrọ.','Kò sí ìgbòkègbodò tó báramu.','Aucune activité ne correspond.'],
-'Upgrades':['Haɓakawa','Mbuli','Ìgbéga','Surclassements'],
-'Upgrade':['Haɓakawa','Mbuli','Ìgbéga','Surclassement'],
-'Extra':['Ƙari','Mgbakwunye','Àfikún','Option'],
-'Redeem':['Karɓa','Gbanwee','Gbà','Échanger'],
-'Not now':['Ba yanzu ba','Ọ bụghị ugbu a','Kì í ṣe báyìí','Pas maintenant'],
-'Nice choice':['Zaɓi mai kyau','Nhọrọ ọma','Àṣàyàn tó dára','Bon choix'],
-'Personal':['Na kai','Nke onwe','Ti ara ẹni','Personnel'],
-'Travel':['Tafiya','Njem','Ìrìn àjò','Voyage'],
-'Edit':['Gyara','Dezie','Ṣàtúnṣe','Modifier'],
-'Save':['Ajiye','Chekwaa','Fipamọ́','Enregistrer'],
-'Cancel':['Soke','Kagbuo','Fagilé','Annuler'],
-'Name':['Suna','Aha','Orúkọ','Nom'],
-'Home airport':['Filin jirgin gida','Ọdụ ụgbọelu ụlọ','Pápákọ̀ ilé','Aéroport principal'],
-'Meal':['Abinci','Nri','Oúnjẹ','Repas'],
-'Assistance':['Taimako','Enyemaka','Ìrànlọ́wọ́','Assistance'],
-'No preference':['Babu zaɓi','Enweghị mmasị','Kò sí àṣàyàn','Sans préférence'],
-'Trip updates':['Sabunta tafiya','Mmelite njem','Àfikún ìrìn àjò','Infos voyage'],
-'Offers & app':['Tayi da manhaja','Onyinye na ngwa','Ẹ̀bùn àti áàpù','Offres et appli'],
-'Member offers':['Tayin membobi','Onyinye ndị otu','Ẹ̀bùn ọmọ ẹgbẹ́','Offres membres'],
-'Data saver':['Ajiye data','Nchekwa data','Ìfipamọ́ data','Économie de données'],
-'Sign-in':['Shiga','Nbanye','Ìwọlé','Connexion'],
-'Change':['Canza','Gbanwee','Yí padà','Modifier'],
-'Two-step verification':['Tabbatarwa mataki biyu','Nkwenye nzọụkwụ abụọ','Ìjẹ́rìí ìgbésẹ̀ méjì','Validation en deux étapes'],
-'Devices':['Na’urori','Ngwaọrụ','Àwọn ẹ̀rọ','Appareils'],
-'This browser':['Wannan burauza','Bra ọza a','Aṣàwákiri yìí','Ce navigateur'],
-'Active now':['Yana aiki yanzu','Na-arụ ọrụ ugbu a','Ń ṣiṣẹ́ báyìí','Actif'],
-'Sign out of other devices':['Fita daga sauran na’urori','Pụọ na ngwaọrụ ndị ọzọ','Jáde lórí ẹ̀rọ mìíràn','Déconnecter les autres appareils'],
-'Claim them':['Nema su','Rịọ ha','Bèèrè wọn','Réclamez-les'],
-'Missing stars from a flight?':['Ka rasa taurari daga jirgi?','Kpakpando furu efu n’ụgbọelu?','Ìràwọ̀ sọnù láti ọkọ̀ kan?','Des étoiles manquantes ?'],
-'within 6 months.':['cikin watanni 6.','n’ime ọnwa 6.','láàrin oṣù 6.','sous 6 mois.'],
-'Submit':['Aika','Zipu','Fi ránṣẹ́','Envoyer'],
-'Close':['Rufe','Mechie','Pa á dé','Fermer'],
-'Share':['Raba','Kesaa','Pín','Partager'],
-'Copy link':['Kwafi mahaɗa','Detuo njikọ','Ṣe àdàkọ ìjápọ̀','Copier le lien'],
-'Link copied':['An kwafi mahaɗa','Edetuola njikọ','A ti ṣe àdàkọ ìjápọ̀','Lien copié'],
-'Read more':['Ƙara karantawa','Gụkwuo','Ka sí i','Lire la suite'],
-'Subscribe':['Yi rajista','Debanye aha','Forúkọsílẹ̀','S’abonner'],
-'Join now':['Shiga yanzu','Sonye ugbu a','Darapọ̀ báyìí','Rejoindre'],
-'Read the FAQs':['Karanta tambayoyi','Gụọ ajụjụ','Ka àwọn ìbéèrè','Lire la FAQ'],
-'Where we fly':['Inda muke tashi','Ebe anyị na-efe','Ibi tí a ń fò lọ','Où nous volons'],
-'Our story':['Labarinmu','Akụkọ anyị','Ìtàn wa','Notre histoire'],
-'Explore Ibom Flyer':['Duba Ibom Flyer','Nyochaa Ibom Flyer','Ṣàwárí Ibom Flyer','Découvrir Ibom Flyer'],
-'Visit the blog corner':['Ziyarci kusurwar blog','Gaa n’akụkụ blọọgụ','Ṣèbẹ̀wò sí igun búlọ́ọ̀gù','Visiter le coin blog'],
-'How it works':['Yadda yake aiki','Otu o si arụ ọrụ','Bí ó ṣe ń ṣiṣẹ́','Comment ça marche'],
-'Our standards':['Ƙa’idojinmu','Ụkpụrụ anyị','Ìlànà wa','Nos standards'],
-'Read the guide':['Karanta jagora','Gụọ ntụziaka','Ka ìtọ́sọ́nà','Lire le guide'],
-'Find flights to Accra':['Nemo jirage zuwa Accra','Chọta ụgbọelu gaa Accra','Wá ọkọ̀ lọ sí Accra','Vols pour Accra'],
-'See a sample account':['Duba misalin asusu','Hụ akaụntụ ihe atụ','Wo àpẹẹrẹ àkáǹtì','Voir un compte exemple'],
-'Download MP4':['Sauke MP4','Budata MP4','Gbà MP4 sílẹ̀','Télécharger le MP4'],
-'Nigeria':['Najeriya','Naịjirịa','Nàìjíríà','Nigeria'],
-'International':['Na ƙasashen waje','Mba ofesi','Ti ilẹ̀ òkèèrè','International'],
-'Things to do':['Abubuwan yi','Ihe ị ga-eme','Ohun tí a lè ṣe','À faire'],
-'Getting there':['Yadda za a isa','Otu ị ga-esi ruo','Bí a ṣe lè dé ibẹ̀','S’y rendre'],
-'Airport':['Filin jirgi','Ọdụ ụgbọelu','Pápákọ̀','Aéroport'],
-'Region':['Yanki','Mpaghara','Agbègbè','Région'],
-'Code':['Lamba','Koodu','Kóòdù','Code'],
-'Language & currency':['Harshe da kuɗi','Asụsụ na ego','Èdè àti owó','Langue et devise'],
-'Language':['Harshe','Asụsụ','Èdè','Langue'],
-'Currency':['Kuɗi','Ego','Owó','Devise'],
-'No results':['Babu sakamako','Enweghị nsonaazụ','Kò sí èsì','Aucun résultat'],
-'Search the site':['Bincika shafin','Chọọ saịtị','Wá lórí ojú-òpó','Rechercher sur le site'],
-'Popular':['Shahararru','Ndị a ma ama','Gbajúmọ̀','Populaire'],
-'Showing gold-star prices too. You’d choose stars or cash at payment; taxes are always paid in cash.':['Ana nuna farashin taurari ma. Za ka zaɓi taurari ko kuɗi a lokacin biya; ana biyan haraji da kuɗi koyaushe.','A na-egosi ọnụahịa kpakpando kwa. Ị ga-ahọrọ kpakpando ma ọ bụ ego mgbe ị na-akwụ; a na-akwụ ụtụ n’ego mgbe niile.','A ń fi owó ìràwọ̀ hàn pẹ̀lú. O máa yan ìràwọ̀ tàbí owó nígbà ìsanwó; owó orí ni a máa ń san ní owó.','Prix en étoiles affichés aussi. Vous choisirez étoiles ou espèces au paiement ; les taxes se paient toujours en espèces.'],
-'Multi-city: search each flight as a one-way trip. Fares are the same, and you can keep every trip in one Ibom Flyer account.':['Birane da yawa: bincika kowane jirgi a matsayin zuwa kawai. Farashin iri ɗaya ne, kuma za ka iya ajiye duk tafiye-tafiye a asusu ɗaya.','Obodo dị iche iche: chọọ ụgbọelu ọ bụla dịka naanị ịga. Ọnụahịa bụ otu, ị nwere ike idebe njem niile n’otu akaụntụ.','Ìlú púpọ̀: wá ọkọ̀ kọ̀ọ̀kan bí ìlọ nìkan. Owó kan náà ni, o sì lè tọ́jú gbogbo ìrìn àjò sí àkáǹtì kan.','Multi-destinations : cherchez chaque vol en aller simple. Mêmes tarifs, et tous vos voyages dans un seul compte.'],
-'Claim missing stars':['Nemi taurarin da suka ɓace','Rịọ kpakpando furu efu','Bèèrè ìràwọ̀ tó sọnù','Réclamer des étoiles'],
-'Edit personal details':['Gyara bayanan kai','Dezie nkọwa onwe','Ṣàtúnṣe àlàyé ara ẹni','Modifier mes informations'],
-'Edit travel preferences':['Gyara zaɓuɓɓukan tafiya','Dezie mmasị njem','Ṣàtúnṣe àṣàyàn ìrìn àjò','Modifier mes préférences'],
-'Keep my booking':['Ka bar tikitina','Debe ntinye m','Fi ìfiṣura mi sílẹ̀','Garder ma réservation'],
-'Email reservations':['Aika imel zuwa ofishin ajiye wuri','Zigara ndị ntinye email','Fi ímeèlì ránṣẹ́ sí ìfiṣura','Écrire aux réservations'],
-'Saved on this device.':['An ajiye a wannan na’ura.','Echekwara na ngwaọrụ a.','A ti fipamọ́ sórí ẹ̀rọ yìí.','Enregistré sur cet appareil.'],
-'Claim noted':['An lura da buƙata','Edebanyere arịrịọ','A ti kọ ìbéèrè sílẹ̀','Demande enregistrée'],
-'Thank you':['Na gode','Daalụ','A dúpẹ́','Merci'],
-'Included':['An haɗa','Gụnyere','Wà nínú rẹ̀','Inclus'],
-'Calendar file downloaded. Open it to add your flights.':['An sauke fayil ɗin kalanda. Buɗe shi don ƙara jiragenka.','Ebudatara faịlụ kalenda. Mepee ya ka itinye ụgbọelu gị.','A ti gba fáìlì kàlẹ́ńdà. Ṣí i láti fi ọkọ̀ rẹ kún un.','Fichier calendrier téléchargé. Ouvrez-le pour ajouter vos vols.'],
-'Akwa Ibom\'s own airline · since 2019':['Kamfanin jirgin Akwa Ibom · tun 2019','Ụgbọelu Akwa Ibom · kemgbe 2019','Ọkọ̀ òfurufú Akwa Ibom · láti 2019','La compagnie d’Akwa Ibom · depuis 2019'],
-'Fly the warmth of':['Tashi da ɗumin','Fee na ọkụ obi nke','Fò pẹ̀lú ìfẹ́ ti','Envolez-vous avec la chaleur d’'],
-'Seven cities, one standard of care. From Uyo across Nigeria and on to Accra, on time, every time we can.':['Birane bakwai, kulawa ɗaya. Daga Uyo a faɗin Najeriya har zuwa Accra, a kan lokaci, a duk lokacin da za mu iya.','Obodo asaa, otu ụkpụrụ nlekọta. Site na Uyo gafee Naịjirịa ruo Accra, n’oge, mgbe ọ bụla anyị nwere ike.','Ìlú méje, ìtọ́jú kan náà. Láti Uyo káàkiri Nàìjíríà dé Accra, ní àkókò, nígbàkúùgbà tí a bá lè ṣe é.','Sept villes, une même exigence. D’Uyo à travers le Nigeria jusqu’à Accra, à l’heure, autant que possible.'],
-'▶ Watch our story':['▶ Kalli labarinmu','▶ Lee akụkọ anyị','▶ Wo ìtàn wa','▶ Voir notre histoire'],
-'International · Ghana':['Ƙasashen waje · Ghana','Mba ofesi · Ghana','Òkèèrè · Ghana','International · Ghana'],
-'Accra is':['Accra na','Accra na-','Accra ń','Accra vous'],
-'calling.':['kiran ka.','akpọ gị.','pè ọ́.','appelle.'],
-'IOSA registered · IATA member':['Rajistar IOSA · memban IATA','Edebanyere na IOSA · onye otu IATA','Ìforúkọsílẹ̀ IOSA · ọmọ ẹgbẹ́ IATA','Certifié IOSA · membre de l’IATA'],
-'Safety,':['Tsaro,','Nchekwa,','Ààbò,','La sécurité,'],
-'audited.':['an tantance.','enyochara.','tí a yẹ̀ wò.','contrôlée.'],
-'Fly more.':['Ƙara tashi.','Fee karịa.','Fò sí i.','Volez plus.'],
-'Be known.':['A san ka.','Ka a mara gị.','Kí a mọ̀ ọ́.','Soyez reconnu.'],
-'Earn gold stars from your very first flight and spend them on tickets, upgrades and date changes.':['Samu taurarin zinariya tun daga jirgin farko, ka kashe su a tikiti, haɓakawa da canza kwanan wata.','Nweta kpakpando ọla edo site n’ụgbọelu mbụ gị, jiri ha zụta tiketi, mbuli na mgbanwe ụbọchị.','Jèrè ìràwọ̀ wúrà láti ọkọ̀ àkọ́kọ́ rẹ, kí o sì ná wọn lórí tíkẹ́ẹ̀tì, ìgbéga àti àyípadà ọjọ́.','Gagnez des étoiles d’or dès votre premier vol, à utiliser pour des billets, surclassements et changements de date.'],
-'1 adult · Economy':['Babba 1 · Aji na talakawa','Okenye 1 · Klaasị nkịtị','Àgbàlagbà 1 · Kíláàsì àárín','1 adulte · Économique'],
-'Boarding with':['Shiga jirgi tare da','Banye ụgbọ na','Wọlé pẹ̀lú','Embarquez avec'],
-'Your next':['Na gaba','Nke na-esote','Tó kàn','Votre prochaine'],
-'boarding pass':['katin shiga jirgi','kaadị mbata','káàdì ìwọlé','carte d’embarquement'],
-'The commercial heart of Nigeria':['Zuciyar kasuwancin Najeriya','Obi azụmahịa Naịjirịa','Ọkàn ìṣòwò Nàìjíríà','Le cœur économique du Nigeria'],
-'The capital, by the rock':['Babban birni, kusa da dutse','Isi obodo, n’akụkụ nkume','Olú-ìlú, lẹ́gbẹ̀ẹ́ àpáta','La capitale, près du rocher'],
-'Our first international city':['Birnin ƙasashen waje na farko','Obodo mba ofesi mbụ anyị','Ìlú òkèèrè àkọ́kọ́ wa','Notre première ville internationale'],
-'Hill city on the river':['Birnin tudu a bakin kogi','Obodo ugwu n’akụkụ osimiri','Ìlú orí òkè lẹ́bàá odò','La ville des collines au bord du fleuve'],
-'The Coal City':['Birnin Kwal','Obodo Coal','Ìlú Èédú','La ville du charbon'],
-'The Garden City':['Birnin Lambu','Obodo Ubi','Ìlú Ọgbà','La ville jardin'],
-'Now boarding':['Ana shiga yanzu','A na-abanye ugbu a','Ìwọlé ti bẹ̀rẹ̀','Embarquement immédiat'],
-'Stories from':['Labarai daga','Akụkọ si','Ìtàn láti','Histoires venues'],
-'the sky':['sararin sama','eluigwe','ojú ọ̀run','du ciel'],
-'All news':['Duk labarai','Akụkọ niile','Gbogbo ìròyìn','Toutes les actualités'],
-'Discover Accra':['Gano Accra','Chọpụta Accra','Ṣàwárí Accra','Découvrir Accra'],
-'Earn gold stars on every flight':['Samu taurarin zinariya a kowane jirgi','Nweta kpakpando ọla edo n’ụgbọelu ọ bụla','Jèrè ìràwọ̀ wúrà lórí gbogbo ọkọ̀','Gagnez des étoiles d’or à chaque vol'],
-'The Ibom Air experience':['Kwarewar Ibom Air','Ahụmahụ Ibom Air','Ìrírí Ibom Air','L’expérience Ibom Air'],
-'Comfort that feels like':['Jin daɗi kamar','Nkasi obi dị ka','Ìtùnú tó dàbí','Un confort comme à la'],
-'home.':['gida.','ụlọ.','ilé.','maison.'],
-'Economy checked bag (domestic)':['Jakar aji na talakawa (cikin gida)','Akpa klaasị nkịtị (n’ime obodo)','Ẹrù kíláàsì àárín (inú ilé)','Bagage en soute Économique (national)'],
-'Premium Economy (domestic)':['Aji na musamman (cikin gida)','Klaasị dị elu (n’ime obodo)','Kíláàsì gíga (inú ilé)','Premium Économique (national)'],
-'Filtered cabin air':['Iskar ɗaki mai tacewa','Ikuku a nyochara','Afẹ́fẹ́ tí a sẹ́','Air filtré en cabine'],
-'See what\'s on board':['Duba abin da ke cikin jirgi','Hụ ihe dị n’ụgbọ','Wo ohun tó wà nínú ọkọ̀','Découvrir la vie à bord'],
-'The small things,':['Ƙananan abubuwa,','Obere ihe,','Àwọn nǹkan kéékèèké,','Les petites choses,'],
-'handled.':['an kula da su.','e lekọtara ha.','a ti ṣe é.','on s’en occupe.'],
-'Online check-in opens':['Rajistar yanar gizo tana buɗewa','Ndebanye n’ịntanetị na-emeghe','Ìforúkọsílẹ̀ ayélujára ṣí','Ouverture de l’enregistrement'],
-'Last chance to change a flight':['Damar ƙarshe ta canza jirgi','Ohere ikpeazụ ịgbanwe ụgbọelu','Àǹfààní ìkẹyìn láti yí ọkọ̀ padà','Dernier délai pour changer de vol'],
-'Notice for special assistance':['Sanarwa don taimako na musamman','Ọkwa maka enyemaka pụrụ iche','Ìfitónilétí fún ìrànlọ́wọ́ àkànṣe','Préavis pour l’assistance'],
-'From Uyo,':['Daga Uyo,','Site na Uyo,','Láti Uyo,','D’Uyo,'],
-'with care':['da kulawa','na nlekọta','pẹ̀lú ìtọ́jú','avec soin'],
-'Everything for a':['Komai don','Ihe niile maka','Ohun gbogbo fún','Tout pour un'],
-'smooth trip':['tafiya mai sauƙi','njem dị mfe','ìrìn àjò tó rọrùn','voyage serein'],
-'Opens 24 hours before departure':['Yana buɗewa awa 24 kafin tashi','Na-emeghe awa 24 tupu ọpụpụ','Ó ṣí ní wákàtí 24 ṣáájú ìlọ','Ouvre 24 h avant le départ'],
-'Allowances by cabin and route':['Iyaka bisa aji da hanya','Oke dịka klaasị na ụzọ','Ìwọ̀n gẹ́gẹ́ bí kíláàsì àti ọ̀nà','Franchises par cabine et trajet'],
-'Seats, service and safety':['Kujeru, hidima da tsaro','Oche, ọrụ na nchekwa','Ìjókòó, iṣẹ́ àti ààbò','Sièges, service et sécurité'],
-'Tell us at least 48 hours ahead':['Gaya mana awa 48 kafin lokaci','Gwa anyị opekata mpe awa 48 tupu','Sọ fún wa ní wákàtí 48 ṣáájú','Prévenez-nous 48 h à l’avance'],
-'Refunds & changes':['Mayar da kuɗi da canje-canje','Nkwụghachi na mgbanwe','Ìdápadà owó àti àyípadà','Remboursements et modifications'],
-'Change up to 4 hours before you fly':['Canza har zuwa awa 4 kafin tashi','Gbanwee ruo awa 4 tupu ị fee','Yí padà títí dé wákàtí 4 ṣáájú','Modifiable jusqu’à 4 h avant'],
-'What can and can\'t fly with you':['Abin da zai iya da wanda ba zai iya tashi tare da kai ba','Ihe nwere ike na nke na-enweghị ike iso gị fee','Ohun tó lè àti èyí tí kò lè bá ọ fò','Ce qui peut voyager avec vous, ou non'],
-'The blog corner':['Kusurwar blog','Akụkụ blọọgụ','Igun búlọ́ọ̀gù','Le coin blog'],
-'Fares, routes and stories,':['Farashi, hanyoyi da labarai,','Ọnụahịa, ụzọ na akụkọ,','Owó, ọ̀nà àti ìtàn,','Tarifs, lignes et histoires,'],
-'first.':['da farko.','mbụ.','ní àkọ́kọ́.','en premier.'],
-'We\'ll only send what\'s worth opening.':['Za mu aika abin da ya cancanci buɗewa kawai.','Anyị ga-ezitere naanị ihe kwesịrị imeghe.','A ó fi ohun tó yẹ ní ṣíṣí nìkan ránṣẹ́.','Seulement ce qui vaut la peine d’être ouvert.'],
-'Member':['Memba','Onye otu','Ọmọ ẹgbẹ́','Membre'],
-'Tier':['Mataki','Ọkwa','Ìpele','Niveau'],
-'Green Flyer':['Green Flyer','Green Flyer','Green Flyer','Green Flyer'],
-'Book a':['Yi','Gbaa','Ra','Réserver un'],
-'flight':['tikitin jirgi','tiketi ụgbọelu','tíkẹ́ẹ̀tì ọkọ̀','vol'],
-'How booking works':['Yadda yin tikiti yake aiki','Otu ntinye si arụ ọrụ','Bí ìfiṣura ṣe ń ṣiṣẹ́','Comment réserver'],
-'Five calm':['Matakai biyar','Nzọụkwụ ise','Ìgbésẹ̀ márùn-ún','Cinq étapes'],
-'steps':['masu sauƙi','dị mfe','tó rọrùn','sereines'],
-'Choose flights':['Zaɓi jirage','Họrọ ụgbọelu','Yan ọkọ̀','Choisir les vols'],
-'Add passengers':['Ƙara fasinjoji','Tinye ndị njem','Fi èrò kún','Ajouter les passagers'],
-'Pick seats':['Zaɓi kujeru','Họrọ oche','Yan ìjókòó','Choisir les sièges'],
-'Extras & pay':['Ƙari da biya','Mgbakwunye na ịkwụ ụgwọ','Àfikún àti ìsanwó','Options et paiement'],
-'Baggage allowances':['Iyakar kaya','Oke akpa','Ìwọ̀n ẹrù','Franchises bagages'],
-'Changing your plans':['Canza shirinka','Ịgbanwe atụmatụ gị','Yíyí ètò rẹ padà','Modifier vos projets'],
-'Travelling with children':['Tafiya da yara','Iso ụmụaka eme njem','Rírìn àjò pẹ̀lú ọmọdé','Voyager avec des enfants'],
-'All flights are direct. Times are local. These schedules and fares are':['Duk jirage kai tsaye ne. Lokuta na gida ne. Waɗannan jadawali da farashi','Ụgbọelu niile na-aga ozugbo. Oge bụ nke mpaghara. Usoro na ọnụahịa ndị a bụ','Gbogbo ọkọ̀ ń lọ tààrà. Àkókò jẹ́ ti ibẹ̀. Àwọn ètò àti owó yìí jẹ́','Tous les vols sont directs. Heures locales. Ces horaires et tarifs sont des'],
-'sample data':['misalai ne','ihe atụ','àpẹẹrẹ','données d’exemple'],
-'Earliest':['Mafi wuri','Nke mbụ','Èyí tó kọ́kọ́','Le plus tôt'],
-'20 kg checked bag':['Jaka kg 20','Akpa kg 20','Ẹrù kg 20','Bagage en soute 20 kg'],
-'1 cabin bag + 1 personal item':['Jakar ɗaki 1 + abu na kai 1','Akpa aka 1 + ihe onwe 1','Ẹrù ọwọ́ 1 + nǹkan ti ara 1','1 bagage cabine + 1 article personnel'],
-'Changes: fee + fare difference':['Canje-canje: kuɗi + bambancin farashi','Mgbanwe: ụgwọ + ọdịiche ọnụahịa','Àyípadà: owó + ìyàtọ̀ owó','Modifications : frais + différence tarifaire'],
-'Changes: lower fee + fare difference':['Canje-canje: ƙaramin kuɗi + bambancin farashi','Mgbanwe: obere ụgwọ + ọdịiche ọnụahịa','Àyípadà: owó díẹ̀ + ìyàtọ̀ owó','Modifications : frais réduits + différence'],
-'Refund: 25% surcharge':['Mayar da kuɗi: ƙarin 25%','Nkwụghachi: mgbakwunye 25%','Ìdápadà: àfikún 25%','Remboursement : majoration de 25 %'],
-'Earn gold stars':['Samu taurarin zinariya','Nweta kpakpando ọla edo','Jèrè ìràwọ̀ wúrà','Gagnez des étoiles d’or'],
-'Earn more gold stars':['Samu ƙarin taurarin zinariya','Nweta kpakpando ọla edo karịa','Jèrè ìràwọ̀ wúrà sí i','Gagnez plus d’étoiles d’or'],
-'Select this flight':['Zaɓi wannan jirgi','Họrọ ụgbọelu a','Yan ọkọ̀ yìí','Choisir ce vol'],
-'Choose a flight to see your fare.':['Zaɓi jirgi don ganin farashinka.','Họrọ ụgbọelu ka ịhụ ọnụahịa gị.','Yan ọkọ̀ kan láti rí owó rẹ.','Choisissez un vol pour voir le tarif.'],
-'Total':['Jimla','Ngụkọta','Àpapọ̀','Total'],
-'Sample fares, not real prices.':['Farashin misali, ba na gaske ba.','Ọnụahịa ihe atụ, ọ bụghị nke ezi.','Owó àpẹẹrẹ, kì í ṣe gidi.','Tarifs d’exemple, pas de vrais prix.'],
-'Taxes & charges':['Haraji da caji','Ụtụ na ụgwọ','Owó orí àti owó iṣẹ́','Taxes et frais'],
-'Who\'s':['Wane ne','Ònye na-','Ta ni ó ń','Qui'],
-'flying?':['zai tashi?','efe?','fò?','voyage ?'],
-'Ibom Flyer number (optional)':['Lambar Ibom Flyer (ba dole ba)','Nọmba Ibom Flyer (nhọrọ)','Nọ́mbà Ibom Flyer (kò pọn dandan)','Numéro Ibom Flyer (facultatif)'],
-'Send trip updates on':['Aika sabuntawa ta','Zipu mmelite site na','Fi àfikún ránṣẹ́ lórí','Recevoir les infos par'],
-'Also by':['Har ila yau ta','Nakwa site na','Bákan náà nípasẹ̀','Aussi par'],
-'(works without data)':['(yana aiki ba tare da data ba)','(na-arụ ọrụ na-enweghị data)','(ń ṣiṣẹ́ láìsí data)','(sans données mobiles)'],
-'Advance seat selection is included. Rows 1 to 3 are Premium Economy.':['An haɗa zaɓin kujera tun da wuri. Layuka 1 zuwa 3 na aji na musamman ne.','Nhọrọ oche tupu oge gụnyere. Ahịrị 1 ruo 3 bụ klaasị dị elu.','Yíyan ìjókòó ṣáájú wà nínú rẹ̀. Ìlà 1 sí 3 jẹ́ kíláàsì gíga.','Choix du siège inclus. Les rangs 1 à 3 sont en Premium.'],
-'Free. We\'ll contact you. Please tell us at least 48 hours before departure.':['Kyauta. Za mu tuntuɓe ka. Da fatan za a gaya mana awa 48 kafin tashi.','N’efu. Anyị ga-akpọtụrụ gị. Biko gwa anyị opekata mpe awa 48 tupu ọpụpụ.','Ọ̀fẹ́. A ó kàn sí ọ. Jọ̀wọ́ sọ fún wa ní wákàtí 48 ṣáájú ìlọ.','Gratuit. Nous vous contacterons. Prévenez-nous 48 h avant le départ.'],
-'Extra-bag and priority prices are sample prices.':['Farashin ƙarin jaka da fifiko misalai ne.','Ọnụahịa akpa mgbakwunye na mbata mbụ bụ ihe atụ.','Owó ẹrù àfikún àti ìwọlé àkọ́kọ́ jẹ́ àpẹẹrẹ.','Prix d’exemple pour bagages et priorité.'],
-'Review &':['Duba &','Nyochaa &','Ṣàyẹ̀wò &','Vérifier et'],
-'pay':['biya','kwụọ','sanwó','payer'],
-'Payments are':['An kashe','Agbanyụọla','A ti pa','Les paiements sont'],
-'switched off':['biyan kuɗi','ịkwụ ụgwọ','ìsanwó','désactivés'],
-'Verve, Mastercard, Visa':['Verve, Mastercard, Visa','Verve, Mastercard, Visa','Verve, Mastercard, Visa','Verve, Mastercard, Visa'],
-'Pay into a one-time account number':['Biya cikin lambar asusu na lokaci ɗaya','Kwụọ n’akaụntụ otu ugboro','Sanwó sínú àkáǹtì ẹ̀ẹ̀kan','Virement vers un compte à usage unique'],
-'Pay from your phone with a bank code':['Biya daga wayarka da lambar banki','Kwụọ site na ekwentị gị','Sanwó láti fóònù rẹ pẹ̀lú kóòdù báńkì','Payer depuis votre téléphone'],
-'Redeem stars for eligible fares':['Yi amfani da taurari a farashin da suka dace','Jiri kpakpando kwụọ ọnụahịa kwesịrị','Lo ìràwọ̀ fún owó tó yẹ','Utiliser vos étoiles sur les tarifs éligibles'],
-'I accept the':['Na yarda da','Ana m anabata','Mo gba','J’accepte les'],
-'conditions of carriage':['sharuɗɗan ɗaukar fasinja','ọnọdụ ibuga','ìlànà ìgbé èrò','conditions de transport'],
-'and fare rules.':['da dokokin farashi.','na iwu ọnụahịa.','àti òfin owó.','et les règles tarifaires.'],
-'Preview a declined payment':['Duba biyan da aka ƙi','Lee ịkwụ ụgwọ a jụrụ','Wo ìsanwó tí a kọ̀','Voir un paiement refusé'],
-'confirmed':['an tabbatar','akwadoro','fìdí múlẹ̀','confirmé'],
-'Booking confirmed · sample':['An tabbatar da tikiti · misali','Akwadoro ntinye · ihe atụ','A ti fìdí ìfiṣura múlẹ̀ · àpẹẹrẹ','Réservation confirmée · exemple'],
-'You\'re going to':['Za ka je','Ị na-aga','O ń lọ sí','Vous partez à'],
-'Total (sample)':['Jimla (misali)','Ngụkọta (ihe atụ)','Àpapọ̀ (àpẹẹrẹ)','Total (exemple)'],
-'online':['ta yanar gizo','n’ịntanetị','lórí ayélujára','en ligne'],
-'Confirm your seat and get your boarding pass from 24 hours before departure.':['Tabbatar da kujerarka ka karɓi katin shiga tun awa 24 kafin tashi.','Kwado oche gị ma nweta kaadị mbata site n’awa 24 tupu ọpụpụ.','Jẹ́rìí ìjókòó rẹ kí o gba káàdì ìwọlé láti wákàtí 24 ṣáájú.','Confirmez votre siège et obtenez votre carte 24 h avant le départ.'],
-'You\'ll need your booking reference or e-ticket number.':['Za ka buƙaci lambar tikiti ko e-tikiti.','Ị ga-achọ nọmba ntinye ma ọ bụ e-tiketi.','O máa nílò nọ́mbà ìfiṣura tàbí e-tíkẹ́ẹ̀tì.','Il vous faut votre référence ou numéro de billet.'],
-'I\'m not carrying any':['Bana ɗauke da','Anaghị m ebu','N kò gbé','Je ne transporte aucun'],
-'restricted items':['abubuwan da aka hana','ihe a machibidoro','nǹkan tí a kò gbà láàyè','objet interdit'],
-'Online check-in opens 24 hours before departure.':['Rajistar yanar gizo tana buɗewa awa 24 kafin tashi.','Ndebanye n’ịntanetị na-emeghe awa 24 tupu ọpụpụ.','Ìforúkọsílẹ̀ ayélujára ṣí ní wákàtí 24 ṣáájú ìlọ.','L’enregistrement en ligne ouvre 24 h avant le départ.'],
-'Full check-in guide':['Cikakken jagorar rajista','Ntụziaka ndebanye zuru oke','Ìtọ́sọ́nà ìforúkọsílẹ̀ kíkún','Guide complet de l’enregistrement'],
-'You\'re checked in · sample':['An yi maka rajista · misali','Edebanyela gị · ihe atụ','O ti forúkọsílẹ̀ · àpẹẹrẹ','Vous êtes enregistré · exemple'],
-'Your boarding':['Katin shiga','Kaadị mbata','Káàdì ìwọlé','Votre carte'],
-'pass':['jirginka','gị','rẹ','d’embarquement'],
-'Once opened, this boarding pass stays on this device, even without data.':['Da zarar an buɗe, wannan katin yana kan wannan na’ura, ko ba data.','Ozugbo emepere ya, kaadị a na-anọ na ngwaọrụ a, ọbụna na-enweghị data.','Tí o bá ti ṣí i, káàdì yìí yóò wà lórí ẹ̀rọ yìí, láìsí data pàápàá.','Une fois ouverte, cette carte reste sur l’appareil, même hors ligne.'],
-'Add to wallet':['Saka a jaka','Tinye na obere akpa','Fi sí àpò','Ajouter au portefeuille'],
-'Manage your':['Sarrafa','Jikwaa','Ṣàkóso','Gérer votre'],
-'booking':['tikitinka','ntinye gị','ìfiṣura rẹ','réservation'],
-'Find your booking':['Nemo tikitinka','Chọta ntinye gị','Wá ìfiṣura rẹ','Retrouver votre réservation'],
-'Use the 6-character reference from your confirmation email.':['Yi amfani da lambar haruffa 6 daga imel ɗin tabbatarwa.','Jiri nọmba mkpụrụedemede 6 si n’email nkwenye.','Lo nọ́mbà oní-lẹ́tà 6 láti ímeèlì ìfọwọ́sí.','Utilisez la référence à 6 caractères de votre e-mail.'],
-'What you can do':['Abin da za ka iya yi','Ihe ị nwere ike ime','Ohun tí o lè ṣe','Ce que vous pouvez faire'],
-'Up to 4 hours before departure':['Har zuwa awa 4 kafin tashi','Ruo awa 4 tupu ọpụpụ','Títí dé wákàtí 4 ṣáájú ìlọ','Jusqu’à 4 h avant le départ'],
-'Advance seat selection':['Zaɓin kujera tun da wuri','Nhọrọ oche tupu oge','Yíyan ìjókòó ṣáájú','Choix du siège à l’avance'],
-'Buy online in 20 kg pieces':['Saya a yanar gizo a guda kg 20','Zụta n’ịntanetị n’akpa kg 20','Rà lórí ayélujára ní ẹrù kg 20','Achat en ligne par pièces de 20 kg'],
-'Your trip to':['Tafiyarka zuwa','Njem gị gaa','Ìrìn àjò rẹ sí','Votre voyage à'],
-'Live board':['Allon kai tsaye','Bọọdụ ugbu a','Pátákó lọ́wọ́lọ́wọ́','Tableau en direct'],
-'status':['matsayi','ọnọdụ','ipò','statut'],
-'Today\'s departures and arrivals across the network.':['Tashin yau da sauka a duk hanyoyin.','Ọpụpụ na mbata taa n’ụzọ niile.','Ìlọ àti ìbọ̀ òní káàkiri.','Départs et arrivées du jour sur le réseau.'],
-'Sample statuses generated, not live flight data.':['Matsayi na misali, ba bayanan jirgi kai tsaye ba.','Ọnọdụ ihe atụ, ọ bụghị ozi ụgbọelu ugbu a.','Ipò àpẹẹrẹ, kì í ṣe ìròyìn ọkọ̀ gidi.','Statuts d’exemple, pas de données en direct.'],
-'Scheduled':['An tsara','Ahaziri','A ṣètò','Prévu'],
-'Expected':['Ana sa ran','A na-atụ anya','A retí','Estimé'],
-'Earn gold stars on every trip, spend them on flights and upgrades, and keep your bookings in one place.':['Samu taurari a kowace tafiya, kashe su a jirage da haɓakawa, ka ajiye tikitinka wuri ɗaya.','Nweta kpakpando na njem ọ bụla, jiri ha maka ụgbọelu na mbuli, debe ntinye gị n’otu ebe.','Jèrè ìràwọ̀ lórí gbogbo ìrìn àjò, ná wọn lórí ọkọ̀ àti ìgbéga, kí o sì tọ́jú ìfiṣura rẹ sí ibì kan.','Gagnez des étoiles à chaque voyage, utilisez-les pour vols et surclassements, et gardez vos réservations au même endroit.'],
-'Use your name exactly as it appears on your ID or passport.':['Yi amfani da sunanka kamar yadda yake a katin shaida ko fasfo.','Jiri aha gị dịka o dị na NIN ma ọ bụ paspọọtụ gị.','Lo orúkọ rẹ gẹ́lẹ́ bí ó ṣe wà lórí káàdì ìdánimọ̀ tàbí ìwé ìrìnnà.','Utilisez votre nom tel qu’il figure sur votre pièce d’identité.'],
-'Ibom Flyer terms':['Sharuɗɗan Ibom Flyer','Usoro Ibom Flyer','Òfin Ibom Flyer','Conditions Ibom Flyer'],
-'Date change':['Canza kwanan wata','Mgbanwe ụbọchị','Àyípadà ọjọ́','Changement de date'],
-'on stars':['da taurari','na kpakpando','pẹ̀lú ìràwọ̀','avec vos étoiles'],
-'Fly to':['Tashi zuwa','Fee gaa','Fò lọ sí','Volez vers'],
-'You\'re 2,600 gold stars away: about one return trip between Uyo and Lagos.':['Saura maka taurari 2,600: kusan tafiya ɗaya ta zuwa da dawowa tsakanin Uyo da Legas.','Ọ fọdụrụ gị kpakpando 2,600: ihe dị ka otu njem ịga na ịlọta n’etiti Uyo na Lagos.','Ìràwọ̀ 2,600 ló kù: bíi ìrìn àjò lọ-àti-àbọ̀ kan láàrin Uyo àti Èkó.','Encore 2 600 étoiles : environ un aller-retour Uyo–Lagos.'],
-'Where we':['Inda muke','Ebe anyị','Ibi tí a','Où nous'],
-'fly':['tashi','na-efe','ń fò','volons'],
-'Six Nigerian cities and Accra, all connected through our home at Uyo.':['Birane shida na Najeriya da Accra, duk an haɗa su ta gidanmu a Uyo.','Obodo isii na Naịjirịa na Accra, ejikọtara ha niile site n’ụlọ anyị dị na Uyo.','Ìlú mẹ́fà ní Nàìjíríà àti Accra, gbogbo wọn so pọ̀ nípasẹ̀ ilé wa ní Uyo.','Six villes nigérianes et Accra, toutes reliées via notre base d’Uyo.'],
-'Home base':['Babban tushe','Isi ụlọ','Ibùdó ilé','Base'],
-'Home of Ibom Air':['Gidan Ibom Air','Ụlọ Ibom Air','Ilé Ibom Air','Berceau d’Ibom Air'],
-'Plan ahead':['Tsara tun da wuri','Hazie tupu oge','Ṣètò ṣáájú','Anticipez'],
-'information':['bayanai','ozi','ìmọ̀','informations'],
-'Everything to know before you fly, in the air and after you land.':['Duk abin da ya kamata ka sani kafin tashi, a sama da bayan sauka.','Ihe niile ịmara tupu ị fee, n’ikuku na mgbe ị rutere.','Gbogbo ohun tó yẹ kí o mọ̀ ṣáájú, nígbà, àti lẹ́yìn ìrìn àjò.','Tout savoir avant, pendant et après le vol.'],
-};
-
-
-/* text with numbers */
+/* text with numbers, per language */
 const PAT=[
- [/^Departs in (\d+) days$/,['Tashi cikin kwanaki $1','Ọpụpụ n’ụbọchị $1','Ìlọ ní ọjọ́ $1','Départ dans $1 jours']],
- [/^Delayed (\d+) min$/,['An jinkirta minti $1','Egbuola nkeji $1','Ó pẹ́ ìṣẹ́jú $1','Retard de $1 min']],
- [/^([\d,]+) of ([\d,]+) tier stars this year$/,['$1 cikin $2 taurarin mataki a bana','$1 n’ime $2 kpakpando ọkwa n’afọ a','$1 nínú $2 ìràwọ̀ ìpele lọ́dún yìí','$1 sur $2 étoiles de niveau cette année']],
- [/^Your trip · (\d+) adults? · (.*)$/,['Tafiyarka · manya $1 · $2','Njem gị · ndị okenye $1 · $2','Ìrìn àjò rẹ · àgbà $1 · $2','Votre voyage · $1 adulte(s) · $2']],
- [/^Passenger (\d+)/,['Fasinja $1','Onye njem $1','Èrò $1','Passager $1']],
- [/ · Scheduled /,[' · An tsara ',' · Ahaziri ',' · A ṣètò ',' · Prévu ']],
- [/ · Expected /,[' · Ana sa ran ',' · A na-atụ anya ',' · A retí ',' · Estimé ']],
- [/^or ([\d,]+) stars \+ taxes$/,['ko taurari $1 + haraji','ma ọ bụ kpakpando $1 + ụtụ','tàbí ìràwọ̀ $1 + owó orí','ou $1 étoiles + taxes']],
- [/^Seat changed to (\w+)\.$/,['An canza kujera zuwa $1.','Agbanweela oche ka ọ bụrụ $1.','A ti yí ìjókòó sí $1.','Siège changé : $1.']],
- [/^(.*) each$/,['$1 kowanne','$1 nke ọ bụla','$1 ọ̀kọ̀ọ̀kan','$1 chacun']],
+ [/^Departs in (\d+) days$/,{ha:'Tashi cikin kwanaki $1',ig:'Ọpụpụ n’ụbọchị $1',yo:'Ìlọ ní ọjọ́ $1',fr:'Départ dans $1 jours',es:'Sale en $1 días',pt:'Parte em $1 dias',de:'Abflug in $1 Tagen',ar:'المغادرة بعد $1 أيام',zh:'$1 天后出发'}],
+ [/^Delayed (\d+) min$/,{ha:'An jinkirta minti $1',ig:'Egbuola nkeji $1',yo:'Ó pẹ́ ìṣẹ́jú $1',fr:'Retard de $1 min',es:'Retraso de $1 min',pt:'Atraso de $1 min',de:'$1 Min. verspätet',ar:'تأخير $1 دقيقة',zh:'延误 $1 分钟'}],
+ [/^([\d,]+) of ([\d,]+) tier stars this year$/,{ha:'$1 cikin $2 taurarin mataki a bana',ig:'$1 n’ime $2 kpakpando ọkwa n’afọ a',yo:'$1 nínú $2 ìràwọ̀ ìpele lọ́dún yìí',fr:'$1 sur $2 étoiles de niveau cette année',es:'$1 de $2 estrellas de nivel este año',pt:'$1 de $2 estrelas de nível este ano',de:'$1 von $2 Stufensternen dieses Jahr',ar:'$1 من $2 نجمة مستوى هذا العام',zh:'今年已获 $1 / $2 等级星'}],
+ [/^Your trip · (\d+) adults? · (.*)$/,{ha:'Tafiyarka · manya $1 · $2',ig:'Njem gị · ndị okenye $1 · $2',yo:'Ìrìn àjò rẹ · àgbà $1 · $2',fr:'Votre voyage · $1 adulte(s) · $2',es:'Tu viaje · $1 adulto(s) · $2',pt:'Sua viagem · $1 adulto(s) · $2',de:'Ihre Reise · $1 Erw. · $2',ar:'رحلتك · $1 بالغ · $2',zh:'您的行程 · $1 位成人 · $2'}],
+ [/^Passenger (\d+)/,{ha:'Fasinja $1',ig:'Onye njem $1',yo:'Èrò $1',fr:'Passager $1',es:'Pasajero $1',pt:'Passageiro $1',de:'Passagier $1',ar:'الراكب $1',zh:'乘客 $1'}],
+ [/ · Scheduled /,{ha:' · An tsara ',ig:' · Ahaziri ',yo:' · A ṣètò ',fr:' · Prévu ',es:' · Programado ',pt:' · Programado ',de:' · Planmäßig ',ar:' · مجدولة ',zh:' · 计划 '}],
+ [/ · Expected /,{ha:' · Ana sa ran ',ig:' · A na-atụ anya ',yo:' · A retí ',fr:' · Estimé ',es:' · Estimado ',pt:' · Previsto ',de:' · Erwartet ',ar:' · متوقعة ',zh:' · 预计 '}],
+ [/^or ([\d,]+) stars \+ taxes$/,{ha:'ko taurari $1 + haraji',ig:'ma ọ bụ kpakpando $1 + ụtụ',yo:'tàbí ìràwọ̀ $1 + owó orí',fr:'ou $1 étoiles + taxes',es:'o $1 estrellas + impuestos',pt:'ou $1 estrelas + taxas',de:'oder $1 Sterne + Steuern',ar:'أو $1 نجمة + الضرائب',zh:'或 $1 颗星 + 税费'}],
+ [/^Seat changed to (\w+)\.$/,{ha:'An canza kujera zuwa $1.',ig:'Agbanweela oche ka ọ bụrụ $1.',yo:'A ti yí ìjókòó sí $1.',fr:'Siège changé : $1.',es:'Asiento cambiado a $1.',pt:'Assento alterado para $1.',de:'Sitz geändert auf $1.',ar:'تم تغيير المقعد إلى $1.',zh:'座位已改为 $1。'}],
+ [/^(.*) each$/,{ha:'$1 kowanne',ig:'$1 nke ọ bụla',yo:'$1 ọ̀kọ̀ọ̀kan',fr:'$1 chacun',es:'$1 cada uno',pt:'$1 cada',de:'je $1',ar:'$1 لكل واحدة',zh:'每件 $1'}],
 ];
-function patt(s){if(IX===undefined)return null;let o=s,ch=false;for(const [re,v] of PAT){if(re.test(o)){o=o.replace(re,v[IX]);ch=true}}return ch?o:null}
+function patt(s){if(lang==='en')return null;let o=s,ch=false;for(const [re,v] of PAT){if(v[lang]&&re.test(o)){o=o.replace(re,v[lang]);ch=true}}return ch?o:null}
+
 /* ---------- translator ---------- */
 const SKIP=new Set(['SCRIPT','STYLE','SVG','TEXTAREA','CODE','NOSCRIPT','TEMPLATE']);
-function tr(s){if(IX===undefined)return null;const k=s.trim();if(!k)return null;const v=T[k];if(!v)return null;return s.replace(k,v[IX])}
-const money=new Intl.NumberFormat('en-GB',{maximumFractionDigits:cur==='NGN'?0:(cur==='USD'?0:0)});
-const SYM={USD:'$',GHS:'GH₵'};
-function conv(s){if(cur==='NGN'||s.indexOf('₦')<0)return null;let ch=false;const o=s.replace(/₦\s?([\d,]+)/g,(m,n)=>{const v=+n.replace(/,/g,'')/RATE[cur];if(!isFinite(v))return m;ch=true;return '≈'+SYM[cur]+money.format(v<10?Math.round(v*100)/100:Math.round(v))});return ch?o:null}
+function tr(s){if(lang==='en')return null;const k=s.trim();if(!k)return null;const v=D[k];if(!v)return null;return s.replace(k,v)}
+const money=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0});
+function conv(s){if(cur==='NGN'||s.indexOf('₦')<0)return null;let ch=false;
+  const o=s.replace(/₦\s?([\d,]+)/g,(m,n)=>{const v=+n.replace(/,/g,'')/RATE[cur];if(!isFinite(v))return m;ch=true;const x='≈'+SYM[cur]+(v===0?'0':v<10?v.toFixed(2):money.format(Math.round(v)));return document.documentElement.dir==='rtl'?'\u2066'+x+'\u2069':x});return ch?o:null}
 function doText(n){if(n.__ia)return;let v=n.nodeValue,t=tr(v);if(t!==null)v=t;else{const pt=patt(v.trim());if(pt!==null)v=v.replace(v.trim(),pt)}const c=conv(v);if(c!==null)v=c;if(v!==n.nodeValue){n.__ia=1;n.nodeValue=v}}
 function doEl(el){for(const a of['placeholder','aria-label','title']){const v=el.getAttribute&&el.getAttribute(a);if(v){const t=tr(v);if(t!==null)el.setAttribute(a,t)}}}
 function walk(root){
@@ -547,26 +51,32 @@ function walk(root){
   root.querySelectorAll&&root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(doEl);
   let x;while((x=tw.nextNode()))doText(x);
 }
+const T=k=>D[k]||k;
 const active=lang!=='en'||cur!=='NGN';
-document.documentElement.lang=lang;
+if(active)document.documentElement.classList.add('i18n-wait');
+const ready=lang==='en'?Promise.resolve():fetch('/assets/i18n/'+lang+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{D=j}).catch(()=>{});
 function run(){
   if(active){
     const t=document.title.split(' · ');const tt=tr(t[0]);if(tt!==null){t[0]=tt;document.title=t.join(' · ')}
     walk(document.body);
     new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){m.target.__ia=0;doText(m.target)}else m.addedNodes.forEach(walk)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
   }
+  document.documentElement.classList.remove('i18n-wait');
   picker();
 }
+setTimeout(()=>document.documentElement.classList.remove('i18n-wait'),1500);
 
 /* ---------- picker ---------- */
-function label(){const L=LANGS.find(l=>l[0]===lang);return (cur==='GHS'?'GH':'NG')+' · '+L[2]}
+function label(){return L[2]+' · '+SYM[cur].trim()}
 function panelHTML(){
-  const tl=k=>(IX===undefined?k:((T[k]||[])[IX]||k));
-  return `<div class="lc-h"><b>${tl('Language & currency')}</b><button class="lc-x" data-lc-close aria-label="${tl('Close')}">×</button></div>
-  <fieldset class="lc-g" data-no-i18n><legend>${tl('Language')}</legend>${LANGS.map(([k,n])=>`<label class="lc-o"><input type="radio" name="lc-lang" value="${k}"${k===lang?' checked':''}><span>${n}</span></label>`).join('')}</fieldset>
-  <fieldset class="lc-g" data-no-i18n><legend>${tl('Currency')}</legend>${CURS.map(([k,n,s])=>`<label class="lc-o"><input type="radio" name="lc-cur" value="${k}"${k===cur?' checked':''}><span><b>${s}</b> ${n}</span></label>`).join('')}</fieldset>
-  <p class="lc-note" data-no-i18n>Menus, buttons and booking are translated; policy and blog articles stay in English. Prices in other currencies are approximate (${RATE_NOTE}); bookings are charged in naira.</p>
-  <button class="lc-apply" data-lc-apply>${tl('Apply')}</button>`;
+  const opt=([k,n])=>`<label class="lc-o"><input type="radio" name="lc-lang" value="${k}"${k===lang?' checked':''}><span lang="${k}">${n}</span></label>`;
+  return `<div class="lc-h"><b>${T('Language & currency')}</b><button class="lc-x" data-lc-close aria-label="${T('Close')}">×</button></div>
+  <fieldset class="lc-g" data-no-i18n><legend>${T('Language')}</legend>
+    <p class="lc-sub">Nigeria</p><div class="lc-grid">${LANGS.filter(l=>l[3]==='africa').map(opt).join('')}</div>
+    <p class="lc-sub">International</p><div class="lc-grid">${LANGS.filter(l=>l[3]==='world').map(opt).join('')}</div></fieldset>
+  <fieldset class="lc-g" data-no-i18n><legend>${T('Currency')}</legend><div class="lc-grid">${CURS.map(([k,n,s])=>`<label class="lc-o" title="${n}"><input type="radio" name="lc-cur" value="${k}"${k===cur?' checked':''}><span><b>${s.trim()}</b> ${k}</span></label>`).join('')}</div></fieldset>
+  <p class="lc-note" data-no-i18n dir="ltr" lang="en">Menus, buttons and booking are translated; policy and blog articles stay in English. Other currencies are approximate (${RATE_NOTE}); bookings are charged in naira.</p>
+  <button class="lc-apply" data-lc-apply>${T('Apply')}</button>`;
 }
 function picker(){
   document.querySelectorAll('[data-lang-label]').forEach(e=>e.textContent=label());
@@ -578,8 +88,8 @@ function picker(){
     opener=btn;btn.setAttribute('aria-expanded','true');
     pane=document.createElement('div');pane.className='lc-pane';pane.setAttribute('role','dialog');pane.setAttribute('aria-label','Language & currency');pane.innerHTML=panelHTML();
     document.body.appendChild(pane);
-    const r=btn.getBoundingClientRect();const w=320;
-    if(innerWidth<=680){pane.classList.add('sheet')}else{pane.style.top=(r.bottom+10+scrollY)+'px';pane.style.left=Math.max(12,Math.min(innerWidth-w-12,r.right-w))+'px'}
+    const r=btn.getBoundingClientRect();const w=Math.min(380,innerWidth-24);
+    if(innerWidth<=680){pane.classList.add('sheet')}else{pane.style.top=(r.bottom+10+scrollY)+'px';const left=document.documentElement.dir==='rtl'?r.left:r.right-w;pane.style.left=Math.max(12,Math.min(innerWidth-w-12,left))+'px'}
     pane.querySelector('input:checked').focus();
     pane.addEventListener('click',e=>{
       if(e.target.closest('[data-lc-close]'))close();
@@ -591,6 +101,7 @@ function picker(){
   }
   document.querySelectorAll('[data-lang-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b)}));
 }
-window.IBOM_I18N={lang,cur,rate:RATE,t:k=>(IX===undefined?k:((T[k]||[])[IX]||k))};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+window.IBOM_I18N={lang,cur,rate:RATE,t:T};
+const start=()=>ready.then(run);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

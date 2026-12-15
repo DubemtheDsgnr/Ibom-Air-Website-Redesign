@@ -6,6 +6,10 @@ Unofficial concept redesign of Ibom Air's website and booking product, from the 
 
 > **Concept work.** Not affiliated with or endorsed by Ibom Air. Schedules, fares, statuses and the member account are **sample data**. Payments are switched off and no form sends or stores anything.
 
+## Languages & currencies
+
+English, Hausa, Igbo, Yorùbá, French, Spanish, Portuguese, German, Arabic (right-to-left) and Chinese. Each language is a small JSON file in `assets/i18n/`, loaded only when chosen. Prices can show in NGN, USD, EUR, GBP, CNY, AED, GHS or XOF at Central Bank of Nigeria rates (December 2026); bookings stay in naira.
+
 ## Site map (57 pages)
 
 | Area | Pages |

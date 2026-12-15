@@ -1211,3 +1211,33 @@ input[type=radio],input[type=checkbox]{accent-color:var(--green);width:17px;heig
   main .btn{white-space:normal;height:auto;min-height:46px;line-height:1.25;padding-top:10px;padding-bottom:10px;text-align:center}
   main div:has(> .btn + .btn),main div:has(> a.btn + button.btn){flex-wrap:wrap}
 }
+
+/* ---------- language picker v2 ---------- */
+.lc-pane{width:min(380px,calc(100vw - 24px))}
+.lc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px}
+.lc-sub{font-size:11.5px;color:var(--ink-3);margin:8px 2px 2px;font-weight:500}
+.lc-pane .lc-o{padding:7px 8px}
+html.i18n-wait main,html.i18n-wait .site-header .menu,html.i18n-wait .site-header .nav-r{opacity:0}
+main,.site-header .menu,.site-header .nav-r{transition:opacity .15s}
+/* right-to-left (Arabic) */
+[dir=rtl] body{text-align:right}
+[dir=rtl] .kicker i,[dir=rtl] .arr,[dir=rtl] .li.rot{transform:scaleX(-1)}
+[dir=rtl] .pt-line .li,[dir=rtl] .np-line .li,[dir=rtl] .sh-line .li,[dir=rtl] .tc-route .li{transform:scaleX(-1)}
+[dir=rtl] .rl.on:before{left:auto;right:-12px}
+[dir=rtl] .pf-rail{border-right:0;border-left:1px solid var(--line)}
+[dir=rtl] .sheet-p{right:auto;left:0}
+[dir=rtl] .sheet-x{right:auto;left:16px}
+[dir=rtl] .au-eye{right:auto;left:8px}
+[dir=rtl] .au-pw{padding-right:14px;padding-left:54px}
+[dir=rtl] .fld.pw .pw-eye{right:auto;left:10px}
+[dir=rtl] .np-route .r,[dir=rtl] .sh-pass div:last-child{text-align:left!important}
+[dir=rtl] .tnum,[dir=rtl] .mc-num,[dir=rtl] input[type=email],[dir=rtl] input[type=tel]{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .ac-v,[dir=rtl] .kp b,[dir=rtl] .hc-bal b,[dir=rtl] .rw-cost b,[dir=rtl] .sh-bag span{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] em,[dir=rtl] .tc-route,[dir=rtl] .np-facts b{unicode-bidi:isolate}
+[dir=rtl] .lc-note{text-align:left}
+[dir=rtl] em{unicode-bidi:plaintext}
+[dir=rtl] h1 em,[dir=rtl] h2 em,[dir=rtl] .display em{display:inline-block}
+.site-footer *{min-width:0}
+.site-footer h4,.site-footer li,.site-footer a{overflow-wrap:anywhere}
+html[lang=de] body,html[lang=fr] body,html[lang=pt] body,html[lang=es] body{hyphens:auto;-webkit-hyphens:auto}
+html[lang=de] h1,html[lang=de] h2,html[lang=de] h3,html[lang=de] .btn{overflow-wrap:anywhere}
