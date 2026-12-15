@@ -111,9 +111,9 @@ def build():
     <div class="sec-head rv"><div><span class="kicker light"><i></i>Our story</span><h2 class="h2">From Uyo, <em>with care</em></h2></div><p>How a home-grown airline grew from one city into a network, and kept its welcome intact.</p></div>
   </div>
   <div class="sm-stage" id="storyStage" aria-label="Animated map of the Ibom Air network">
-    <svg id="storySvg" viewBox="-160 -80 1460 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-    <div class="sm-hud"><b id="mapYear">2019</b><small id="mapCap">Wings over Akwa Ibom</small></div>
-    <div class="sm-cards">{story_cards()}</div>
+    <svg id="storySvg" viewBox="60 60 1000 600" preserveAspectRatio="xMinYMin meet" aria-hidden="true"></svg>
+    <div class="sm-panel"><div class="sm-hud"><b id="mapYear">2019</b><small id="mapCap">Wings over Akwa Ibom</small></div>
+    <div class="sm-cards">{story_cards()}</div></div>
     <div class="sm-bar">
       <button class="sm-play" id="smPlay" aria-label="Pause the tour" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="pz" x="6" y="5" width="4" height="14" rx="1"/><rect class="pz" x="14" y="5" width="4" height="14" rx="1"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button>
       <div class="sm-chips" role="group" aria-label="Jump to a city">{story_chips()}</div>
