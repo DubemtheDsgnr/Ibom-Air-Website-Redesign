@@ -280,7 +280,7 @@ def build_app():
   </div></div>
   <div class="pt" data-pp="prefs" hidden><div class="g2">
     <article class="card"><div class="card-h"><h2>Trip updates</h2></div>{tog('pWa','WhatsApp','Gate changes, delays and boarding passes')}{tog('pSms','SMS','For when data is patchy')}{tog('pMail','Email','Receipts and itineraries')}</article>
-    <article class="card"><div class="card-h"><h2>Offers &amp; app</h2></div>{tog('pOff','Member offers','Fare sales and bonus-star promotions',False)}{tog('pNews','Fulcrum magazine','A monthly round-up',False)}{tog('pLite','Data saver','Lighter photos and less motion',False)}</article>
+    <article class="card"><div class="card-h"><h2>Offers &amp; app</h2></div>{tog('pOff','Member offers','Fare sales and bonus-star promotions',False)}{tog('pNews','Fulcrum magazine','A monthly round-up',False)}</article>
   </div></div>
   <div class="pt" data-pp="security" hidden><div class="g2">
     <article class="card"><div class="card-h"><h2>Sign-in</h2></div>{row('Password','Changed 3 months ago','<button class="lnk demo-link" data-msg="Password changes aren\'t available in this sample.">Change</button>')}{tog('p2s','Two-step verification','A code by SMS when you log in on a new device')}</article>

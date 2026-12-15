@@ -23,7 +23,7 @@ Unofficial concept redesign of Ibom Air's website and booking product, from the 
 ## Built for Nigerian travellers
 
 - **Fast on mobile data**: photos are resized and served as AVIF/WebP through Vercel Image Optimization, and anything below the fold loads only as you scroll
-- **Data saver**: switch it on in the footer (it also turns on automatically when the browser asks to save data); ambient motion stops and images get lighter
+- **Light on data**: when a visitor's browser asks to save data, photos load smaller and ambient motion stops automatically.
 - **Offline boarding pass**: a service worker keeps the boarding pass available without a connection
 - **Local by default**: naira, USSD and bank transfer beside cards, trip updates on WhatsApp and SMS
 - **Real-world booking**: adults, children and infants counted separately (one infant per adult, up to nine travellers), and a declined-payment state that holds the seats and offers alternatives

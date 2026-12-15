@@ -227,6 +227,5 @@ if(page==='account'){
   const f=$('#ptFilter');f&&f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     $$('button',f).forEach(x=>x.classList.toggle('on',x===b));
     $$('#ptStatement tr').forEach(r=>r.hidden=b.dataset.f!=='all'&&r.dataset.k!==b.dataset.f)});
-  const lite=$('#pLite');if(lite){lite.checked=!!window.LITE;lite.addEventListener('change',()=>{const t=document.querySelector('[data-lite]');t?t.click():toast('Data saver lives in the footer.')})}
 }
 })();

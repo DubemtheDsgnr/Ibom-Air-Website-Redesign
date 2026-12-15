@@ -31,8 +31,8 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 window.$=$;window.$$=$$;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;window.REDUCE=reduce;
 
-/* data saver: honour the browser's Save-Data hint, or the footer toggle */
-let lite=false;try{lite=localStorage.getItem('ibom-lite')==='1'}catch(e){}
+/* lighter images when the visitor's browser asks to save data */
+let lite=false;try{localStorage.removeItem('ibom-lite')}catch(e){}
 if(!lite&&navigator.connection&&navigator.connection.saveData)lite=true;
 window.LITE=lite;document.documentElement.classList.toggle('lite',lite);
 
@@ -135,8 +135,6 @@ $$('.pax-fld').forEach(fl=>{
   sum();
 });
 
-/* data saver toggle */
-$$('[data-lite]').forEach(b=>{b.textContent='Data saver: '+(lite?'On':'Off');b.setAttribute('aria-pressed',lite);b.addEventListener('click',()=>{try{localStorage.setItem('ibom-lite',lite?'0':'1')}catch(e){}location.reload()})});
 
 /* offline boarding pass */
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});

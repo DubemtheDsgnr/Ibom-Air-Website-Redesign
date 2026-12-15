@@ -100,9 +100,7 @@ if(flow==='app'){
   $('[data-confirm]',md).addEventListener('click',()=>{$('.rd-ask',md).hidden=true;$('.rd-ok',md).hidden=false;$('.rd-ok [data-mclose]',md).focus()});
   $$('[data-mclose]',md).forEach(b=>b.addEventListener('click',()=>{md.hidden=true;lastR&&lastR.focus()}));
 
-  /* data saver toggle shares the site setting */
-  const lite=$('#pLite');if(lite){lite.checked=!!window.LITE;lite.addEventListener('change',()=>{try{localStorage.setItem('ibom-lite',lite.checked?'1':'0')}catch(e){}location.reload()})}
-  $$('.tg input').forEach(i=>i.id!=='pLite'&&i.addEventListener('change',()=>say(i.closest('.tg').querySelector('b').textContent+(i.checked?' on':' off')+'. Sample only, not saved.')));
+  $$('.tg input').forEach(i=>i.addEventListener('change',()=>say(i.closest('.tg').querySelector('b').textContent+(i.checked?' on':' off')+'. Sample only, not saved.')));
 
   /* escape closes things */
   document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!sheet.hidden)closeTrip();else if(!md.hidden){md.hidden=true;lastR&&lastR.focus()}else closePops()});
