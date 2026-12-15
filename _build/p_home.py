@@ -1,6 +1,34 @@
 from tpl import *
 from p_blog import corner_html
 
+
+STORY = [
+ # code, slug, chapter, year label, caption, story
+ ('UYO','uyo','Chapter I · Born in Uyo','2019','Wings over Akwa Ibom',"Ibom Air received its Air Operator's Certificate in May 2019 and launched services on 7 June 2019 from Victor Attah International Airport."),
+ ('LOS','lagos','Chapter II · The business routes','Lagos','Connecting the commercial capital',"The route that matters most to business and family, linking the South-South to Nigeria's commercial heart."),
+ ('ABV','abuja','Chapter II · The business routes','Abuja','Straight to the capital',"Government, business and everything in between, a short flight from Uyo."),
+ ('PHC','port-harcourt','Chapter III · Closer to home','South-South','Short hops, big difference',"A quick hop to the Garden City and the heart of Nigeria's energy industry."),
+ ('ENU','enugu','Chapter III · Closer to home','South-East','The Coal City',"The gateway to the South-East, its universities, markets and rolling hills."),
+ ('CBQ','calabar','Chapter III · Closer to home','Cross River','Hill city on the river',"Carnival capital and gateway to the Obudu highlands, minutes from Uyo by air."),
+ ('ACC','accra','Chapter IV · Across the Gulf','Accra','Across the Gulf of Guinea',"Accra makes Ibom Air international, and an interline agreement with Etihad Airways opens the world beyond."),
+]
+def story_cards():
+    D={d[0]:d for d in DEST}
+    out=[]
+    for code,slug,chap,yr,cap,txt in STORY:
+        d=D[slug];name,iata,img,airport,tag=d[1],d[2],d[3],d[5],d[6]
+        book='' if code=='UYO' else f'<a class="btn btn-primary btn-sm" href="/book/flights?from=QUO&amp;to={iata}">Book a flight</a>'
+        out.append(f'''<article class="sm-card" data-k="{code}" data-year="{yr}" data-cap="{cap}" aria-hidden="true">
+  <div class="sm-img">{ph(img)}</div>
+  <div class="sm-body"><span class="sm-chap">{chap}</span><h3><b>{name}</b><span class="sm-code">{iata}</span></h3><p class="sm-tag">{tag}</p><p>{txt}</p>
+  <small class="sm-air">{ic('pin') if 'pin' in I else ''}{airport}</small>
+  <div class="sm-acts"><a class="btn btn-line btn-sm" href="/destinations/{slug}">Read more</a>{book}</div></div></article>''')
+    out.append('''<article class="sm-card sm-end" data-k="END" data-year="Today" data-cap="7 cities, 1 home" aria-hidden="true"><div class="sm-body"><span class="sm-chap">Today</span><h3><b>7 cities</b><span class="sm-code">1 home</span></h3><p>Six Nigerian cities and Accra, all connected through our home at Uyo.</p><div class="sm-acts"><a class="btn btn-primary btn-sm" href="/destinations">All destinations</a></div></div></article>''')
+    return ''.join(out)
+def story_chips():
+    D={d[0]:d for d in DEST}
+    return ''.join(f'<button class="sm-chip" data-k="{c}"><i></i>{D[sl][1]}</button>' for c,sl,*_ in STORY)
+
 def build():
     tickets = ''.join(f'''<a class="ticket rv d{i%3}" href="/destinations/{d[0]}" style="--notch:var(--paper)">
   <div class="media">{ph(d[3])}{'<span class="tag o">International</span>' if d[4]!='Nigeria' else ''}</div>
@@ -78,17 +106,17 @@ def build():
   </div>
 </section>
 
-<section class="block story" id="story">
+<section class="block story story-full" id="story">
   <div class="wrap">
     <div class="sec-head rv"><div><span class="kicker light"><i></i>Our story</span><h2 class="h2">From Uyo, <em>with care</em></h2></div><p>How a home-grown airline grew from one city into a network, and kept its welcome intact.</p></div>
-    <div class="story-grid">
-      <div class="story-map rv"><div class="yr"><b id="mapYear">2019</b><small id="mapCap">Wings over Akwa Ibom</small></div><svg id="storySvg" viewBox="60 -60 1040 760" preserveAspectRatio="xMidYMax meet"></svg></div>
-      <div class="chapters">
-        <article class="chap" data-step="0" data-year="2019" data-cap="Wings over Akwa Ibom"><div class="shot">{ph('tail')}</div><span class="num">CHAPTER I</span><h3>Born in <em>Uyo</em></h3><p>Ibom Air received its Air Operator's Certificate in May 2019 and launched services on 7 June 2019 from Victor Attah International Airport.</p></article>
-        <article class="chap" data-step="1" data-year="Lagos" data-cap="Connecting the commercial capital"><div class="shot">{ph('lagos')}</div><span class="num">CHAPTER II</span><h3>Lagos &amp; <em>Abuja</em></h3><p>The routes that matter most to business and family, linking the South-South to Nigeria's commercial heart and its capital.</p></article>
-        <article class="chap" data-step="2" data-year="South-East" data-cap="Calabar, Enugu, Port Harcourt"><div class="shot">{ph('calabar')}</div><span class="num">CHAPTER III</span><h3>Closer to <em>home</em></h3><p>Calabar, Enugu and Port Harcourt join the map, short hops that bring the region together.</p></article>
-        <article class="chap" data-step="3" data-year="Accra" data-cap="Across the Gulf of Guinea"><div class="shot">{ph('accra')}</div><span class="num">CHAPTER IV</span><h3>Across the <em>Gulf</em></h3><p>Accra makes Ibom Air international, and an interline agreement with Etihad Airways opens the world beyond.</p></article>
-      </div>
+  </div>
+  <div class="sm-stage" id="storyStage" aria-label="Animated map of the Ibom Air network">
+    <svg id="storySvg" viewBox="-160 -80 1460 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="sm-hud"><b id="mapYear">2019</b><small id="mapCap">Wings over Akwa Ibom</small></div>
+    <div class="sm-cards">{story_cards()}</div>
+    <div class="sm-bar">
+      <button class="sm-play" id="smPlay" aria-label="Pause the tour" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="pz" x="6" y="5" width="4" height="14" rx="1"/><rect class="pz" x="14" y="5" width="4" height="14" rx="1"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button>
+      <div class="sm-chips" role="group" aria-label="Jump to a city">{story_chips()}</div>
     </div>
   </div>
 </section>
