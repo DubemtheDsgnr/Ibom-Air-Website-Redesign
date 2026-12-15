@@ -35,13 +35,40 @@ const PAT=[
 ];
 function patt(s){if(lang==='en')return null;let o=s,ch=false;for(const [re,v] of PAT){if(v[lang]&&re.test(o)){o=o.replace(re,v[lang]);ch=true}}return ch?o:null}
 
+
+/* dates & weekdays in the chosen language */
+const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11},WD={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+const LOC={zh:'zh-CN',ar:'ar-EG-u-nu-latn',pt:'pt-BR'}[lang]||lang;
+const fmt=(o)=>{try{return new Intl.DateTimeFormat(LOC,o)}catch(e){return null}};
+const F={wd:fmt({weekday:'short'}),dm:fmt({day:'numeric',month:'short'}),dmy:fmt({day:'numeric',month:'short',year:'numeric'}),wdm:fmt({weekday:'short',day:'numeric',month:'short'}),wdmy:fmt({weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+const localOK=F.wd&&F.wd.resolvedOptions().locale.split('-')[0]===lang;
+const NAMES={
+ ha:{m:['Jan','Fab','Mar','Afi','May','Yun','Yul','Agu','Sat','Okt','Nuw','Dis'],w:['Lah','Lit','Tal','Lar','Alh','Jum','Asa']},
+ yo:{m:['Ṣẹ́rẹ́','Èrèlè','Ẹrẹ̀nà','Ìgbé','Ẹ̀bibi','Òkúdu','Agẹmọ','Ògún','Owewe','Ọ̀wàrà','Bélú','Ọ̀pẹ̀'],w:['Àìkú','Ajé','Ìsẹ́gun','Ọjọ́rú','Ọjọ́bọ','Ẹtì','Àbámẹ́ta']},
+ ig:{m:['Jen','Feb','Maa','Epr','Mee','Juu','Jul','Ọgọ','Sep','Ọkt','Nov','Dis'],w:['Ụka','Mọn','Tiu','Wen','Tọọ','Fraị','Sat']}};
+const OWN=!localOK&&NAMES[lang];
+const ownFmt=(x,wd,y)=>(wd?OWN.w[x.getDay()]+' ':'')+x.getDate()+' '+OWN.m[x.getMonth()]+(y?' '+x.getFullYear():'');
+function pickYear(d,m,wd){const base=new Date().getFullYear();for(const y of [base,base+1,base-1]){const x=new Date(y,m,d);if(wd==null||x.getDay()===wd)return y}return base}
+const DRE=/^(?:(Sun|Mon|Tue|Wed|Thu|Fri|Sat),? )?(?:(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2}))(?:,? (\d{4}))?$/;
+function dates(s){
+  if(lang==='en'||(!localOK&&!OWN))return null;
+  if(WD[s]!=null){const x=new Date(2026,10,1+((WD[s]-0+7)%7));return OWN?OWN.w[x.getDay()]:F.wd.format(x)}
+  const m=s.match(DRE);
+  if(!m){if(!/\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.test(s))return null;let ch=false;
+    const o=s.replace(/\b(?:(Sun|Mon|Tue|Wed|Thu|Fri|Sat) )?(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?: (\d{4}))?\b/g,(z,w,d,mo,y)=>{const r=dates(z);if(r){ch=true;return r}return z});return ch?o:null}
+  const wd=m[1]!=null?WD[m[1]]:null,day=+(m[2]||m[5]),mon=MON[m[3]||m[4]],yr=m[6]?+m[6]:pickYear(day,mon,wd);
+  const x=new Date(yr,mon,day);if(OWN)return ownFmt(x,wd!=null,!!m[6]);const f=m[6]?(wd!=null?F.wdmy:F.dmy):(wd!=null?F.wdm:F.dm);return f.format(x)}
+const CITY={ha:{},ig:{},yo:{Lagos:'Èkó'},fr:{},es:{},pt:{},de:{},ar:{Uyo:'أويو',Lagos:'لاغوس',Abuja:'أبوجا',Accra:'أكرا',Calabar:'كالابار',Enugu:'إينوغو','Port Harcourt':'بورت هاركورت'},zh:{Uyo:'乌约',Lagos:'拉各斯',Abuja:'阿布贾',Accra:'阿克拉',Calabar:'卡拉巴尔',Enugu:'埃努古','Port Harcourt':'哈科特港'}};
+const TO={ha:'$1 zuwa $2',ig:'$1 gaa $2',yo:'$1 sí $2',fr:'$1 → $2',es:'$1 a $2',pt:'$1 para $2',de:'$1 nach $2',ar:'$1 إلى $2',zh:'$1 至 $2'};
+const CRE=/^(Uyo|Lagos|Abuja|Accra|Calabar|Enugu|Port Harcourt) to (Uyo|Lagos|Abuja|Accra|Calabar|Enugu|Port Harcourt)$/;
+function route2(s){if(lang==='en')return null;const m=s.match(CRE);if(!m)return null;const c=CITY[lang]||{};return TO[lang].replace('$1',c[m[1]]||m[1]).replace('$2',c[m[2]]||m[2])}
 /* ---------- translator ---------- */
 const SKIP=new Set(['SCRIPT','STYLE','SVG','TEXTAREA','CODE','NOSCRIPT','TEMPLATE']);
 function tr(s){if(lang==='en')return null;const k=s.trim();if(!k)return null;const v=D[k];if(!v)return null;return s.replace(k,v)}
 const money=new Intl.NumberFormat('en-GB',{maximumFractionDigits:0});
 function conv(s){if(cur==='NGN'||s.indexOf('₦')<0)return null;let ch=false;
   const o=s.replace(/₦\s?([\d,]+)/g,(m,n)=>{const v=+n.replace(/,/g,'')/RATE[cur];if(!isFinite(v))return m;ch=true;const x='≈'+SYM[cur]+(v===0?'0':v<10?v.toFixed(2):money.format(Math.round(v)));return document.documentElement.dir==='rtl'?'\u2066'+x+'\u2069':x});return ch?o:null}
-function doText(n){if(n.__ia)return;let v=n.nodeValue,t=tr(v);if(t!==null)v=t;else{const pt=patt(v.trim());if(pt!==null)v=v.replace(v.trim(),pt)}const c=conv(v);if(c!==null)v=c;if(v!==n.nodeValue){n.__ia=1;n.nodeValue=v}}
+function doText(n){if(n.__ia)return;let v=n.nodeValue,t=tr(v);if(t!==null)v=t;else{const k=v.trim();const pt=patt(k)??dates(k)??route2(k);if(pt!==null)v=v.replace(k,pt)}const c=conv(v);if(c!==null)v=c;if(v!==n.nodeValue){n.__ia=1;n.nodeValue=v}}
 function doEl(el){for(const a of['placeholder','aria-label','title']){const v=el.getAttribute&&el.getAttribute(a);if(v){const t=tr(v);if(t!==null)el.setAttribute(a,t)}}}
 function walk(root){
   if(root.nodeType===3){if(!root.parentElement||!SKIP.has(root.parentElement.tagName))doText(root);return}
