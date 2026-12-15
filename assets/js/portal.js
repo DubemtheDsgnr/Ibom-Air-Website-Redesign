@@ -60,7 +60,7 @@ if(flow==='app'){
 
   /* count up */
   $$('[data-count]').forEach(el=>{const n=+el.dataset.count;if(reduce||window.LITE)return;const t0=performance.now();const fmt=v=>Math.round(v).toLocaleString('en-GB');
-    const step=t=>{const p=Math.min((t-t0)/1200,1);el.textContent=fmt(n*(1-Math.pow(1-p,3)));p<1&&requestAnimationFrame(step)};requestAnimationFrame(step)});
+    const step=t=>{const p=Math.min(Math.max(0,t-t0)/1200,1);el.textContent=fmt(n*(1-Math.pow(1-p,3)));p<1&&requestAnimationFrame(step)};requestAnimationFrame(step)});
 
   /* pop-overs */
   function closePops(except){$$('.pop').forEach(p=>{if(p!==except){p.hidden=true;const b=$(`[data-pop="${p.id.replace('pop-','')}"]`);b&&b.setAttribute('aria-expanded','false')}})}

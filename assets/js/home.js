@@ -47,7 +47,7 @@ if(ss){
     routes.forEach(r=>{r.style.strokeDashoffset=STEP[r.dataset.k]<=s?0:r.dataset.len});
     const cr=routes.filter(r=>STEP[r.dataset.k]===s);cancelAnimationFrame(anim);
     if(!cr.length){mp.setAttribute('transform',`translate(${U[0]} ${U[1]})`);return}
-    const t0=performance.now();(function f(n){const k=Math.floor((n-t0)/2600),r=cr[k%cr.length],L=+r.dataset.len,p=((n-t0)%2600)/2600;const q=r.getPointAtLength(L*(1-Math.pow(1-p,2)));mp.setAttribute('transform',`translate(${q.x} ${q.y})`);anim=requestAnimationFrame(f)})(t0);
+    const t0=performance.now();(function f(n){const el=Math.max(0,n-t0),k=Math.floor(el/2600),r=cr[k%cr.length];if(!r){anim=requestAnimationFrame(f);return}const L=+r.dataset.len,p=(el%2600)/2600;const q=r.getPointAtLength(L*(1-Math.pow(1-p,2)));mp.setAttribute('transform',`translate(${q.x} ${q.y})`);anim=requestAnimationFrame(f)})(t0);
   }
   setStep(0);
   const chaps=$$('.chap');
@@ -68,6 +68,6 @@ if(host&&window.IbomFilm){
   $('#filmPlay').onclick=()=>{playing=!playing;ui()};
   $('#filmBar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();ft=(e.clientX-r.left)/r.width*film.DUR;film.render(ft)};
   film.render(reduce?25:0);
-  (function loop(n){if(last!=null&&playing&&visible){ft=(ft+(n-last)/1000)%film.DUR;film.render(ft)}last=n;$('#filmProg').style.width=(ft/film.DUR*100)+'%';requestAnimationFrame(loop)})(performance.now());
+  (function loop(n){if(last!=null&&playing&&visible){ft=(ft+Math.max(0,n-last)/1000)%film.DUR;film.render(ft)}last=n;$('#filmProg').style.width=(ft/film.DUR*100)+'%';requestAnimationFrame(loop)})(performance.now());
 }
 })();
